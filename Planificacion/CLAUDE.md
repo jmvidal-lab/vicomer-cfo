@@ -16,6 +16,10 @@ sugerida, fecha límite de la OC, rebalanceo EC↔CO y calidad del inventario.
 source cloud/setup.sh
 python3 Planificacion/dp_odoo.py      # Odoo SOLO LECTURA → data/dp/odoo_dp.json
 python3 Planificacion/dp_perseo.py    # Perseo completo → data/dp/perseo_fact_full.json.gz
+# tránsito por SKU con ETA: Artifact read de https://claude.ai/artifact/HJKUab4WSACkLztJ9vp47U
+#   (Control de Importaciones Vicomer, compartido) → guarda el HTML; luego:
+python3 Planificacion/dp_transito.py extraer <ruta_del_html_guardado>   # → data/dp/control_impo_compartido.json
+python3 Planificacion/dp_transito.py ver                                 # revisar líneas SKU/uds/ETA
 # registro de importaciones y contenido cargado en el asistente (con la herramienta ArtifactData):
 #   list impos      de https://claude.ai/artifact/KbkUpvHxjBMzfcBMyBHiGr  out_dir=data/dp
 #   list contenido  de https://claude.ai/artifact/XWfQhARhVXdEbwSk7eR7Wj  out_dir=data/dp
@@ -39,6 +43,10 @@ y `files={"plan.json": "data/dp/plan.json"}`. No pasar `capabilities` (se conser
   embarque→levante del proveedor. Colombia +10 d (supuesto declarado). Insumos en
   `parametros/drive_snapshot.json` (leído de Drive el 2026-11-30); si se actualiza en Drive, regenerarlo.
 - Dos políticas en pantalla: estadística (LT + 15 d + SS) y plan Thor (8 meses). No mezclarlas.
+- Tránsito: (1) OC abiertas de Odoo, (2) Control compartido (certificado de origen > PI final > OC >
+  descripción; ETA de la operación, o zarpe + 45 d, o la fecha de llegada de la OC), (3) carga manual en
+  el asistente. Lo que Odoo ya tiene con las mismas unidades no se duplica. Reparto por país sin definir
+  no suma. Inconsistencias entre registros (IMPO duplicada, IMPO que no existe en el registro) se muestran.
 - El tránsito sin detalle por SKU no se inventa: se lista como "sin contenido" hasta que Logística lo cargue.
 
 ## Base de datos del asistente

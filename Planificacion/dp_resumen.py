@@ -35,25 +35,32 @@ for pais in ("EC", "CO", "CR"):
         for prov, xs in sorted(g.items(), key=lambda kv: -sum(x["qty"] * uv(x) for x in kv[1])):
             v = sum(x["qty"] * uv(x) for x in xs)
             H.append('<p style="margin:10px 0 4px"><b>%s</b> · lead time %d d · %d uds · %s</p>' % (e(prov), xs[0]["lt"], sum(x["qty"] for x in xs), money(v, m)))
-            H.append('<table style="border-collapse:collapse;font-size:13px;width:100%"><tr style="color:#5a6876;text-align:left"><th>SKU</th><th>Clase</th><th style="text-align:right">Stock</th><th style="text-align:right">Venta/mes</th><th style="text-align:right">Pedir</th><th>Estado</th></tr>')
+            H.append('<table style="border-collapse:collapse;font-size:13px;width:100%"><tr style="color:#5a6876;text-align:left"><th>SKU</th><th>Clase</th><th style="text-align:right">Stock</th><th style="text-align:right">Venta/mes</th><th style="text-align:right">En camino</th><th style="text-align:right">Pedir</th><th>Estado</th></tr>')
             T.append("  %s · lead time %d d · %s" % (prov, xs[0]["lt"], money(v, m)))
             for x in xs[:25]:
                 est = ("atrasada %d d" % -x["dias_limite"]) if x["dias_limite"] < 0 else "límite " + fd(x["fecha_limite"])
                 reb = (" (−%d desde %s)" % (x["rebal"]["uds"], x["rebal"]["de"])) if x.get("rebal") else ""
-                H.append('<tr style="border-top:1px solid #d3dae1"><td><b>%s</b> <span style="color:#5a6876">%s</span></td><td>%s</td><td style="text-align:right">%d</td><td style="text-align:right">%.1f</td><td style="text-align:right"><b>%d</b>%s</td><td>%s</td></tr>' % (
-                    e(x["cod"]), e(x["nombre"][:38]), x["clase"], x["stock"], x["base"], x["qty"], e(reb), est))
-                T.append("    %-14s %-3s stock %4d  venta %.1f/mes  pedir %3d%s  %s" % (x["cod"], x["clase"], x["stock"], x["base"], x["qty"], reb, est))
+                cam = ("%d · llega %s%s" % (x["transito"], fd(x["eta"]), (" (%d d sin stock)" % x["sin_stock_antes_eta_d"]) if x.get("sin_stock_antes_eta_d") else "")) if x["transito"] else "—"
+                H.append('<tr style="border-top:1px solid #d3dae1"><td><b>%s</b> <span style="color:#5a6876">%s</span></td><td>%s</td><td style="text-align:right">%d</td><td style="text-align:right">%.1f</td><td style="text-align:right">%s</td><td style="text-align:right"><b>%d</b>%s</td><td>%s</td></tr>' % (
+                    e(x["cod"]), e(x["nombre"][:38]), x["clase"], x["stock"], x["base"], e(cam), x["qty"], e(reb), est))
+                T.append("    %-14s %-3s stock %4d  venta %.1f/mes  en camino %s  pedir %3d%s  %s" % (x["cod"], x["clase"], x["stock"], x["base"], cam, x["qty"], reb, est))
             H.append("</table>")
     reb = [r for r in P.get("rebal", []) if r["a"] == pais]
     if reb:
         H.append('<p style="margin:10px 0 4px"><b>Mover antes de comprar</b> (%d SKU, %d uds desde %s; el traslado paga aranceles otra vez, ≈ 15–20 %%): %s</p>' % (
             len(reb), sum(r["uds"] for r in reb), NOM[reb[0]["de"]], e(", ".join("%s %d" % (r["cod"], r["uds"]) for r in reb[:12]))))
         T.append("  Rebalanceo: " + ", ".join("%s %d desde %s" % (r["cod"], r["uds"], r["de"]) for r in reb))
+    tarde = [x for x in it if x.get("sin_stock_antes_eta_d")]
+    if tarde:
+        H.append('<p style="margin:8px 0;color:#b42318"><b>Llega tarde</b> (se agota antes de la ETA): %s</p>' % e(", ".join("%s %d d (llega %s)" % (x["cod"], x["sin_stock_antes_eta_d"], fd(x["eta"])) for x in tarde)))
+        T.append("  Llega tarde: " + ", ".join("%s %d d" % (x["cod"], x["sin_stock_antes_eta_d"]) for x in tarde))
     sd = [x for x in P.get("sin_detalle", []) if x["pais"] == pais]
     if sd:
         H.append('<p style="margin:8px 0;color:#a15c00">Importaciones abiertas sin contenido por SKU (el tránsito puede estar corto): %s. Cargar en la pestaña Importaciones.</p>' % e(", ".join(x["id"] for x in sd)))
         T.append("  Sin contenido por SKU: " + ", ".join(x["id"] for x in sd))
     T.append("")
+for c in (P.get("control") or {}).get("consistencia", []):
+    H.append('<p style="margin:4px 0;color:#5b3fa3">Registro: %s</p>' % e(c)); T.append("Registro: " + c)
 H.append('<p style="color:#5a6876;font-size:12px;margin-top:18px">Cantidad sugerida = nivel objetivo (lead time + 15 días + stock de seguridad por clase ABC-XYZ) − stock disponible − tránsito. Lead time Hyxion 89 días (p90 100), medido en Drive. Generado automáticamente; Odoo es solo lectura.</p></div>')
 (ROOT / "data" / "dp" / "resumen.html").write_text("\n".join(H)); (ROOT / "data" / "dp" / "resumen.txt").write_text("\n".join(T))
 print("\n".join(T))

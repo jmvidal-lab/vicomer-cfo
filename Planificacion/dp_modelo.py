@@ -190,22 +190,62 @@ for l in O["pol"]:
         transito[pais][k].append({"oc": po.get("name"), "prov": (po.get("partner_id") or [0, ""])[1],
                                   "uds": pend, "fecha": str(po.get("date_order"))[:10]})
 
-# Contenido por SKU de importaciones abiertas que Odoo aún no conoce (lo carga Logística en el
-# asistente, colección "contenido"; el run quincenal lo baja a data/dp/transito_registro.json).
+# ---------------------------------------------------------------- tránsito por SKU
+# Fuente 1: OC abiertas de Odoo (arriba). Fuente 2: artefacto compartido "Control de Importaciones
+# Vicomer" (operaciones con detalle por SKU y ETA, tomado de Gmail/adjuntos por logística).
+# Fuente 3: contenido cargado a mano en el asistente para lo que ninguna de las dos conoce.
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dp_transito
+# El número de IMPO lleva el país de la serie, no el del destino: "IMPO CO 013" → CO-013, "IMPO 061" → EC-061
+IMPO_NUM = lambda t, pais: ["%s-%03d" % ("CO" if re.search(r"IMPO\s*CO", t or "", re.I) else "CR" if re.search(r"\bCR\b", t or "") else "EC", int(n))
+                            for n in re.findall(r"IMPO\s*(?:CO\s*)?0*(\d{1,3})", t or "")]
+CTRL, CTRL_META = dp_transito.lineas(set(ODOO_BY_NORM) | {norm(v) for v in ALIAS.values()})
+ctrl_impos, ctrl_ops_sin = set(), []
+for l in CTRL:
+    for i in IMPO_NUM(l.get("impo"), l.get("pais") or "EC"): ctrl_impos.add(i)
+    if not l["sku"] or not l["pais"] or not l["en_catalogo"] or not l["uds"]:
+        continue
+    k = canon(l["sku"])[0][0]
+    dup = [t for t in transito[l["pais"]].get(k, []) if abs(t["uds"] - l["uds"]) < 0.5 and t.get("fuente") != "control"]
+    if dup:
+        l["duplicado_odoo"] = dup[0]["oc"]; continue                 # ya cuenta como OC abierta de Odoo
+    transito[l["pais"]][k].append({"oc": l["op"] + " · " + (l.get("impo") or ""), "prov": l.get("proveedor") or "",
+                                   "uds": float(l["uds"]), "fecha": None, "eta": l.get("eta"), "eta_src": l.get("eta_src"),
+                                   "etapa": l.get("estado", "")[:60], "fuente": "control"})
+seen_op = {}
+for l in CTRL:
+    if not l["sku"] or not l["en_catalogo"] or not l["pais"]:
+        seen_op.setdefault(l["op"], l)
+CTRL_SIN = [{"op": op, "impo": l.get("impo"), "pais": l.get("pais"), "proveedor": l.get("proveedor"), "estado": l.get("estado"),
+             "detalle": l.get("productos") or ("códigos sin ficha en Odoo: " + ", ".join(sorted({x["sku"] for x in CTRL if x["op"] == op and x["sku"] and not x["en_catalogo"]})))}
+            for op, l in seen_op.items() if not any(x["op"] == op and x["sku"] and x["en_catalogo"] and x["pais"] for x in CTRL)]
+
 ABIERTAS = {x["id"]: x for x in IMPOS if x.get("etapa") in ("oc", "anticipo", "embarcada", "nacionalizada")}
 TR_REG = json.loads((D / "transito_registro.json").read_text()) if (D / "transito_registro.json").exists() else []
 for f in sorted((D / "contenido").glob("*.json")) if (D / "contenido").exists() else []:
     c = json.loads(f.read_text()); c = c.get("data", c)          # ArtifactData out_dir guarda el documento
     TR_REG.append({"impo": c.get("impo"), "sku": c.get("sku"), "uds": c.get("uds"), "fuente": "asistente"})
-con_detalle = set()
+con_detalle = set(ctrl_impos)
 for r in TR_REG:
     imp = ABIERTAS.get(r.get("impo"))
     if not imp or not r.get("sku") or not r.get("uds"): continue      # impo cerrada/recibida: ya está en stock
+    if r["impo"] in ctrl_impos: continue                            # el Control compartido ya la detalla
     con_detalle.add(r["impo"])
     k = canon(r["sku"])[0][0]
     transito[imp.get("pais")][k].append({"oc": r["impo"], "prov": imp.get("proveedor") or "", "uds": float(r["uds"]),
-                                         "fecha": None, "etapa": imp.get("etapa"), "fuente": "registro"})
+                                         "fecha": None, "etapa": imp.get("etapa"), "fuente": "asistente"})
 RECIBIDAS_ODOO = {r.get("origin"): r for r in O["recepciones"]}
+# Consistencia entre el registro propio y el Control compartido (se muestra, no se corrige)
+CONSIST = []
+_imp_ops = collections.defaultdict(set)
+for l in CTRL:
+    for i in IMPO_NUM(l.get("impo"), l.get("pais") or "EC"): _imp_ops[i].add((l["op"], l.get("proveedor") or ""))
+for i, ops in sorted(_imp_ops.items()):
+    provs = {p_.split()[0] if p_ else "" for _, p_ in ops}
+    if len(ops) > 1 and len(provs) > 1:
+        CONSIST.append("%s está asignado a dos operaciones distintas en el Control compartido: %s." % (i, "; ".join("%s (%s)" % o for o in sorted(ops))))
+    if i not in {x["id"] for x in IMPOS} and any(l["sku"] for l in CTRL if i in IMPO_NUM(l.get("impo"), l.get("pais") or "EC")):
+        CONSIST.append("%s viene en camino según el Control compartido pero no existe en el registro de Control de Importaciones." % i)
 SIN_DETALLE = [{"id": i, "pais": x.get("pais"), "nombre": x.get("nombre"), "etapa": x.get("etapa"),
                 "proveedor": x.get("proveedor")} for i, x in ABIERTAS.items() if i not in con_detalle]
 
@@ -395,6 +435,13 @@ for pais in ("EC", "CO", "CR"):
             x["quincena"] = None; x["hueco_d"] = 0; x["venta_perdida_mes"] = 0
         # Política del plan Thor (mar/ago-2026): cobertura objetivo 8 meses (6 demanda + 2 SS), >8 = no comprar
         x["qty_8m"] = (max(0, math.ceil(8 * x["base"] - ip)) if x["politica"] in ("reponer", "reponer con cautela") else 0)
+        etas = sorted(t["eta"] for t in x["tr_det"] if t.get("eta"))
+        x["eta"] = etas[0] if etas else None
+        if x["eta"] and dd > 0 and x["transito"] > 0:
+            llega = (datetime.date.fromisoformat(x["eta"]) - HOY).days
+            x["sin_stock_antes_eta_d"] = max(0, llega - round(disp / dd))
+        else:
+            x["sin_stock_antes_eta_d"] = 0
         x["valor_oc"] = round(x["qty"] * (precio_compra.get((pais, x["k"])) or x["costo_u"]), 2)
     for x in items:
         f = []
@@ -477,7 +524,8 @@ out = {"meta": {"generado": datetime.datetime.now().isoformat(timespec="minutes"
                 "minimos": DRV.get("minimos", []), "pedidos_planificados": DRV.get("pedidos_planificados", []),
                 "imports_drive": DRV.get("imports", [])},
        "paises": paises_out, "pipeline": pipe, "hist": hist, "rebal": rebal, "consol": consol,
-       "sin_detalle": SIN_DETALLE, "transito_registro": TR_REG}
+       "sin_detalle": SIN_DETALLE, "transito_registro": TR_REG,
+       "control": {"corte": CTRL_META, "lineas": CTRL, "ops_sin_detalle": CTRL_SIN, "consistencia": CONSIST}}
 (D / "plan.json").write_text(json.dumps(out, ensure_ascii=False, default=str))
 for pais, b in paises_out.items():
     it = b["items"]

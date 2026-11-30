@@ -209,6 +209,7 @@ function vQuincena(v){
     kpi("Valor a colocar",money(valAhora,m),"al costo de Odoo · "+(st.pol==="8m"?"política 8 meses":"política estadística"),"red"),
     kpi("Próxima quincena",prox.length,"fecha límite antes del "+fdate(P.meta.quincenas[2]),"amber"),
     kpi("Quiebres activos",quiebres.length,"venta perdida ≈ "+money(sumBy(quiebres,x=>x.venta_perdida_mes),m)+"/mes",quiebres.length?"red":""),
+    kpi("En camino",n0(sumBy(I,x=>x.transito))+" uds",I.filter(x=>x.sin_stock_antes_eta_d>0).length+" SKU se agotan antes de que llegue lo suyo",I.filter(x=>x.sin_stock_antes_eta_d>0).length?"amber":""),
     kpi("Transferencias",reb.length,reb.length?n0(sumBy(reb,r=>r.uds))+" uds desde "+PAISES[reb[0].de].n:"sin excedentes útiles en otro país","violet"),
     kpi("Decididas",done+" / "+ahora.length,"OC colocadas, transferidas o descartadas",done===ahora.length&&ahora.length?"green":"")));
   // controles
@@ -247,7 +248,7 @@ function skuTable(xs,decide){
       el("td",{class:"sku"},el("b",{text:x.cod}),el("span",{text:x.nombre,title:x.nombre})),
       el("td",{},clsChip(x)),
       el("td",{class:"r num",text:n0(x.stock)+(x.reservado?" ("+n0(x.reservado)+" res.)":"")}),
-      el("td",{class:"r num",text:x.transito?n0(x.transito):"—"}),
+      el("td",{class:"r num"},x.transito?el("b",{text:n0(x.transito)}):"—",x.eta?el("div",{},el("span",{class:"chip "+(x.sin_stock_antes_eta_d>0?"red":"blue"),title:x.sin_stock_antes_eta_d>0?"Se agota "+x.sin_stock_antes_eta_d+" días antes de que llegue":"Llega antes del quiebre",text:"llega "+fdate(x.eta)})):null,x.sin_stock_antes_eta_d>0?el("div",{class:"mono",style:"font-size:11px;color:var(--red)",text:x.sin_stock_antes_eta_d+" d sin stock"}):null),
       el("td",{class:"r num",text:n0(x.base,1)}),
       el("td",{class:"r num",text:x.cob_d==null?"—":n0(x.cob_d)+" d"}),
       el("td",{class:"r num",text:n0(x.rop)}),
@@ -338,16 +339,31 @@ function vRebal(v){
 /* ------------------------------------------------ vista: importaciones */
 function vImpo(v){
   const P=st.P;const m=M();
-  v.append(el("h2",{text:"Importaciones abiertas y tránsito"}),el("p",{class:"lede",text:"El tránsito entra a la posición de inventario solo si se conoce por SKU. Odoo lo conoce cuando la OC está registrada; las importaciones del registro de «Control de Importaciones» se cuentan cuando Logística carga aquí su contenido."}));
+  v.append(el("h2",{text:"Importaciones abiertas y tránsito"}),el("p",{class:"lede",text:"Lo que viene en camino entra a la posición de inventario por SKU y con su ETA. Tres fuentes, en este orden: OC abiertas en Odoo, el Control de Importaciones compartido (documentos de embarque leídos por logística) y lo que se cargue a mano aquí para lo que ninguno de los dos conoce."}));
+  const C=P.control||{};
+  if((C.consistencia||[]).length)v.append(el("div",{class:"debate",style:"margin-bottom:16px"},el("p",{},el("b",{text:"Inconsistencias entre los dos registros de importaciones"})),el("ul",{style:"margin:4px 0 0;padding-left:18px"},...C.consistencia.map(t=>el("li",{text:t})))));
+  // tránsito que ya cuenta: Odoo + Control compartido + carga manual, con ETA
+  const tr=[];items().forEach(x=>(x.tr_det||[]).forEach(t=>tr.push({x,t})));
+  tr.sort((a,b)=>String(a.t.eta||"9999").localeCompare(String(b.t.eta||"9999")));
+  const src={control:["Control compartido","blue"],asistente:["Carga manual","violet"]};
+  const t=el("table",{},el("thead",{},el("tr",{},...["Llega","Operación / OC","SKU","Unidades","Stock hoy","Quiebre est.","Origen del dato"].map((h,i)=>el("th",{class:i===3||i===4?"r":"",text:h})))),
+    el("tbody",{},...(tr.length?tr.map(({x,t})=>{const gap=t.eta&&x.quiebre_est&&x.quiebre_est<t.eta;const sname=src[t.fuente]||["Odoo · OC abierta",""];
+      return el("tr",{class:"click",onclick:()=>openSku(x)},el("td",{},t.eta?el("span",{class:"chip "+(gap?"red":"blue"),title:t.eta_src||"",text:fdate(t.eta)}):el("span",{class:"muted",text:"sin ETA"})),
+        el("td",{class:"mono",style:"font-size:12px",text:t.oc}),el("td",{class:"sku"},el("b",{text:x.cod}),el("span",{text:x.nombre})),
+        el("td",{class:"r num"},el("b",{text:n0(t.uds)})),el("td",{class:"r num",text:n0(x.stock)}),el("td",{class:"mono",style:gap?"color:var(--red)":"",text:x.stock<=0?"agotado":fdate(x.quiebre_est)}),
+        el("td",{},el("span",{class:"chip "+sname[1],text:sname[0]})))}):[el("tr",{},el("td",{colspan:"7",class:"muted",text:"Sin tránsito por SKU conocido en "+PAISES[st.pais].n+"."}))])));
+  v.append(el("div",{class:"panel"},el("div",{class:"panel-h"},el("h3",{text:"Tránsito que ya cuenta en el plan · "+tr.length+" líneas"}),el("span",{class:"muted",text:"Rojo: el SKU se agota antes de que llegue. Control compartido al "+((C.corte||{}).corte?fdate(C.corte.corte)+" "+(C.corte.hora||""):"—")+"."}),el("a",{class:"r",href:"https://claude.ai/artifact/HJKUab4WSACkLztJ9vp47U",target:"_blank",rel:"noopener",style:"color:var(--accent)",text:"Abrir Control compartido ↗"})),el("div",{class:"tbl"},t)));
+  // operaciones abiertas sin detalle utilizable
+  const csd=(C.ops_sin_detalle||[]).filter(o=>!o.pais||o.pais===st.pais);
   const sd=(P.sin_detalle||[]).filter(x=>x.pais===st.pais);
   const conIds=new Set(Object.values(st.con).map(c=>c.impo));
   const faltan=sd.filter(x=>!conIds.has(x.id));
-  if(faltan.length)v.append(el("div",{class:"debate",style:"border-left-color:var(--amber);background:var(--amber-soft);margin-bottom:16px"},el("p",{},el("b",{text:faltan.length+" importaciones abiertas sin contenido por SKU. "}),"Mientras no se carguen, el asistente puede pedir de más lo que ya viene en camino: "+faltan.map(x=>x.id+" ("+(x.nombre||"")+", "+x.etapa+")").join("; ")+".")));
-  // tránsito en Odoo + registro
-  const tr=[];items().forEach(x=>(x.tr_det||[]).forEach(t=>tr.push({x,t})));
-  const t=el("table",{},el("thead",{},el("tr",{},...["Origen","SKU","Proveedor","Unidades","Fecha / etapa"].map((h,i)=>el("th",{class:i===3?"r":"",text:h})))),
-    el("tbody",{},...(tr.length?tr.map(({x,t})=>el("tr",{},el("td",{class:"mono",text:t.oc}),el("td",{class:"sku"},el("b",{text:x.cod}),el("span",{text:x.nombre})),el("td",{text:t.prov||"—"}),el("td",{class:"r num",text:n0(t.uds)}),el("td",{class:"mono",text:t.fecha?fdate(t.fecha):(t.etapa||"registro")}))):[el("tr",{},el("td",{colspan:"5",class:"muted",text:"Sin tránsito por SKU conocido en "+PAISES[st.pais].n+"."}))])));
-  v.append(el("div",{class:"panel"},el("div",{class:"panel-h"},el("h3",{text:"Tránsito que ya cuenta en el plan"}),el("span",{class:"muted",text:"OC pendientes de recibir en Odoo + contenido cargado del registro (incorporado en la última corrida)."})),el("div",{class:"tbl"},t)));
+  if(csd.length||faltan.length){
+    const ul=el("ul",{style:"margin:4px 0 0;padding-left:18px"});
+    csd.forEach(o=>ul.append(el("li",{},el("b",{class:"mono",text:o.op+" "}),(o.impo||"")+" · "+(o.proveedor||"")+": "+(o.detalle||"")+(o.pais?"":" (reparto por país sin definir)"))));
+    faltan.forEach(x=>ul.append(el("li",{},el("b",{class:"mono",text:x.id+" "}),(x.nombre||"")+" · "+x.etapa+" (solo en el registro propio)")));
+    v.append(el("div",{class:"debate",style:"border-left-color:var(--amber);background:var(--amber-soft);margin-bottom:16px"},el("p",{},el("b",{text:"Abiertas sin unidades por SKU: no suman al tránsito. "}),"Si alguna trae mercadería de línea, cárgala abajo o completa el Control compartido."),ul));
+  }
   // registro abierto
   const pipe=(P.pipeline||[]).filter(x=>x.pais===st.pais);
   const pt=el("table",{},el("thead",{},el("tr",{},...["Importación","Descripción","Proveedor","Etapa","Hallazgos abiertos"].map(h=>el("th",{text:h})))),
@@ -406,7 +422,8 @@ function openSku(x){
   if((x.flags||[]).length)d.append(el("div",{class:"flags"},...x.flags.map(f=>el("div",{class:"flag",text:f}))));
   const dl=(a)=>el("dl",{class:"dl"},...a.map(([k,v])=>el("div",{},el("dt",{text:k}),el("dd",{text:v}))));
   d.append(el("h3",{text:"Demanda"}),dl([["Promedio 12 m",n0(x.d12,1)+" uds/mes"],["Promedio 6 m",n0(x.d6,1)],["Últimos 3 m",n0(x.d3,1)],["Pronóstico base",n0(x.base,2)+" (60 % 6 m + 40 % 12 m)"],["Desviación mensual",n0(x.sd,1)+" uds"],["CV · meses con venta",(x.cv==null?"—":n0(x.cv,2))+" · "+x.meses_venta+" de 12"],["Venta 12 m",money(x.v12,m)],["Precio medio",x.precio_u?money(x.precio_u,m):"—"],["Histórico total",n0(x.hist_u)+" uds"],["Última venta",x.ult_venta?fmes(x.ult_venta):"—"]]));
-  d.append(el("h3",{text:"Reposición"}),dl([["Stock Odoo",n0(x.stock)+(x.reservado?" ("+n0(x.reservado)+" reservadas)":"")],["Tránsito",n0(x.transito)],["Posición (disp. + tránsito)",n0(x.ip)],["Cobertura",x.cob_d==null?"—":n0(x.cob_d)+" días"],["Lead time",x.lt+" d · p90 "+x.lt_p90+" (σ "+n0(x.lt_sd,1)+")"],["Fuente lead time",x.src],["Nivel de servicio z",n0(x.z,2)],["Stock de seguridad",n0(x.ss,1)+" uds"],["Punto de pedido",n0(x.rop,1)+" uds"],["Nivel objetivo S",n0(x.S,1)+" uds"],["Sugerido estadístico",n0(x.qty)+" uds"],["Sugerido plan 8 meses",n0(x.qty_8m)+" uds"],["Fecha límite OC",x.fecha_limite?fdate(x.fecha_limite)+(x.dias_limite<0?" (hace "+(-x.dias_limite)+" d)":""):"—"],["Si se pide hoy llega",x.llegada_si_hoy?fdate(x.llegada_si_hoy):"—"],["Días sin stock al llegar",x.hueco_d?n0(x.hueco_d)+" d":"0"],["Costo unitario Odoo",money(x.costo_u,m)]]));
+  d.append(el("h3",{text:"Reposición"}),dl([["Stock Odoo",n0(x.stock)+(x.reservado?" ("+n0(x.reservado)+" reservadas)":"")],["Tránsito",n0(x.transito)+(x.eta?" · primera llegada "+fdate(x.eta):"")],["Días sin stock antes de la llegada",x.sin_stock_antes_eta_d?n0(x.sin_stock_antes_eta_d)+" d":"0"],["Posición (disp. + tránsito)",n0(x.ip)],["Cobertura",x.cob_d==null?"—":n0(x.cob_d)+" días"],["Lead time",x.lt+" d · p90 "+x.lt_p90+" (σ "+n0(x.lt_sd,1)+")"],["Fuente lead time",x.src],["Nivel de servicio z",n0(x.z,2)],["Stock de seguridad",n0(x.ss,1)+" uds"],["Punto de pedido",n0(x.rop,1)+" uds"],["Nivel objetivo S",n0(x.S,1)+" uds"],["Sugerido estadístico",n0(x.qty)+" uds"],["Sugerido plan 8 meses",n0(x.qty_8m)+" uds"],["Fecha límite OC",x.fecha_limite?fdate(x.fecha_limite)+(x.dias_limite<0?" (hace "+(-x.dias_limite)+" d)":""):"—"],["Si se pide hoy llega",x.llegada_si_hoy?fdate(x.llegada_si_hoy):"—"],["Días sin stock al llegar",x.hueco_d?n0(x.hueco_d)+" d":"0"],["Costo unitario Odoo",money(x.costo_u,m)]]));
+  if((x.tr_det||[]).length)d.append(el("h3",{text:"En camino"}),el("div",{class:"tbl"},el("table",{},el("tbody",{},...x.tr_det.map(t=>el("tr",{},el("td",{class:"mono",style:"font-size:12px",text:t.oc}),el("td",{class:"r num",text:n0(t.uds)+" uds"}),el("td",{class:"mono",text:t.eta?"llega "+fdate(t.eta):"sin ETA"})))))));
   if(x.rebal)d.append(el("div",{class:"debate"},el("p",{},el("b",{text:"Rebalanceo: "}),n0(x.rebal.uds)+" uds disponibles en "+PAISES[x.rebal.de].n+" por encima de su nivel objetivo.")));
   host.replaceChildren(d);d.querySelector("button.x").focus();
 }
@@ -420,6 +437,7 @@ function vMetodo(v){
   d.append(sec("Fuentes de esta corrida",el("ul",{},...me.fuentes.map(f=>el("li",{text:f})),
     el("li",{text:"Perseo: "+n0(me.perseo.docs)+" documentos de "+fdate(me.perseo.desde.slice(0,4)+"-"+me.perseo.desde.slice(4,6)+"-"+me.perseo.desde.slice(6))+" a "+fdate(me.perseo.hasta.slice(0,4)+"-"+me.perseo.hasta.slice(4,6)+"-"+me.perseo.hasta.slice(6))+". De "+me.perseo.nc+" notas de crédito, "+me.perseo.nc_devolucion_total+" reversan la factura completa y reingresan unidades; las parciales se tratan como descuento."}),
     el("li",{text:"Colombia jun-2025 a mar-2026: hoja «Control inventarios Colombia ventas vs importaciones» de Drive ("+me.co_drive_filas+" filas SKU-mes). La instancia vintral1.odoo.com no tiene credencial en la nube."}),
+    el("li",{text:"Tránsito por SKU y ETA: artefacto compartido «Control de Importaciones Vicomer» (operaciones tomadas de Gmail y adjuntos por logística). Prioridad por operación: certificado de origen leído, PI final, orden de compra y descripción. Lo que Odoo ya tiene como OC abierta con las mismas unidades no se cuenta dos veces."}),
     el("li",{text:"Ecuador: Perseo hasta jul-2026 y Odoo desde ago-2026, nunca los dos para el mismo mes. Ventas sin IVA. Ventas intercompañía fuera de la demanda."}))));
   d.append(sec("Pronóstico y clasificación",
     el("div",{class:"formula",text:"base mensual = 0,6 × promedio 6 m + 0,4 × promedio 12 m\nventa de proyecto: un mes con > 50 % del año se reemplaza por la mediana de los otros meses\nestacionalidad Ecuador (2023–2025, suavizada 50 %): "+Object.entries(me.seas).map(([k,v])=>MES[k-1]+" "+v).join(" · ")}),
