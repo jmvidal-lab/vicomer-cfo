@@ -72,6 +72,7 @@ desde el entorno, así que **ningún script necesita cambios para correr en la n
 | Comité de pagos — correos | JSON aprobados → correos | `pagos_correo.py` | por evento | ⚠️ SMTP → conector Gmail |
 | Carga masiva Banco Guayaquil | orden aprobada → archivo MULTICASH | `banco_guayaquil.py` (+ `BANCO_GUAYAQUIL_SETUP.md`) | manual | 🔒 **Se queda en el Mac**: usa cuentas bancarias de terceros |
 | Stock / ABC-XYZ | Odoo → `stock_odoo_<fecha>.json` | `odoo_stock.py` | manual | ⏳ Migrable |
+| **Planificación de demanda** | Odoo + Perseo + registro importaciones + lead times Drive → artefacto "Planificación de Demanda VICOMER" + correo | `Planificacion/` (lee su `CLAUDE.md`) | — | ✅ **Nube**: tarea programada 1 y 16 de cada mes 07:12 (EC) |
 | Perseo histórico | API Perseo → JSON crudo | `perseo_historico.py`, `perseo_estados_financieros.py`, `perseo_ventas.py`, `perseo_presupuesto.py` | (legado) | ✅ Solo consultas históricas (pre-ago-2026) |
 | Nave E02 (Tarqui) | planos / RFQ racks | `Nave E02/gen_*.py` | manual | ✅ Corre en cualquier lado |
 
