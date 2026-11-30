@@ -71,6 +71,7 @@ desde el entorno, así que **ningún script necesita cambios para correr en la n
 | Comité de pagos — CxP | Odoo → `Pagos/cxp/cxp_<semana>.json` | `pagos_cxp.py` | viernes 08:00 | ⏳ Migrable (último, por riesgo) |
 | Comité de pagos — correos | JSON aprobados → correos | `pagos_correo.py` | por evento | ⚠️ SMTP → conector Gmail |
 | Carga masiva Banco Guayaquil | orden aprobada → archivo MULTICASH | `banco_guayaquil.py` (+ `BANCO_GUAYAQUIL_SETUP.md`) | manual | 🔒 **Se queda en el Mac**: usa cuentas bancarias de terceros |
+| Comisión KAM Colombia (David Tafur) | Odoo VINTRAL + `Comisiones/comisiones_kam_col_reglas.json` → correo a Daysi, Mariuxi y JMV | `Comisiones/comisiones_kam_col.py` | — | ✅ Nube: tarea programada día 28, 20:17 Bogotá (corte al 28; metas mensuales se agregan al JSON) |
 | Stock / ABC-XYZ | Odoo → `stock_odoo_<fecha>.json` | `odoo_stock.py` | manual | ⏳ Migrable |
 | Perseo histórico | API Perseo → JSON crudo | `perseo_historico.py`, `perseo_estados_financieros.py`, `perseo_ventas.py`, `perseo_presupuesto.py` | (legado) | ✅ Solo consultas históricas (pre-ago-2026) |
 | Nave E02 (Tarqui) | planos / RFQ racks | `Nave E02/gen_*.py` | manual | ✅ Corre en cualquier lado |
