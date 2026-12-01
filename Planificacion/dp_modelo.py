@@ -29,7 +29,7 @@ LT_DEFAULT = 105                   # días pedido→bodega, supuesto si no hay h
 
 norm = lambda s: re.sub(r"[\s\-_\.]", "", (s or "").upper())
 ALIAS = {  # Perseo → Odoo (verificados contra el catálogo y el informe de importaciones de jul-2026)
-    "TMO30": "TMO30H", "HRG4808LP": "HRG4808ULP", "HRT3618U": "HRT3618UM1", "HRT4806U": "HRT4806UM1",
+    "TMO30": "TMO30H", "HRG4808LP": "HRG4808ULP", "HRG4808U": "HRG4808ULP", "HRT3618U": "HRT3618UM1", "HRT4806U": "HRT4806UM1",
     "HRT4806URS": "HRT4806UM1", "RSG36BLP": "RSG36B", "MK04SS304/CABINET": "MK04SS304",
     "MK04SS304US": "MK04SS304", "TRF2401": "TRF24U", "HEW3001US": "HEW3001",
     "TEW30ESREEMPLAZO": "TEW30ES", "HRH3607US": "HRH3607", "IG35P": "IG35", "TPG3601G": "TPG3601",
@@ -224,7 +224,7 @@ ABIERTAS = {x["id"]: x for x in IMPOS if x.get("etapa") in ("oc", "anticipo", "e
 TR_REG = json.loads((D / "transito_registro.json").read_text()) if (D / "transito_registro.json").exists() else []
 for f in sorted((D / "contenido").glob("*.json")) if (D / "contenido").exists() else []:
     c = json.loads(f.read_text()); c = c.get("data", c)          # ArtifactData out_dir guarda el documento
-    TR_REG.append({"impo": c.get("impo"), "sku": c.get("sku"), "uds": c.get("uds"), "fuente": "asistente"})
+    TR_REG.append({"impo": c.get("impo"), "sku": c.get("sku"), "uds": c.get("uds"), "eta": c.get("eta"), "fuente": "asistente"})
 con_detalle = set(ctrl_impos)
 for r in TR_REG:
     imp = ABIERTAS.get(r.get("impo"))
@@ -233,7 +233,8 @@ for r in TR_REG:
     con_detalle.add(r["impo"])
     k = canon(r["sku"])[0][0]
     transito[imp.get("pais")][k].append({"oc": r["impo"], "prov": imp.get("proveedor") or "", "uds": float(r["uds"]),
-                                         "fecha": None, "etapa": imp.get("etapa"), "fuente": "asistente"})
+                                         "fecha": None, "etapa": imp.get("etapa"), "fuente": "asistente",
+                                         "eta": r.get("eta"), "eta_src": "carga manual" if r.get("eta") else None})
 RECIBIDAS_ODOO = {r.get("origin"): r for r in O["recepciones"]}
 # Consistencia entre el registro propio y el Control compartido (se muestra, no se corrige)
 CONSIST = []
