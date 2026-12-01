@@ -53,3 +53,18 @@ y `files={"plan.json": "data/dp/plan.json"}`. No pasar `capabilities` (se conser
 
 - `decisiones/{PAIS}_{SKU}`: estado (pendiente / colocada / transferencia / descartada), uds, quincena.
 - `contenido/{IMPO}_{SKU}`: unidades por SKU de importaciones abiertas que Odoo no conoce aún.
+
+## Órdenes de compra sugeridas → Odoo (borrador)
+
+- `dp_propuestas.py` arma una orden por proveedor y país (EC, CO) con lo que vence esta quincena y la
+  próxima. Proveedor = el de la última OC no intercompañía de ese producto; precio = última PI (OC en
+  borrador/enviada) en USD, o la última confirmada marcada "verificar". Sin precio: la página exige
+  escribirlo o quitar la línea. No se estima FOB con un factor único.
+- Plantilla de cabecera copiada campo a campo de las OC de ese proveedor en esa compañía (recepción,
+  comprador, moneda, incoterm, condiciones en notas); régimen fiscal = el de las importaciones de la
+  compañía (Foreign regime en VICOMER), con aviso si el proveedor tenía otro.
+- Aprobar (solo editores; regla `ordenes` write=admin) guarda `ordenes/{PAIS}-{partner}-{quincena}` y
+  dispara la tarea "Crear OC en borrador" (`trig_01Y7kyZKx47nEk2XaDweYtvb`, también 8:47 y 14:47 L–V).
+- La tarea corre `DP_CREAR_OC=1 python3 Planificacion/dp_crear_oc.py` y escribe en el documento
+  `estado=creada`, `odoo_po`, `odoo_id` o `estado=error`.
+- Prueba en seco: guarda un documento en `data/dp/ordenes/` y corre el script sin `DP_CREAR_OC`.

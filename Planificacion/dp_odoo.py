@@ -74,6 +74,17 @@ pk = sr("stock.picking", [("picking_type_code", "=", "incoming"), ("state", "=",
 OUT["po"] = pos; OUT["pol"] = pol; OUT["recepciones"] = pk
 print("po", len(pos), "pol", len(pol), "recepciones", len(pk))
 
+# 3b) Plantillas para órdenes sugeridas: TODAS las OC no canceladas (borrador, enviada, confirmada)
+#     con los campos que definen "la forma" de una OC de importación, y sus líneas (precio FOB histórico).
+po_ref = sr("purchase.order", [("state", "!=", "cancel")],
+            ["id", "name", "state", "partner_id", "company_id", "date_order", "date_planned", "currency_id",
+             "picking_type_id", "user_id", "fiscal_position_id", "incoterm_id", "payment_term_id",
+             "partner_ref", "origin", "notes", "amount_untaxed", "order_line"])
+pol_ref = sr("purchase.order.line", [("order_id.state", "!=", "cancel"), ("display_type", "=", False)],
+             ["order_id", "product_id", "product_qty", "qty_received", "price_unit", "product_uom", "company_id", "name"])
+OUT["po_ref"] = po_ref; OUT["pol_ref"] = pol_ref
+print("po_ref", len(po_ref), "pol_ref", len(pol_ref))
+
 # 4) Maestro de productos involucrados
 pids = set(int(p) for c in stock.values() for p in c) | set(int(p) for c in dem.values() for p in c) \
        | {m2o(l["product_id"])[0] for l in pol if l["product_id"]}
@@ -92,7 +103,8 @@ def leer(ids, fields, cids=None):
         h = len(ids)//2; return leer(ids[:h], fields, cids) + leer(ids[h:], fields, cids)
 prods = []
 for k in range(0, len(pl), 300):
-    prods += leer(pl[k:k+300], ["default_code", "name", "categ_id", "standard_price", "list_price", "type", "active"])
+    prods += leer(pl[k:k+300], ["default_code", "name", "display_name", "categ_id", "standard_price", "list_price",
+                                "type", "active", "purchase_ok", "uom_id", "uom_po_id"])
 OUT["productos"] = prods
 # costo por compañía (standard_price depende de compañía)
 costo = {}

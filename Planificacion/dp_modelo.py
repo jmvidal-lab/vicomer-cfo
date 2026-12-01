@@ -510,6 +510,9 @@ for pais in ("EC", "CO", "CR"):
         for m, u in s["u"].items(): cu[m] += u
     hist[pais] = [{"m": m, "v": round(c[m], 2), "u": round(cu[m], 1)} for m in sorted(c)]
 
+import dp_propuestas
+PROPUESTAS = dp_propuestas.construir(O, paises_out, {k: v for k, v in ODOO_BY_NORM.items()}, HOY, QUINCENAS[0])
+
 out = {"meta": {"generado": datetime.datetime.now().isoformat(timespec="minutes"), "hoy": HOY.isoformat(),
                 "ventana12": VENT12, "review_d": REVIEW_D, "inv_pol": INV_POL, "z": Z, "lt_default": LT_DEFAULT,
                 "corte_ec": CORTE_EC, "quincenas": QUINCENAS, "seas": SEAS, "seas_raw": idx,
@@ -525,7 +528,7 @@ out = {"meta": {"generado": datetime.datetime.now().isoformat(timespec="minutes"
                 "imports_drive": DRV.get("imports", [])},
        "paises": paises_out, "pipeline": pipe, "hist": hist, "rebal": rebal, "consol": consol,
        "sin_detalle": SIN_DETALLE, "transito_registro": TR_REG,
-       "control": {"corte": CTRL_META, "lineas": CTRL, "ops_sin_detalle": CTRL_SIN, "consistencia": CONSIST}}
+       "propuestas": PROPUESTAS, "control": {"corte": CTRL_META, "lineas": CTRL, "ops_sin_detalle": CTRL_SIN, "consistencia": CONSIST}}
 (D / "plan.json").write_text(json.dumps(out, ensure_ascii=False, default=str))
 for pais, b in paises_out.items():
     it = b["items"]

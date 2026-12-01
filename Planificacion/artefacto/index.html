@@ -128,6 +128,25 @@ input[type=search],input[type=text],input[type=number],select.f,textarea{font:in
 .debate{border-left:4px solid var(--violet);background:var(--violet-soft);padding:12px 14px;border-radius:4px}
 .debate p{margin:.3em 0}
 svg text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
+.oc{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin-bottom:20px;min-width:0}
+.oc-h{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:14px 16px;border-bottom:1px solid var(--line)}
+.oc-h h3{font-size:18px}
+.oc-h .r{margin-left:auto;text-align:right}
+.oc-b{padding:12px 16px;display:flex;flex-direction:column;gap:12px}
+.tpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 14px;background:var(--surface-2);border-radius:4px;padding:10px 12px}
+.tpl div{display:flex;flex-direction:column;min-width:0}
+.tpl dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tpl dd{margin:0;font-size:13px}
+.oc input[type=number]{width:84px;text-align:right;font-variant-numeric:tabular-nums;padding:4px 6px}
+.oc input.miss{border-color:var(--red);background:var(--red-soft)}
+.oc tr.off td{opacity:.45}
+.oc-f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.oc-f .tot{font-family:var(--f-display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.oc-f .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.confirm{border:2px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.state{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:4px;font-size:13.5px}
+.state.ok{background:var(--green-soft);color:var(--green)} .state.wait{background:var(--accent-soft);color:var(--accent)} .state.err{background:var(--red-soft);color:var(--red)}
+.state a{color:inherit;font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -142,6 +161,7 @@ svg text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
     </div>
     <nav aria-label="Secciones">
       <a href="#quincena" data-v="quincena">Quincena</a>
+      <a href="#ordenes" data-v="ordenes">Órdenes de compra</a>
       <a href="#calendario" data-v="calendario">Calendario</a>
       <a href="#calidad" data-v="calidad">Calidad ABC-XYZ</a>
       <a href="#rebalanceo" data-v="rebalanceo">Rebalanceo</a>
@@ -157,8 +177,10 @@ svg text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
 
 <script>
 const PAISES={EC:{n:"Ecuador",m:"USD"},CO:{n:"Colombia",m:"COP"},CR:{n:"Costa Rica",m:"USD"}};
-const VIEWS=["quincena","calendario","calidad","rebalanceo","importaciones","catalogo","metodo"];
-const st={P:null,pais:"EC",pol:"est",q:"",cat:null,prov:"todos",db:null,user:null,me:null,canWrite:null,dec:{},con:{},loadedDec:false,loadedCon:false};
+const VIEWS=["quincena","ordenes","calendario","calidad","rebalanceo","importaciones","catalogo","metodo"];
+const TRIGGER_OC="trig_01Y7kyZKx47nEk2XaDweYtvb";
+const ODOO_URL="https://vicomer.odoo.com";
+const st={ord:{},edit:{},confirm:null,ordMsg:{},mcp:null,canEdit:null,meName:"",P:null,pais:"EC",pol:"est",q:"",cat:null,prov:"todos",db:null,user:null,me:null,canWrite:null,dec:{},con:{},loadedDec:false,loadedCon:false};
 try{const p=localStorage.getItem("dp_pais");if(p&&PAISES[p])st.pais=p;const pl=localStorage.getItem("dp_pol");if(pl)st.pol=pl}catch(e){}
 
 function el(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const[k,v]of Object.entries(attrs)){if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v)}for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(String(k)))}return e}
@@ -237,6 +259,7 @@ function section(v,title,arr,col,sub){
     const grp=el("div",{class:"grp"},el("div",{class:"grp-h"},el("h3",{text:prov}),
       el("span",{class:"mono muted",text:"lead time "+lt.lt+" d (p90 "+lt.lt_p90+")"}),
       el("span",{class:"r num",text:n0(sumBy(neto,x=>x))+" uds · "+money(val)+" al costo · FOB ≈ "+money(val/1.35)})));
+    grp.querySelector(".grp-h").append(el("a",{href:"#ordenes",style:"color:var(--accent);font-size:12.5px",text:"Armar orden de compra →"}));
     grp.append(skuTable(xs,true));wrap.append(grp)});
   v.append(wrap);
 }
@@ -259,6 +282,111 @@ function skuTable(xs,decide){
   t.append(tb);return el("div",{class:"tbl"},t);
 }
 function seg(opts,cur,on){const s=el("div",{class:"seg",role:"group"});for(const[k,l]of opts)s.append(el("button",{type:"button","aria-pressed":String(cur===k),onclick:()=>on(k),text:l}));return s}
+
+/* ------------------------------------------------ vista: órdenes de compra sugeridas */
+const FIELD_L={picking_type_id:"Entrega en",user_id:"Comprador",fiscal_position_id:"Régimen fiscal",incoterm_id:"Incoterm",currency_id:"Moneda",payment_term_id:"Plazo de pago"};
+function ordLines(p){
+  const e=st.edit[p.id]||(st.edit[p.id]={});
+  return p.lineas.map(l=>{const o=e[l.product_id]||{};const qty=o.qty!=null?o.qty:(st.pol==="8m"?l.qty_8m:l.qty_est);const precio=o.precio!=null?o.precio:l.precio;
+    return {...l,qty,precio,incluir:o.incluir!=null?o.incluir:qty>0}});
+}
+function ordState(p){const d=st.ord[p.id];return d||null}
+function vOrdenes(v){
+  const P=st.P;const props=(P.propuestas||[]).filter(p=>p.pais===st.pais);
+  v.append(el("h2",{text:"Órdenes de compra sugeridas"}),el("p",{class:"lede",text:"Una orden por proveedor con lo que hay que pedir esta quincena y la próxima. La cabecera copia la forma de las OC de importación que ya están en Odoo para ese proveedor. Al aprobar, se crea en Odoo como borrador: nadie la confirma ni la envía al proveedor desde aquí."}));
+  if(!props.length){v.append(el("div",{class:"notice",text:st.pais==="CR"?"Costa Rica se abastece bajo pedido: no hay órdenes sugeridas.":"No hay SKU de "+PAISES[st.pais].n+" que necesiten orden de compra en esta quincena ni en la próxima."}));return}
+  const f=el("div",{class:"filters"},el("span",{class:"muted",text:"Cantidad sugerida:"}),
+    seg([["est","Estadística (LT + 15 d + SS)"],["8m","Plan Thor (8 meses)"]],st.pol,k=>{st.pol=k;st.edit={};try{localStorage.setItem("dp_pol",k)}catch(e){}render()}));
+  v.append(f);
+  if(!st.db)v.append(el("div",{class:"notice",style:"margin-bottom:16px",text:"Para aprobar órdenes abre la página en claude.ai con tu sesión iniciada."}));
+  else if(st.canEdit===false)v.append(el("div",{class:"notice",style:"margin-bottom:16px",text:"Puedes revisar las órdenes. Aprobarlas requiere permiso de edición del asistente."}));
+  props.forEach(p=>v.append(ordCard(p)));
+}
+function ordCard(p){
+  const m=p.moneda||"USD";const L=ordLines(p);const d=ordState(p);const locked=d&&["aprobada","creando","creada"].includes(d.estado);
+  const inc=L.filter(l=>l.incluir&&l.qty>0);const sinPrecio=inc.filter(l=>!(l.precio>0));
+  const total=sumBy(inc,l=>l.qty*(l.precio||0));
+  const card=el("section",{class:"oc",id:"oc-"+p.id,"aria-label":"Orden "+p.partner});
+  card.append(el("div",{class:"oc-h"},el("h3",{text:p.partner}),el("span",{class:"chip",text:p.familia}),
+    el("span",{class:"mono muted",text:"lead time "+p.lt+" d · llegada estimada "+fdate(p.date_planned)}),
+    el("span",{class:"r"},el("div",{class:"num",style:"font-weight:600",text:money(total,m)+" FOB"}),el("div",{class:"muted",style:"font-size:12px",text:n0(sumBy(inc,l=>l.qty))+" uds · "+inc.length+" líneas"}))));
+  const b=el("div",{class:"oc-b"});
+  const t=p.plantilla||{};const val=x=>Array.isArray(x)?x[1]:(x||"—");
+  const dl=el("dl",{class:"tpl"},el("div",{},el("dt",{text:"Compañía"}),el("dd",{text:p.pais==="EC"?"VICOMER S.A.S.":"VINTRAL S.A.S."})),
+    ...["picking_type_id","user_id","fiscal_position_id","incoterm_id","currency_id"].map(k=>el("div",{title:(t.src||{})[k]||""},el("dt",{text:FIELD_L[k]}),el("dd",{text:val(t[k])}))),
+    el("div",{style:"grid-column:1/-1"},el("dt",{text:"Condiciones en notas"}),el("dd",{text:t.notes_base||"—"})),
+    el("div",{style:"grid-column:1/-1"},el("dt",{text:"Forma copiada de"}),el("dd",{class:"mono",text:(t.ref||[]).join(" · ")||"—"})));
+  b.append(dl);
+  (t.avisos||[]).forEach(a=>b.append(el("div",{class:"flag",text:a})));
+  if((p.borradores_abiertos||[]).length)b.append(el("div",{class:"flag"},el("b",{text:"Ya hay OC abiertas con este proveedor en Odoo: "}),p.borradores_abiertos.map(o=>o.name+" ("+(o.state==="draft"?"borrador":"enviada")+", "+money(o.total,m)+", "+fdate(o.fecha)+")").join(" · ")+". Las líneas marcadas «ya en» muestran lo que esas OC ya incluyen; revisa que no dupliques."));
+  // estado de la orden
+  if(d)b.append(ordStatus(p,d));
+  // tabla
+  const tb=el("tbody");
+  L.forEach(l=>{const key=l.product_id;const e=st.edit[p.id];
+    const setE=(k,vv)=>{e[key]=Object.assign({},e[key]||{},{[k]:vv});};
+    const qIn=el("input",{type:"number",min:"0",step:"1",id:"q-"+p.id+"-"+key,value:String(l.qty),disabled:locked,"aria-label":"Cantidad "+l.cod,onchange:ev=>{setE("qty",Math.max(0,Math.round(Number(ev.target.value)||0)));refreshCard(p)}});
+    const pIn=el("input",{type:"number",min:"0",step:"0.01",id:"p-"+p.id+"-"+key,value:l.precio!=null?String(l.precio):"",placeholder:"PI",class:l.incluir&&!(l.precio>0)?"miss":"",disabled:locked,"aria-label":"Precio FOB "+l.cod,title:l.precio_fuente?"Último precio: "+l.precio_fuente:"Sin precio histórico en Odoo: tomarlo de la PI",onchange:ev=>{const n=ev.target.value===""?null:Number(ev.target.value);setE("precio",n);refreshCard(p)}});
+    const cb=el("input",{type:"checkbox",id:"i-"+p.id+"-"+key,checked:l.incluir,disabled:locked,"aria-label":"Incluir "+l.cod,onchange:ev=>{setE("incluir",ev.target.checked);refreshCard(p)}});
+    tb.append(el("tr",{class:l.incluir?"":"off"},el("td",{},cb),
+      el("td",{class:"sku"},el("b",{text:l.cod}),el("span",{text:l.descripcion,title:l.descripcion})),
+      el("td",{},el("span",{class:"chip "+(l.urg==="próxima quincena"?"amber":"red"),text:l.dias_limite!=null&&l.dias_limite<0?"hace "+(-l.dias_limite)+" d":l.urg})),
+      el("td",{class:"r num",text:n0(l.stock)+" / "+n0(l.transito)}),
+      el("td",{class:"r num",text:n0(l.base,1)}),
+      el("td",{class:"r num"},el("span",{text:n0(st.pol==="8m"?l.qty_8m:l.qty_est)}),l.rebal?el("div",{},el("span",{class:"chip violet",text:"−"+l.rebal+" traslado"})):null,(l.en_borrador||[]).length?el("div",{},el("span",{class:"chip amber",title:"Ya incluido en OC abierta",text:"ya en "+l.en_borrador.join(", ")})):null),
+      el("td",{class:"r"},qIn),
+      el("td",{class:"r"},pIn,l.precio_fuente&&/verificar/.test(l.precio_fuente)?el("div",{class:"mono",style:"font-size:10.5px;color:var(--amber)",text:"verificar"}):null),
+      el("td",{class:"r num",text:l.incluir&&l.precio>0?money(l.qty*l.precio,m):"—"})))});
+  b.append(el("div",{class:"tbl"},el("table",{},el("thead",{},el("tr",{},...["","SKU","Urgencia","Stock / tránsito","Venta/mes","Sugerido","Cantidad","Precio FOB","Subtotal"].map((h,i)=>el("th",{class:i>=3?"r":"",text:h})))),tb)));
+  card.append(b);
+  // pie: referencia PI + aprobar
+  const foot=el("div",{class:"oc-f"},el("div",{},el("div",{class:"muted",style:"font-size:11px;text-transform:uppercase;letter-spacing:.06em",text:"Total FOB"}),el("div",{class:"tot",text:money(total,m)})));
+  const e=st.edit[p.id];
+  const ref=el("input",{type:"text",id:"ref-"+p.id,placeholder:"N.º de PI (opcional)",value:e._ref||"",disabled:locked,style:"width:180px",oninput:ev=>{e._ref=ev.target.value}});
+  const r=el("div",{class:"r"},ref);
+  if(sinPrecio.length&&!locked)r.append(el("span",{class:"msg err",text:sinPrecio.length+" línea(s) sin precio: escríbelo o desmárcala."}));
+  const can=!!st.db&&st.canEdit!==false&&!locked&&inc.length>0&&!sinPrecio.length;
+  if(!locked)r.append(el("button",{class:"btn",type:"button",disabled:!can,onclick:()=>{st.confirm=p.id;refreshCard(p)},text:"Aprobar y crear borrador en Odoo"}));
+  foot.append(r);card.append(foot);
+  if(st.confirm===p.id&&!locked){
+    card.append(el("div",{class:"oc-b"},el("div",{class:"confirm"},
+      el("b",{text:"¿Crear en Odoo una OC en borrador para "+p.partner+" en "+(p.pais==="EC"?"VICOMER S.A.S.":"VINTRAL S.A.S.")+" por "+money(total,m)+" ("+inc.length+" líneas, "+n0(sumBy(inc,l=>l.qty))+" uds)?"}),
+      el("span",{text:"Queda en borrador con la forma de "+((t.ref||[])[0]||"las OC de importación")+". No se confirma ni se envía al proveedor; Compras la revisa contra la PI."}),
+      el("div",{class:"btns"},el("button",{class:"btn",type:"button",id:"ok-"+p.id,onclick:ev=>aprobar(p,ev.target),text:"Sí, crear borrador"}),el("button",{class:"btn sec",type:"button",onclick:()=>{st.confirm=null;refreshCard(p)},text:"Cancelar"})))));
+  }
+  return card;
+}
+function ordStatus(p,d){
+  const m=p.moneda||"USD";
+  if(d.estado==="creada")return el("div",{class:"state ok"},el("b",{text:"Creada en Odoo: "}),el("a",{href:ODOO_URL+"/web#id="+d.odoo_id+"&model=purchase.order&view_type=form",target:"_blank",rel:"noopener",text:(d.odoo_po||"OC")+" (borrador) ↗"}),el("span",{text:"· "+money(d.odoo_total!=null?d.odoo_total:d.total,m)+(d.creada_en?" · "+String(d.creada_en).slice(0,16).replace("T"," "):"")}),d.nota?el("span",{class:"muted",text:d.nota}):null);
+  if(d.estado==="error"){const box=el("div",{class:"state err"},el("b",{text:"No se creó: "}),el("span",{text:d.error||"error sin detalle"}));
+    if(st.db&&st.canEdit!==false)box.append(el("button",{class:"btn sec",type:"button",onclick:async ev=>{ev.target.disabled=true;try{await st.db.doc("ordenes/"+p.id).update({estado:"aprobada",error:null,reintento_en:new Date().toISOString()});await disparar(p)}catch(e){ev.target.disabled=false}},text:"Reintentar"}));
+    return box}
+  const msg=st.ordMsg[p.id];
+  return el("div",{class:"state wait"},el("b",{text:d.estado==="creando"?"Creando en Odoo…":"Aprobada, en cola. "}),el("span",{text:msg||"La crea la tarea en la nube en unos minutos; si no se pudo avisarle, en la próxima pasada (8:47 o 14:47, lunes a viernes)."}));
+}
+function refreshCard(p){const old=document.getElementById("oc-"+p.id);if(!old)return;const n=ordCard(p);old.replaceWith(n)}
+async function aprobar(p,btn){
+  btn.disabled=true;const L=ordLines(p).filter(l=>l.incluir&&l.qty>0);const e=st.edit[p.id]||{};
+  const doc={estado:"aprobada",pais:p.pais,company_id:p.company_id,partner_id:p.partner_id,partner:p.partner,moneda:p.moneda||"USD",
+    date_planned:p.date_planned,plantilla:p.plantilla,quincena:(st.P.meta.quincenas||[])[0],politica:st.pol,partner_ref:(e._ref||"").trim()||null,
+    lineas:L.map(l=>({product_id:l.product_id,cod:l.cod,qty:l.qty,precio:Number(l.precio),incluir:true,sugerido:st.pol==="8m"?l.qty_8m:l.qty_est})),
+    total:Math.round(sumBy(L,l=>l.qty*l.precio)*100)/100,aprobado_por:st.me||"",aprobado_por_nombre:st.meName||"",aprobado_en:new Date().toISOString()};
+  try{await st.db.doc("ordenes/"+p.id).set(doc)}
+  catch(err){btn.disabled=false;st.ordMsg[p.id]=null;alertCard(p,err&&err.code==="invalid_argument"?"No tienes permiso para aprobar órdenes en este asistente.":"No se pudo guardar la aprobación. Revisa la conexión e intenta de nuevo.");return}
+  st.confirm=null;await disparar(p);
+}
+async function disparar(p){
+  if(!st.mcp){st.ordMsg[p.id]="Se crea en la próxima pasada de la tarea (8:47 o 14:47, lunes a viernes).";refreshCard(p);return}
+  try{await st.mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:TRIGGER_OC,text:"Orden aprobada en el asistente: "+p.id});
+    st.ordMsg[p.id]="Tarea avisada: la OC aparece aquí en unos minutos.";}
+  catch(err){const c=err&&err.code;
+    st.ordMsg[p.id]=c==="approval_required"?"Para crearla al instante, permite que la página use Claude Code Remote cuando claude.ai lo pida. Si no, se crea en la próxima pasada (8:47 o 14:47).":
+      c==="server_not_connected"||c==="not_in_manifest"||c==="blocked_by_policy"?"No se pudo avisar a la tarea desde tu cuenta; se crea en la próxima pasada (8:47 o 14:47, lunes a viernes).":
+      "El aviso a la tarea no se confirmó; si no aparece en unos minutos, se crea en la próxima pasada (8:47 o 14:47).";}
+  refreshCard(p);
+}
+function alertCard(p,t){const c=document.getElementById("oc-"+p.id);if(c)c.querySelector(".oc-f").append(el("span",{class:"msg err",text:t}))}
 
 /* ------------------------------------------------ vista: calendario */
 function vCalendario(v){
@@ -456,6 +584,7 @@ function vMetodo(v){
     el("li",{text:"CBM por modelo: el armado a contenedor de 76 CBM se hace con la matriz Hyxion; aquí solo se suman unidades y valor."}),
     el("li",{text:"Demanda reprimida por quiebre: un SKU agotado vende cero aunque haya demanda. El pronóstico lo subestima y la ficha lo marca."}),
     el("li",{text:"Costo unitario: es el costo de Odoo (landed). El FOB se aproxima dividiendo por 1,35, el factor del modelo de agosto; el costeo real va por categoría."}))));
+  d.append(sec("Órdenes de compra en Odoo",el("p",{text:"Al aprobar una orden se guarda en la base del asistente y se avisa a una tarea en la nube, que la crea en Odoo con purchase.order en estado borrador: proveedor, compañía, entrega, comprador, régimen fiscal, incoterm y condiciones copiados de las OC de importación existentes de ese proveedor. Cada OC lleva en notas la marca [PLAN-DEM:id], que impide crearla dos veces. La tarea nunca confirma, edita ni borra órdenes. Tope por orden: USD 400.000."})));
   d.append(sec("Corrida quincenal",el("p",{text:"El 1 y el 16 de cada mes a las 07:12 (hora de Ecuador) una tarea en la nube vuelve a extraer Odoo, suma el contenido cargado aquí, recalcula el plan, republica esta página y envía el resumen de la quincena por correo. Generado: "+me.generado.replace("T"," ")+"."})));
   v.append(d);
 }
@@ -468,7 +597,7 @@ function render(){
   document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===cur?"page":"false"));
   const ps=document.getElementById("paisSel");ps.replaceChildren(...Object.keys(PAISES).map(k=>el("button",{type:"button","aria-pressed":String(st.pais===k),onclick:()=>{st.pais=k;st.cat=null;st.prov="todos";try{localStorage.setItem("dp_pais",k)}catch(e){}render()},text:PAISES[k].n})));
   const v=el("div");main.append(v);
-  ({quincena:vQuincena,calendario:vCalendario,calidad:vCalidad,rebalanceo:vRebal,importaciones:vImpo,catalogo:vCatalogo,metodo:vMetodo})[cur](v);
+  ({quincena:vQuincena,ordenes:vOrdenes,calendario:vCalendario,calidad:vCalidad,rebalanceo:vRebal,importaciones:vImpo,catalogo:vCatalogo,metodo:vMetodo})[cur](v);
 }
 window.addEventListener("hashchange",()=>{window.scrollTo(0,0);render()});
 
@@ -481,7 +610,10 @@ async function boot(){
   if(!db)return;
   st.db=db;
   try{st.user=await window.claude.use("user")}catch(e){st.user=null}
-  if(st.user){try{st.me=await st.user.id()}catch(e){}try{st.canWrite=await st.user.can("data.write")}catch(e){st.canWrite=null}}
+  if(st.user){try{st.me=await st.user.id()}catch(e){}try{st.canWrite=await st.user.can("data.write")}catch(e){st.canWrite=null}
+    try{st.canEdit=await st.user.canEdit()}catch(e){st.canEdit=null}try{const me=await st.user.me();st.meName=(me&&me.name)||""}catch(e){}}
+  db.collection("ordenes").onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());st.ord=m;if((location.hash||"").slice(1)==="ordenes"&&!document.activeElement.closest(".oc"))render()},()=>{});
+  (async()=>{try{st.mcp=await window.claude.use("mcp")}catch(e){st.mcp=null}})();
   db.collection("decisiones").onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());st.dec=m;st.loadedDec=true;if(!document.querySelector("select.dec:focus"))render()},()=>{});
   db.collection("contenido").onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());st.con=m;st.loadedCon=true;if((location.hash||"").slice(1)==="importaciones"&&!document.activeElement.closest(".form"))render()},()=>{});
   render();
