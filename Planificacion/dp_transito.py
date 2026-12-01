@@ -26,7 +26,8 @@ OUT = ROOT / "data" / "dp" / "control_impo_compartido.json"
 norm = lambda s: re.sub(r"[\s\-_\.]", "", (s or "").upper())
 
 # Alias de documentos de proveedor → código de Odoo (versión LP / nombre de fábrica)
-ALIAS_DOC = {"HRT4806ULP": "HRT4806UM1", "HRT3618ULP": "HRT3618UM1", "TRG3601LP": "TRG3601",
+ALIAS_DOC = {"HRT4806ULP": "HRT4806UM1", "HRT3606ULP": "HRT3618UM1",  # confirmado por GG 2026-12-01: mismo rangetop 36" (P00014)
+             "HRT3618ULP": "HRT3618UM1", "TRG3601LP": "TRG3601",
              "TMO24": "TMO24H", "M970": "H9", "HIO16": "HIO16", "TMO30": "TMO30H", "RSG36BLP": "RSG36B"}
 CERRADA = re.compile(r"^(Entregada|Cerrada|Planificaci|Reclamo)", re.I)
 # código + separador obligatorio (espacio y/o "x") + cantidad; así "MK04SS304" no se parte en "MK04SS30 4"
