@@ -36,6 +36,9 @@ y `files={"plan.json": "data/dp/plan.json"}`. No pasar `capabilities` (se conser
 - Ecuador: Perseo hasta 2026-07-31, Odoo desde 2026-08-01. Nunca los dos para un mes.
 - NC de Perseo: solo las que reversan ≥ 98 % de la factura reingresan unidades.
 - Intercompañía (VICOMER/VINTRAL/3-102-940094) fuera de la demanda.
+- **Stock = solo producto tipo A.** Ecuador: únicamente `TURI/Existencias` (`UBIC_A` en dp_modelo.py;
+  instrucción del GG 2026-12-01). Tipo A2/B/C/O, consignación/despacho y obsequios no cubren demanda;
+  se muestran aparte como "fuera de tipo A".
 - Repuestos (`-F-C/E/M-`), servicios, obsequios y cargos no se planifican.
 - Venta de proyecto (un mes > 50 % del año) se reemplaza por la mediana de los otros meses, solo en el pronóstico.
 - ABC 80/95 sobre venta 12 m; XYZ por CV con ≥ 3 meses de venta (misma regla que el módulo del tablero EEFF).

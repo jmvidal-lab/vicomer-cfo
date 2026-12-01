@@ -31,8 +31,11 @@ stock = {}
 for r in q:
     pid, _ = m2o(r["product_id"]); cid, _ = m2o(r["company_id"])
     if cid not in CIAS or not pid: continue
-    e = stock.setdefault(CIAS[cid], {}).setdefault(str(pid), {"q": 0, "res": 0})
+    e = stock.setdefault(CIAS[cid], {}).setdefault(str(pid), {"q": 0, "res": 0, "loc": {}})
     e["q"] += r["quantity"] or 0; e["res"] += r["reserved_quantity"] or 0
+    ln = m2o(r["location_id"])[1] or "?"
+    l = e["loc"].setdefault(ln, {"q": 0, "res": 0})
+    l["q"] += r["quantity"] or 0; l["res"] += r["reserved_quantity"] or 0
 OUT["stock"] = stock; print("quants", len(q))
 
 # 2) Demanda: facturas de venta publicadas por compañía, ids explícitos (regla l10n_ec)

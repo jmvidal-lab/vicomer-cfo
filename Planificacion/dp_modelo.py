@@ -162,14 +162,23 @@ for mm in range(1, 13):
 SEAS = {m: round(0.5 + 0.5 * v, 3) for m, v in idx.items()}
 
 # ---------------------------------------------------------------- stock, tránsito, costos
+# Stock disponible para planificar: solo la ubicación de producto tipo A de cada país (instrucción del
+# Gerente General, 2026-12-01). Tipo A2/B/C/O, consignación/despacho y obsequios no cubren demanda: se
+# guardan aparte en "otros" para que se vean. Un país sin regla usa todas sus ubicaciones internas.
+UBIC_A = {"EC": {"TURI/Existencias"}}
 stock = {pais: {} for pais in ("EC", "CO", "CR")}
 for pais, d in O["stock"].items():
     for pid, e in d.items():
         p = PRODS.get(pid)
         if not p: continue
         k = norm(p.get("default_code") or "ID" + pid)
-        cur = stock[pais].setdefault(k, {"q": 0, "res": 0})
-        cur["q"] += e["q"]; cur["res"] += e["res"]
+        cur = stock[pais].setdefault(k, {"q": 0, "res": 0, "otros": {}})
+        if pais in UBIC_A and e.get("loc"):
+            for ln, v in e["loc"].items():
+                if ln in UBIC_A[pais]: cur["q"] += v["q"]; cur["res"] += v["res"]
+                elif abs(v["q"]) > 1e-9: cur["otros"][ln] = cur["otros"].get(ln, 0) + v["q"]
+        else:
+            cur["q"] += e["q"]; cur["res"] += e["res"]
         if k not in info:
             info[k] = {"cod": p.get("default_code") or "", "nombre": (p.get("name") or "")[:70],
                        "cat": (p.get("categ_id") or [0, "—"])[1], "pid": pid}
@@ -323,7 +332,7 @@ def quincena_de(fecha):
 
 paises_out = {}
 for pais in ("EC", "CO", "CR"):
-    skus = set(serie[pais]) | {k for k, v in stock[pais].items() if v["q"] > 0}
+    skus = set(serie[pais]) | {k for k, v in stock[pais].items() if v["q"] > 0 or v.get("otros")}
     meses_dato = sorted({m for s in serie[pais].values() for m in s["u"]})
     v12 = [m for m in VENT12 if (not meses_dato) or m >= meses_dato[0]]
     n12 = max(1, len(v12))
@@ -354,7 +363,7 @@ for pais in ("EC", "CO", "CR"):
         xyz = None if cv is None else ("X" if cv < 0.5 else "Y" if cv <= 1.0 else "Z")
         sd = statistics.pstdev(u12) if len(u12) > 1 else 0
         hist_tot = sum(s["u"].values()); ult_venta = max([m for m, u in s["u"].items() if u > 0], default=None)
-        st_ = stock[pais].get(k, {"q": 0, "res": 0})
+        st_ = stock[pais].get(k, {"q": 0, "res": 0, "otros": {}})
         tr = transito[pais].get(k, [])
         tr_u = sum(t["uds"] for t in tr)
         cu = costo_u(pais, k)
@@ -368,7 +377,10 @@ for pais in ("EC", "CO", "CR"):
                       "stock": round(st_["q"], 1), "reservado": round(st_["res"], 1),
                       "transito": round(tr_u, 1), "tr_det": tr, "costo_u": round(cu, 2),
                       "precio_u": None if precio is None else round(precio, 2),
-                      "stock_val": round(max(0, st_["q"]) * cu, 2), "proyecto": proyecto})
+                      "stock_val": round(max(0, st_["q"]) * cu, 2), "proyecto": proyecto,
+                      "stock_otros": {k2: round(v2, 1) for k2, v2 in st_.get("otros", {}).items()},
+                      "stock_otros_u": round(sum(st_.get("otros", {}).values()), 1),
+                      "stock_otros_val": round(max(0, sum(st_.get("otros", {}).values())) * cu, 2)})
     # ABC por valor de venta 12 m (Pareto 80/95), igual que el tablero
     tot = sum(max(0, x["v12"]) for x in items); ac = 0
     for x in sorted(items, key=lambda x: -x["v12"]):
