@@ -140,6 +140,7 @@ svg text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
 .oc input[type=number]{width:84px;text-align:right;font-variant-numeric:tabular-nums;padding:4px 6px}
 .oc input.miss{border-color:var(--red);background:var(--red-soft)}
 .oc tr.off td{opacity:.45}
+.oc tr.flash td{background:var(--accent-soft);transition:background .3s}
 .oc-f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
 .oc-f .tot{font-family:var(--f-display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .oc-f .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -286,6 +287,9 @@ function seg(opts,cur,on){const s=el("div",{class:"seg",role:"group"});for(const
 /* ------------------------------------------------ vista: órdenes de compra sugeridas */
 const FIELD_L={picking_type_id:"Entrega en",user_id:"Comprador",fiscal_position_id:"Régimen fiscal",incoterm_id:"Incoterm",currency_id:"Moneda",payment_term_id:"Plazo de pago"};
 const borKey=p=>p.pais+"-"+p.partner_id;      // el borrador guardado sobrevive al cambio de quincena
+// Estado de edición vigente de una orden. Los manejadores de clic lo piden en el momento del clic, nunca
+// guardan una referencia del render: la sincronización con la base puede haber reemplazado el objeto.
+function edOf(p){if(!st.edit[p.id])ordLines(p);return st.edit[p.id]}
 function ordLines(p){
   if(!st.edit[p.id]){const sv=st.bor[borKey(p)];st.edit[p.id]=sv?Object.assign({},sv.lineas||{},{_ref:sv.ref||""}):{};}
   const e=st.edit[p.id];
@@ -341,16 +345,16 @@ function ordCard(p){
   if(d)b.append(ordStatus(p,d));
   // tabla
   const tb=el("tbody");
-  L.forEach(l=>{const key=l.agregado?l.key:l.product_id;const e=st.edit[p.id];
-    const setE=(k,vv)=>{if(l.agregado){e._extra[l.idx][k]=vv}else{e[key]=Object.assign({},e[key]||{},{[k]:vv})}st.dirty[p.id]=true;st.saveMsg[p.id]=null;};
+  L.forEach(l=>{const key=l.agregado?l.key:l.product_id;
+    const setE=(k,vv)=>{const e=edOf(p);if(l.agregado){if(e._extra&&e._extra[l.idx])e._extra[l.idx][k]=vv}else{e[key]=Object.assign({},e[key]||{},{[k]:vv})}st.dirty[p.id]=true;st.saveMsg[p.id]=null;};
     const qIn=el("input",{type:"number",min:"0",step:"1",id:"q-"+p.id+"-"+key,value:String(l.qty),disabled:locked,"aria-label":"Cantidad "+l.cod,onchange:ev=>{setE("qty",Math.max(0,Math.round(Number(ev.target.value)||0)));refreshCard(p)}});
     const pIn=el("input",{type:"number",min:"0",step:"0.01",id:"p-"+p.id+"-"+key,value:l.precio!=null?String(l.precio):"",placeholder:"PI",class:l.incluir&&!(l.precio>0)?"miss":"",disabled:locked,"aria-label":"Precio FOB "+l.cod,title:l.precio_fuente?"Último precio: "+l.precio_fuente:"Sin precio histórico en Odoo: tomarlo de la PI",onchange:ev=>{const n=ev.target.value===""?null:Number(ev.target.value);setE("precio",n);refreshCard(p)}});
     const cb=el("input",{type:"checkbox",id:"i-"+p.id+"-"+key,checked:l.incluir,disabled:locked,"aria-label":"Incluir "+l.cod,onchange:ev=>{setE("incluir",ev.target.checked);refreshCard(p)}});
-    tb.append(el("tr",{class:l.incluir?"":"off"},el("td",{},cb),
+    tb.append(el("tr",{id:"row-"+p.id+"-"+(l.agregado?l.key:l.product_id),"data-pid":l.product_id||"",class:(l.incluir?"":"off")+(st.flash&&st.flash.id===p.id&&st.flash.key===String(l.agregado?l.key:l.product_id)?" flash":"")},el("td",{},cb),
       el("td",{class:"sku"},el("b",{text:l.cod}),el("span",{text:l.descripcion,title:l.descripcion})),
       el("td",{},l.agregado?el("div",{style:"display:flex;gap:6px;align-items:center;flex-wrap:wrap"},el("span",{class:"chip "+(l.nota?"amber":"violet"),title:l.nota?"Producto sin ficha en Odoo: va como nota en la OC":"Agregado a mano",text:l.nota?"nuevo · nota":"agregado"}),
           !l.nota&&l.urg_plan?el("span",{class:"chip "+(/atrasada|esta quincena/.test(l.urg_plan)?"red":l.urg_plan==="próxima quincena"?"amber":l.urg_plan==="cubierto"?"green":""),title:(l.politica||"")+(l.clase?" · clase "+l.clase:"")+(l.cob_d!=null?" · cobertura "+n0(l.cob_d)+" d":""),text:l.urg_plan+(l.clase?" · "+l.clase:"")}):null,
-          locked?null:el("button",{class:"x",type:"button","aria-label":"Quitar "+l.cod,style:"border:1px solid var(--line);background:none;border-radius:4px;color:var(--muted);cursor:pointer;padding:0 6px",onclick:()=>{e._extra.splice(l.idx,1);st.dirty[p.id]=true;refreshCard(p)},text:"Quitar"})):
+          locked?null:el("button",{class:"x",type:"button","aria-label":"Quitar "+l.cod,style:"border:1px solid var(--line);background:none;border-radius:4px;color:var(--muted);cursor:pointer;padding:0 6px",onclick:()=>{const e=edOf(p);(e._extra||[]).splice(l.idx,1);st.dirty[p.id]=true;refreshCard(p)},text:"Quitar"})):
         el("span",{class:"chip "+(l.urg==="próxima quincena"?"amber":"red"),text:l.dias_limite!=null&&l.dias_limite<0?"hace "+(-l.dias_limite)+" d":l.urg})),
       el("td",{class:"r num"},el("span",{text:l.stock==null?"—":n0(l.stock)+" / "+n0(l.transito)}),
         l.agregado&&l.eta?el("div",{class:"mono",style:"font-size:10.5px;color:"+(l.gap>0?"var(--red)":"var(--muted)"),text:"llega "+fdate(l.eta)+(l.gap>0?" · "+l.gap+" d sin stock":"")}):null,
@@ -366,7 +370,7 @@ function ordCard(p){
   // pie: referencia PI + aprobar
   const foot=el("div",{class:"oc-f"},el("div",{},el("div",{class:"muted",style:"font-size:11px;text-transform:uppercase;letter-spacing:.06em",text:"Total FOB"}),el("div",{class:"tot",text:money(total,m)})));
   const e=st.edit[p.id];
-  const ref=el("input",{type:"text",id:"ref-"+p.id,placeholder:"N.º de PI (opcional)",value:e._ref||"",disabled:locked,style:"width:180px",oninput:ev=>{e._ref=ev.target.value;st.dirty[p.id]=true},onchange:()=>refreshCard(p)});
+  const ref=el("input",{type:"text",id:"ref-"+p.id,placeholder:"N.º de PI (opcional)",value:e._ref||"",disabled:locked,style:"width:180px",oninput:ev=>{edOf(p)._ref=ev.target.value;st.dirty[p.id]=true},onchange:()=>refreshCard(p)});
   const r=el("div",{class:"r"},ref);
   if(!locked){
     const sv=st.bor[borKey(p)];const dirty=!!st.dirty[p.id];const sm=st.saveMsg[p.id];
@@ -388,31 +392,40 @@ function ordCard(p){
   return card;
 }
 function addPanel(p){
-  const e=st.edit[p.id];const box=el("div",{class:"addp",style:"display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:6px;padding:10px 12px"});
+  const box=el("div",{class:"addp",style:"display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:6px;padding:10px 12px"});
   box.append(el("b",{style:"font-size:13px",text:"Agregar producto a esta orden"}));
   const q=el("input",{type:"search",id:"add-q-"+p.id,placeholder:"Código o nombre (mín. 2 letras)",style:"flex:1 1 240px",autocomplete:"off"});
   const res=el("div",{style:"display:flex;flex-direction:column;gap:4px"});
   const msg=el("span",{class:"msg"});
-  const ya=new Set(ordLines(p).filter(l=>l.product_id).map(l=>String(l.product_id)));
+  const irA=(key,txt)=>{st.flash={id:p.id,key:String(key),txt};refreshCard(p);
+    setTimeout(()=>{const row=document.getElementById("row-"+p.id+"-"+key);if(row){row.scrollIntoView({block:"center",behavior:"smooth"});const inp=row.querySelector("input[type=number]");if(inp){inp.focus({preventScroll:true});inp.select()}}},60);
+    setTimeout(()=>{if(st.flash&&st.flash.key===String(key)){st.flash=null;const r=document.getElementById("row-"+p.id+"-"+key);if(r)r.classList.remove("flash")}},4000);};
   const pick=c=>{const pr=c.precios[String(p.partner_id)];
-    if(ya.has(String(c.id))){msg.className="msg err";msg.textContent=c.cod+" ya está en esta orden: ajusta su cantidad en la tabla.";return}
+    const exist=ordLines(p).find(l=>l.product_id&&String(l.product_id)===String(c.id));
+    if(exist){irA(exist.agregado?exist.key:exist.product_id,c.cod+" ya estaba en esta orden: ajusta aquí su cantidad.");return}
     const inf=(c.info||{})[p.pais]||{};const sug=st.pol==="8m"?inf.qty_8m:inf.qty;
+    const e=edOf(p);
     (e._extra=e._extra||[]).push({product_id:c.id,cod:c.cod,desc:c.desc,qty:sug>0?sug:1,precio:pr?pr.p:null,fuente:pr?"Último precio "+pr.oc:null,incluir:true});
-    st.dirty[p.id]=true;st.saveMsg[p.id]=null;refreshCard(p);
-    requestAnimationFrame(()=>{const inp=document.getElementById("q-"+p.id+"-x"+(e._extra.length-1));if(inp){inp.focus();inp.select()}});};
+    st.dirty[p.id]=true;st.saveMsg[p.id]=null;irA("x"+(e._extra.length-1),"✓ "+c.cod+" agregado. Ajusta cantidad y precio, y pulsa Guardar.");};
   const draw=()=>{res.replaceChildren();msg.textContent="";const r=catFind(q.value,p.partner_id);
-    r.forEach(c=>{const pr=c.precios[String(p.partner_id)];res.append(el("button",{type:"button",class:"chip blue",style:"text-align:left;border:0;cursor:pointer;padding:5px 8px;font-size:12.5px;white-space:normal",onclick:()=>pick(c)},
-      el("b",{text:c.cod+" "}),c.nombre+(pr?" · último "+money(pr.p,"USD")+" ("+pr.oc+")":" · sin precio de este proveedor")+(ya.has(String(c.id))?" · ya en la orden":""),
-      (()=>{const i=(c.info||{})[p.pais];return i?el("span",{class:"mono",style:"display:block;font-size:11px;color:var(--muted)",text:"stock "+n0(i.stock)+" · tránsito "+n0(i.transito)+(i.eta?" (llega "+fdate(i.eta)+")":"")+" · venta "+n0(i.base,1)+"/mes"+(i.clase?" · "+i.clase:"")+" · "+i.urg+((st.pol==="8m"?i.qty_8m:i.qty)>0?" · sugerido "+n0(st.pol==="8m"?i.qty_8m:i.qty):"")}):null})()))});
+    const enOrden=new Set(ordLines(p).filter(l=>l.product_id).map(l=>String(l.product_id)));
+    r.forEach(c=>{const pr=c.precios[String(p.partner_id)];const dentro=enOrden.has(String(c.id));
+      const bt=el("button",{type:"button",class:"chip "+(dentro?"":"blue"),style:"text-align:left;border:0;cursor:pointer;padding:6px 9px;font-size:12.5px;white-space:normal;min-height:36px",onclick:()=>pick(c)},
+      el("b",{text:c.cod+" "}),c.nombre+(pr?" · último "+money(pr.p,"USD")+" ("+pr.oc+")":" · sin precio de este proveedor"),dentro?el("b",{style:"color:var(--amber)",text:" · ya en la orden (ir a la línea)"}):null,
+      (()=>{const i=(c.info||{})[p.pais];return i?el("span",{class:"mono",style:"display:block;font-size:11px;color:var(--muted)",text:"stock "+n0(i.stock)+" · tránsito "+n0(i.transito)+(i.eta?" (llega "+fdate(i.eta)+")":"")+" · venta "+n0(i.base,1)+"/mes"+(i.clase?" · "+i.clase:"")+" · "+i.urg+((st.pol==="8m"?i.qty_8m:i.qty)>0?" · sugerido "+n0(st.pol==="8m"?i.qty_8m:i.qty):"")}):null})());
+      // pointerdown sin quitar el foco: en celular el teclado no se cierra y el toque no se pierde
+      bt.addEventListener("pointerdown",ev=>ev.preventDefault());res.append(bt)});
     if(q.value.trim().length>=2&&!r.length)res.append(el("span",{class:"muted",style:"font-size:12.5px",text:"No está en el catálogo de Odoo. Agrégalo abajo como producto nuevo."}));};
   q.addEventListener("input",draw);
+  if(st.flash&&st.flash.id===p.id&&st.flash.txt){msg.className="msg ok";msg.textContent=st.flash.txt}
   // producto sin ficha en Odoo → nota
   const nc=el("input",{type:"text",id:"nn-c-"+p.id,placeholder:"Código y descripción del producto nuevo",style:"flex:2 1 260px"});
   const nq=el("input",{type:"number",id:"nn-q-"+p.id,min:"1",step:"1",placeholder:"Uds",style:"width:80px"});
   const npr=el("input",{type:"number",id:"nn-p-"+p.id,min:"0",step:"0.01",placeholder:"FOB",style:"width:96px"});
   const nb=el("button",{class:"btn sec",type:"button",onclick:()=>{const t=nc.value.trim(),u=Math.round(Number(nq.value)),pr=npr.value===""?null:Number(npr.value);
     if(!t||!(u>0)){msg.className="msg err";msg.textContent="Escribe el producto y las unidades.";return}
-    (e._extra=e._extra||[]).push({nota:true,cod:t.split(/\s+/)[0].toUpperCase(),texto:t,qty:u,precio:pr,incluir:true});st.dirty[p.id]=true;st.saveMsg[p.id]=null;refreshCard(p)},text:"Agregar como producto nuevo"});
+    const e=edOf(p);(e._extra=e._extra||[]).push({nota:true,cod:t.split(/\s+/)[0].toUpperCase(),texto:t,qty:u,precio:pr,incluir:true});st.dirty[p.id]=true;st.saveMsg[p.id]=null;
+    irA("x"+(e._extra.length-1),"✓ "+t+" agregado como producto nuevo (va como nota en la OC). Pulsa Guardar.")},text:"Agregar como producto nuevo"});
   box.append(el("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},q),res,
     el("div",{class:"muted",style:"font-size:12px",text:"¿No tiene ficha en Odoo? Va a la OC como nota con código, cantidad y precio; Compras crea la ficha antes de confirmar."}),
     el("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},nc,nq,npr,nb),msg);
@@ -692,7 +705,8 @@ async function boot(){
     try{st.canEdit=await st.user.canEdit()}catch(e){st.canEdit=null}try{const me=await st.user.me();st.meName=(me&&me.name)||""}catch(e){}}
   db.collection("borradores_oc").onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());st.bor=m;
     // Trae lo que guardó otra persona solo en las órdenes que este usuario no está editando
-    (st.P.propuestas||[]).forEach(p=>{if(!st.dirty[p.id])delete st.edit[p.id]});
+    const foco=(document.activeElement&&document.activeElement.closest(".oc")||{}).id;
+    (st.P.propuestas||[]).forEach(p=>{if(!st.dirty[p.id]&&foco!=="oc-"+p.id){delete st.edit[p.id];refreshCard(p)}});
     if((location.hash||"").slice(1)==="ordenes"&&!document.activeElement.closest(".oc"))render()},()=>{});
   window.addEventListener("beforeunload",ev=>{if(Object.values(st.dirty).some(Boolean)){ev.preventDefault();ev.returnValue=""}});
   db.collection("ordenes").onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());st.ord=m;if((location.hash||"").slice(1)==="ordenes"&&!document.activeElement.closest(".oc"))render()},()=>{});
