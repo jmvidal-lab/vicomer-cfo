@@ -111,7 +111,7 @@ def construir(O, paises_out, odoo_by_norm, hoy, quincena):
         for x in paises_out[pais]["items"]:
             if x["urg"] not in URG_OK: continue
             pid = int(x["pid"]) if x.get("pid") else (int(odoo_by_norm[x["k"]]) if x["k"] in odoo_by_norm else None)
-            if not pid or not prods.get(pid, {}).get("purchase_ok", True): continue
+            if not pid: continue    # "no comprable" en Odoo no se excluye: va marcado y viaja como nota (ver construir)
             todos = sorted([e for (c2, p2), v in hist.items() if p2 == pid for e in v], reverse=True)
             ext = [e for e in todos if not INTERCO.search(e[1][1] or "")]
             local = [e for e in ext if any(e is z for z in hist.get((cid, pid), []))]
@@ -136,7 +136,8 @@ def construir(O, paises_out, odoo_by_norm, hoy, quincena):
                                "clase": x["clase"], "urg": x["urg"], "dias_limite": x["dias_limite"],
                                "qty_est": max(0, x["qty"] - rebal), "qty_8m": max(0, x["qty_8m"] - rebal), "rebal": rebal,
                                "stock": x["stock"], "transito": x["transito"], "base": x["base"],
-                               "precio": precio, "precio_fuente": fuente})
+                               "precio": precio, "precio_fuente": fuente,
+                               "no_comprable": p.get("purchase_ok") is False})
             lineas.sort(key=lambda l: (l["dias_limite"] if l["dias_limite"] is not None else 9999))
             abiertas = [o for o in po.values() if m2o(o["company_id"])[0] == cid and m2o(o["partner_id"])[0] == partner_id
                         and o["state"] in ("draft", "sent")]
@@ -189,9 +190,9 @@ def catalogo(O, cias=(1, 2)):
     out = []
     for p in O["productos"]:
         cod = p.get("default_code") or ""
-        if not cod or not p.get("purchase_ok", True) or re.search(r"-F-[CEM]-\d", cod): continue
+        if not cod or re.search(r"-F-[CEM]-\d", cod): continue
         if re.search(r"Repuestos|SERVICIOS|Otros Cargos|Expenses", (p.get("categ_id") or [0, ""])[1] or "", re.I): continue
-        out.append({"id": p["id"], "cod": cod, "nombre": (p.get("name") or "")[:80],
+        out.append({"id": p["id"], "cod": cod, "nombre": (p.get("name") or "")[:80], "no_comprable": p.get("purchase_ok") is False,
                     "desc": p.get("display_name") or "[%s] %s" % (cod, p.get("name", "")),
                     "uom": m2o(p.get("uom_po_id") or p.get("uom_id"))[1],
                     "precios": {str(k): {"p": v[0], "oc": v[3] + ("" if v[1] else " · verificar")} for k, v in precios.get(p["id"], {}).items()}})

@@ -298,7 +298,7 @@ function ordLines(p){
     return {...l,qty,precio,incluir:o.incluir!=null?o.incluir:qty>0}});
   // Líneas agregadas a mano: producto del catálogo de Odoo o nota (producto sin ficha)
   const extra=(e._extra||[]).map((x,i)=>{const it=x.product_id?catInfo(x.product_id,p.pais):null;
-    return {agregado:true,idx:i,nota:!!x.nota,product_id:x.product_id||null,key:"x"+i,cod:x.cod,descripcion:x.desc||x.texto||x.cod,texto:x.texto||"",
+    return {agregado:true,idx:i,nota:!!x.nota,no_comprable:!!(x.no_comprable||(_catById()[String(x.product_id)]||{}).no_comprable),product_id:x.product_id||null,key:"x"+i,cod:x.cod,descripcion:x.desc||x.texto||x.cod,texto:x.texto||"",
       qty:Number(x.qty)||0,precio:x.precio!=null?Number(x.precio):null,incluir:x.incluir!==false,precio_fuente:x.fuente||null,
       stock:it?it.stock:null,transito:it?it.transito:null,eta:it?it.eta:null,base:it?it.base:null,d12:it?it.d12:null,clase:it?it.clase:null,
       urg_plan:it?it.urg:null,politica:it?it.politica:null,cob_d:it?it.cob_d:null,gap:it?it.sin_stock_antes_eta_d:0,otros:it?it.stock_otros_u:0,
@@ -352,7 +352,8 @@ function ordCard(p){
     const pIn=el("input",{type:"number",min:"0",step:"0.01",id:"p-"+p.id+"-"+key,value:l.precio!=null?String(l.precio):"",placeholder:"PI",class:l.incluir&&!(l.precio>0)?"miss":"",disabled:locked,"aria-label":"Precio FOB "+l.cod,title:l.precio_fuente?"Último precio: "+l.precio_fuente:"Sin precio histórico en Odoo: tomarlo de la PI",onchange:ev=>{const n=ev.target.value===""?null:Number(ev.target.value);setE("precio",n);refreshCard(p)}});
     const cb=el("input",{type:"checkbox",id:"i-"+p.id+"-"+key,checked:l.incluir,disabled:locked,"aria-label":"Incluir "+l.cod,onchange:ev=>{setE("incluir",ev.target.checked);refreshCard(p)}});
     tb.append(el("tr",{id:"row-"+p.id+"-"+(l.agregado?l.key:l.product_id),"data-pid":l.product_id||"",class:(l.incluir?"":"off")+(st.flash&&st.flash.id===p.id&&st.flash.key===String(l.agregado?l.key:l.product_id)?" flash":"")},el("td",{},cb),
-      el("td",{class:"sku"},el("b",{text:l.cod}),el("span",{text:l.descripcion,title:l.descripcion})),
+      el("td",{class:"sku"},el("b",{text:l.cod}),el("span",{text:l.descripcion,title:l.descripcion}),
+        l.no_comprable?el("span",{class:"chip amber",style:"display:inline-block;margin-top:3px",title:"En Odoo la ficha no tiene marcado «Se puede comprar». Va como nota en la OC hasta que Compras lo active.",text:"no comprable en Odoo"}):null),
       el("td",{},l.agregado?el("div",{style:"display:flex;gap:6px;align-items:center;flex-wrap:wrap"},el("span",{class:"chip "+(l.nota?"amber":"violet"),title:l.nota?"Producto sin ficha en Odoo: va como nota en la OC":"Agregado a mano",text:l.nota?"nuevo · nota":"agregado"}),
           !l.nota&&l.urg_plan?el("span",{class:"chip "+(/atrasada|esta quincena/.test(l.urg_plan)?"red":l.urg_plan==="próxima quincena"?"amber":l.urg_plan==="cubierto"?"green":""),title:(l.politica||"")+(l.clase?" · clase "+l.clase:"")+(l.cob_d!=null?" · cobertura "+n0(l.cob_d)+" d":""),text:l.urg_plan+(l.clase?" · "+l.clase:"")}):null,
           locked?null:el("button",{class:"x",type:"button","aria-label":"Quitar "+l.cod,style:"border:1px solid var(--line);background:none;border-radius:4px;color:var(--muted);cursor:pointer;padding:0 6px",onclick:()=>{const e=edOf(p);(e._extra||[]).splice(l.idx,1);st.dirty[p.id]=true;refreshCard(p)},text:"Quitar"})):
@@ -387,7 +388,7 @@ function ordCard(p){
   if(st.confirm===p.id&&!locked){
     card.append(el("div",{class:"oc-b"},el("div",{class:"confirm"},
       el("b",{text:"¿Crear en Odoo una OC en borrador para "+p.partner+" en "+(p.pais==="EC"?"VICOMER S.A.S.":"VINTRAL S.A.S.")+" por "+money(total,m)+" ("+inc.length+" líneas, "+n0(sumBy(inc,l=>l.qty))+" uds)?"}),
-      el("span",{text:"Queda en borrador con la forma de "+((t.ref||[])[0]||"las OC de importación")+". No se confirma ni se envía al proveedor; Compras la revisa contra la PI."+(inc.some(l=>l.nota)?" Los productos sin ficha van como nota y no suman al total en Odoo.":"")}),
+      el("span",{text:"Queda en borrador con la forma de "+((t.ref||[])[0]||"las OC de importación")+". No se confirma ni se envía al proveedor; Compras la revisa contra la PI."+(inc.some(l=>l.nota||l.no_comprable)?" Los productos sin ficha o no comprables en Odoo van como nota y no suman al total en Odoo.":"")}),
       el("div",{class:"btns"},el("button",{class:"btn",type:"button",id:"ok-"+p.id,onclick:ev=>aprobar(p,ev.target),text:"Sí, crear borrador"}),el("button",{class:"btn sec",type:"button",onclick:()=>{st.confirm=null;refreshCard(p)},text:"Cancelar"})))));
   }
   return card;
@@ -407,13 +408,13 @@ function addPanel(p){
     if(exist){irA(exist.agregado?exist.key:exist.product_id,c.cod+" ya estaba en esta orden: ajusta aquí su cantidad.");return}
     const inf=(c.info||{})[p.pais]||{};const sug=st.pol==="8m"?inf.qty_8m:inf.qty;
     const e=edOf(p);
-    (e._extra=e._extra||[]).push({product_id:c.id,cod:c.cod,desc:c.desc,qty:sug>0?sug:1,precio:pr?pr.p:null,fuente:pr?"Último precio "+pr.oc:null,incluir:true});
+    (e._extra=e._extra||[]).push({product_id:c.id,cod:c.cod,desc:c.desc,qty:sug>0?sug:1,precio:pr?pr.p:null,fuente:pr?"Último precio "+pr.oc:null,incluir:true,no_comprable:!!c.no_comprable});
     st.dirty[p.id]=true;st.saveMsg[p.id]=null;irA("x"+(e._extra.length-1),"✓ "+c.cod+" agregado. Ajusta cantidad y precio, y pulsa Guardar.");};
   const draw=()=>{res.replaceChildren();msg.textContent="";const r=catFind(q.value,p.partner_id);
     const enOrden=new Set(ordLines(p).filter(l=>l.product_id).map(l=>String(l.product_id)));
     r.forEach(c=>{const pr=c.precios[String(p.partner_id)];const dentro=enOrden.has(String(c.id));
       const bt=el("button",{type:"button",class:"chip "+(dentro?"":"blue"),style:"text-align:left;border:0;cursor:pointer;padding:6px 9px;font-size:12.5px;white-space:normal;min-height:36px",onclick:()=>pick(c)},
-      el("b",{text:c.cod+" "}),c.nombre+(pr?" · último "+money(pr.p,"USD")+" ("+pr.oc+")":" · sin precio de este proveedor"),dentro?el("b",{style:"color:var(--amber)",text:" · ya en la orden (ir a la línea)"}):null,
+      el("b",{text:c.cod+" "}),c.nombre+(pr?" · último "+money(pr.p,"USD")+" ("+pr.oc+")":" · sin precio de este proveedor"),c.no_comprable?el("b",{style:"color:var(--amber)",text:" · no comprable en Odoo (irá como nota)"}):null,dentro?el("b",{style:"color:var(--amber)",text:" · ya en la orden (ir a la línea)"}):null,
       (()=>{const i=(c.info||{})[p.pais];return i?el("span",{class:"mono",style:"display:block;font-size:11px;color:var(--muted)",text:"stock "+n0(i.stock)+" · tránsito "+n0(i.transito)+(i.eta?" (llega "+fdate(i.eta)+")":"")+" · venta "+n0(i.base,1)+"/mes"+(i.clase?" · "+i.clase:"")+" · "+i.urg+((st.pol==="8m"?i.qty_8m:i.qty)>0?" · sugerido "+n0(st.pol==="8m"?i.qty_8m:i.qty):"")}):null})());
       // pointerdown sin quitar el foco: en celular el teclado no se cierra y el toque no se pierde
       bt.addEventListener("pointerdown",ev=>ev.preventDefault());res.append(bt)});
@@ -471,6 +472,7 @@ async function aprobar(p,btn){
   const doc={estado:"aprobada",pais:p.pais,company_id:p.company_id,partner_id:p.partner_id,partner:p.partner,moneda:p.moneda||"USD",
     date_planned:p.date_planned,plantilla:p.plantilla,quincena:(st.P.meta.quincenas||[])[0],politica:st.pol,partner_ref:(e._ref||"").trim()||null,
     lineas:L.map(l=>l.nota?({nota:true,texto:l.texto||l.descripcion,cod:l.cod,qty:l.qty,precio:l.precio!=null?Number(l.precio):0,incluir:true})
+      :l.no_comprable?({nota:true,texto:(l.descripcion||l.cod)+" — en Odoo la ficha no está marcada «Se puede comprar»: activarla y reemplazar esta nota por la línea",cod:l.cod,qty:l.qty,precio:l.precio!=null?Number(l.precio):0,incluir:true})
       :({product_id:l.product_id,cod:l.cod,qty:l.qty,precio:Number(l.precio),incluir:true,agregado:!!l.agregado,sugerido:l.agregado?0:(st.pol==="8m"?l.qty_8m:l.qty_est)})),
     total:Math.round(sumBy(L,l=>l.qty*l.precio)*100)/100,aprobado_por:st.me||"",aprobado_por_nombre:st.meName||"",aprobado_en:new Date().toISOString()};
   try{await st.db.doc("ordenes/"+p.id).set(doc)}
