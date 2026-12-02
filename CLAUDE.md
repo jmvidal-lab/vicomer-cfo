@@ -45,8 +45,12 @@ desde el entorno, así que **ningún script necesita cambios para correr en la n
 - **Colombia histórico** jun-2025 a mar-2026 → instancia `vintral1.odoo.com` (solo Casa Magna sell-in).
 - **No leas el asiento de apertura de Odoo como estado de resultados** (error ya cometido:
   ver doc del Proyecto `eeff-ecuador-cifra-oficial`). Resultado oficial Ecuador Ene–Jul 2026: +154.542.
-- **Odoo es SOLO LECTURA.** Prohibido `create`, `write`, `unlink`, `action_post`. Única excepción
-  histórica: `compras_fix_paises.py` (asigna `country_id`), y solo con aprobación explícita.
+- **Odoo es SOLO LECTURA.** Prohibido `create`, `write`, `unlink`, `action_post`. Excepciones, y ninguna más:
+  1. `compras_fix_paises.py` (asigna `country_id`), solo con aprobación explícita.
+  2. `Planificacion/dp_crear_oc.py` (autorizada por el Gerente General el 2026-12-01): **solo**
+     `purchase.order.create` en **borrador**, a partir de una orden aprobada en el asistente de
+     Planificación de Demanda por un editor. Nunca confirma, edita, cancela ni borra OC. Idempotente
+     (marca `[PLAN-DEM:<id>]` en notas), tope USD 400.000 por orden, y en seco sin `DP_CREAR_OC=1`.
 - Ventas siempre **sin IVA**. Ecuador en USD; Colombia en COP con ~USD de presentación (TRM del día,
   Banco de la República, nunca reutilizada).
 - Ecuador: la utilidad del ERP es **antes** de participación (15%) e IR (25%); preséntalas estimadas y marcadas.
@@ -72,6 +76,7 @@ desde el entorno, así que **ningún script necesita cambios para correr en la n
 | Comité de pagos — correos | JSON aprobados → correos | `pagos_correo.py` | por evento | ⚠️ SMTP → conector Gmail |
 | Carga masiva Banco Guayaquil | orden aprobada → archivo MULTICASH | `banco_guayaquil.py` (+ `BANCO_GUAYAQUIL_SETUP.md`) | manual | 🔒 **Se queda en el Mac**: usa cuentas bancarias de terceros |
 | Stock / ABC-XYZ | Odoo → `stock_odoo_<fecha>.json` | `odoo_stock.py` | manual | ⏳ Migrable |
+| **Planificación de demanda** | Odoo + Perseo + registro importaciones + lead times Drive → artefacto "Planificación de Demanda VICOMER" + correo | `Planificacion/` (lee su `CLAUDE.md`) | — | ✅ **Nube**: tarea programada 1 y 16 de cada mes 07:12 (EC) |
 | Perseo histórico | API Perseo → JSON crudo | `perseo_historico.py`, `perseo_estados_financieros.py`, `perseo_ventas.py`, `perseo_presupuesto.py` | (legado) | ✅ Solo consultas históricas (pre-ago-2026) |
 | Nave E02 (Tarqui) | planos / RFQ racks | `Nave E02/gen_*.py` | manual | ✅ Corre en cualquier lado |
 

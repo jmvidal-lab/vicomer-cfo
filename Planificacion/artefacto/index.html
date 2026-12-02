@@ -1,0 +1,745 @@
+<title>Planificación de Demanda VICOMER</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: cabecera fija con país + pestañas; cada vista abre con su resumen (KPIs) y baja al detalle por proveedor / SKU.
+   Misma familia visual que "Control de Importaciones" para que el ecosistema se lea como uno. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --surface-2:#e9edf1; --line:#d3dae1;
+  --ink:#14212e; --muted:#5a6876; --accent:#0b5d8c; --accent-ink:#ffffff; --accent-soft:#dcebf4;
+  --red:#b42318; --red-soft:#fde8e6; --amber:#a15c00; --amber-soft:#fdf0d9; --green:#1f7a4a; --green-soft:#e1f3e8;
+  --violet:#5b3fa3; --violet-soft:#ece6fa;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1620; --surface:#15202c; --surface-2:#1c2a38; --line:#2a3a4a;
+  --ink:#e4ebf1; --muted:#97a6b4; --accent:#5fb3e4; --accent-ink:#06121c; --accent-soft:#16344a;
+  --red:#ff8a7e; --red-soft:#3a1c1a; --amber:#f2b552; --amber-soft:#33270f; --green:#6fd39a; --green-soft:#12301f;
+  --violet:#b9a3f5; --violet-soft:#2a2242; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1620; --surface:#15202c; --surface-2:#1c2a38; --line:#2a3a4a;
+  --ink:#e4ebf1; --muted:#97a6b4; --accent:#5fb3e4; --accent-ink:#06121c; --accent-soft:#16344a;
+  --red:#ff8a7e; --red-soft:#3a1c1a; --amber:#f2b552; --amber-soft:#33270f; --green:#6fd39a; --green-soft:#12301f;
+  --violet:#b9a3f5; --violet-soft:#2a2242; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:12px 0}
+.brand{display:flex;flex-direction:column;min-width:0}
+.brand h1{font-family:var(--f-display);font-weight:700;font-size:20px;margin:0;letter-spacing:.01em;text-wrap:balance}
+.brand span{font-size:12px;color:var(--muted)}
+.hd-r{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.sync{font-size:12px;color:var(--muted);font-family:var(--f-mono)}
+nav{display:flex;gap:2px;overflow-x:auto;padding-block:8px 0}
+nav a{font-family:var(--f-display);font-weight:600;font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:20px 56px}
+h2{font-family:var(--f-display);font-weight:700;font-size:22px;margin:0 0 4px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:16px;margin:0;letter-spacing:.02em;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 16px;max-width:78ch}
+.mono{font-family:var(--f-mono);font-size:12.5px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.notice{border:1px dashed var(--line);background:var(--surface);padding:16px 18px;border-radius:6px;color:var(--muted)}
+.notice strong{color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 11px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.kpi .v{font-family:var(--f-display);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .s{font-size:12px;color:var(--muted)}
+.kpi.red .v{color:var(--red)} .kpi.amber .v{color:var(--amber)} .kpi.green .v{color:var(--green)} .kpi.violet .v{color:var(--violet)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:20px;min-width:0}
+.panel-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:12px}
+.panel-h .r{margin-left:auto}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;white-space:nowrap}
+td.r,th.r{text-align:right}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--surface-2)}
+.sku b{display:block;font-family:var(--f-mono);font-weight:500;font-size:12.5px}
+.sku span{display:block;font-size:12px;color:var(--muted);max-width:34ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:3px;background:var(--surface-2);color:var(--muted);white-space:nowrap}
+.chip.red{background:var(--red-soft);color:var(--red)} .chip.amber{background:var(--amber-soft);color:var(--amber)}
+.chip.green{background:var(--green-soft);color:var(--green)} .chip.blue{background:var(--accent-soft);color:var(--accent)}
+.chip.violet{background:var(--violet-soft);color:var(--violet)}
+.stripe{border-left:4px solid var(--line)}
+.stripe.red{border-left-color:var(--red)} .stripe.amber{border-left-color:var(--amber)} .stripe.blue{border-left-color:var(--accent)}
+select.dec{font:inherit;font-size:12.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+select.dec.colocada{border-color:var(--green);color:var(--green)} select.dec.transferencia{border-color:var(--violet);color:var(--violet)} select.dec.descartada{color:var(--muted)}
+input[type=search],input[type=text],input[type=number],select.f,textarea{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.filters input[type=search]{flex:1 1 220px}
+.grp{margin-bottom:18px}
+.grp-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:8px 0;border-bottom:2px solid var(--ink)}
+.grp-h h3{font-size:17px}
+.grp-h .r{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.q.now{border-color:var(--red);box-shadow:inset 0 3px 0 var(--red)}
+.q.next{border-color:var(--amber);box-shadow:inset 0 3px 0 var(--amber)}
+.q h4{margin:0;font-family:var(--f-display);font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.q ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.q li{display:flex;justify-content:space-between;gap:8px;min-width:0}
+.q li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.matrix{display:grid;grid-template-columns:64px repeat(5,minmax(110px,1fr));gap:4px;min-width:640px}
+.mx-h{font-family:var(--f-display);font-weight:600;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:6px 4px;display:flex;flex-direction:column;justify-content:flex-end}
+.mx-h small{font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:400}
+.cell{border-radius:4px;padding:8px;background:var(--surface-2);display:flex;flex-direction:column;gap:2px;min-height:86px;cursor:pointer;border:1px solid transparent;text-align:left;font:inherit;color:inherit}
+.cell:hover,.cell[aria-pressed="true"]{border-color:var(--accent)}
+.cell .n{font-family:var(--f-display);font-size:20px;font-weight:700}
+.cell .p{font-size:11px;color:var(--muted)}
+.cell.repo{background:var(--green-soft)} .cell.caut{background:var(--amber-soft)} .cell.pedido{background:var(--surface-2)} .cell.liq{background:var(--red-soft)}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:170px 1fr 120px;gap:10px;align-items:center;font-size:13px}
+.bar .t{height:12px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+.bar .t i{display:block;height:100%}
+@media (max-width:640px){.bar{grid-template-columns:1fr 90px}.bar .t{grid-column:1/-1;order:3}}
+.two{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:1000px){.two{grid-template-columns:1fr 1fr}}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:20;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) 18px;box-shadow:-12px 0 32px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:14px}
+.drawer .x{border:1px solid var(--line);background:none;border-radius:4px;color:var(--muted);cursor:pointer;padding:3px 9px;font:inherit}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.dl div{display:flex;flex-direction:column;min-width:0}
+.dl dt{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.dl dd{margin:0;font-family:var(--f-mono);font-size:13px}
+.flags{display:flex;flex-direction:column;gap:6px}
+.flag{padding:8px 10px;border-radius:4px;background:var(--amber-soft);border-left:4px solid var(--amber);font-size:13px}
+.btn{font:inherit;font-weight:600;border-radius:4px;padding:7px 14px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.btn.sec{background:none;color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.msg{font-size:12.5px} .msg.ok{color:var(--green)} .msg.err{color:var(--red)}
+.doc{max-width:920px}
+.doc section{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:16px}
+.doc p,.doc li{max-width:76ch}
+.doc h3{font-size:18px;margin-bottom:8px}
+.formula{font-family:var(--f-mono);font-size:13px;background:var(--surface-2);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre}
+.debate{border-left:4px solid var(--violet);background:var(--violet-soft);padding:12px 14px;border-radius:4px}
+.debate p{margin:.3em 0}
+svg text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
+.oc{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin-bottom:20px;min-width:0}
+.oc-h{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:14px 16px;border-bottom:1px solid var(--line)}
+.oc-h h3{font-size:18px}
+.oc-h .r{margin-left:auto;text-align:right}
+.oc-b{padding:12px 16px;display:flex;flex-direction:column;gap:12px}
+.tpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 14px;background:var(--surface-2);border-radius:4px;padding:10px 12px}
+.tpl div{display:flex;flex-direction:column;min-width:0}
+.tpl dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tpl dd{margin:0;font-size:13px}
+.oc input[type=number]{width:84px;text-align:right;font-variant-numeric:tabular-nums;padding:4px 6px}
+.oc input.miss{border-color:var(--red);background:var(--red-soft)}
+.oc tr.off td{opacity:.45}
+.oc tr.flash td{background:var(--accent-soft);transition:background .3s}
+.oc-f{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.oc-f .tot{font-family:var(--f-display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.oc-f .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.confirm{border:2px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.state{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-radius:4px;font-size:13.5px}
+.state.ok{background:var(--green-soft);color:var(--green)} .state.wait{background:var(--accent-soft);color:var(--accent)} .state.err{background:var(--red-soft);color:var(--red)}
+.state a{color:inherit;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <div class="brand"><h1>Planificación de Demanda</h1><span>Grupo VICOMER · revisión quincenal de compras e inventario</span></div>
+      <div class="hd-r">
+        <div class="seg" role="group" aria-label="País" id="paisSel"></div>
+        <div class="sync" id="sync">Cargando el plan…</div>
+      </div>
+    </div>
+    <nav aria-label="Secciones">
+      <a href="#quincena" data-v="quincena">Quincena</a>
+      <a href="#ordenes" data-v="ordenes">Órdenes de compra</a>
+      <a href="#calendario" data-v="calendario">Calendario</a>
+      <a href="#calidad" data-v="calidad">Calidad ABC-XYZ</a>
+      <a href="#rebalanceo" data-v="rebalanceo">Rebalanceo</a>
+      <a href="#importaciones" data-v="importaciones">Importaciones</a>
+      <a href="#catalogo" data-v="catalogo">Catálogo</a>
+      <a href="#metodo" data-v="metodo">Método</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main"><div class="notice">Cargando el plan de demanda…</div></main>
+<div id="drawerHost"></div>
+
+<script>
+const PAISES={EC:{n:"Ecuador",m:"USD"},CO:{n:"Colombia",m:"COP"},CR:{n:"Costa Rica",m:"USD"}};
+const VIEWS=["quincena","ordenes","calendario","calidad","rebalanceo","importaciones","catalogo","metodo"];
+const TRIGGER_OC="trig_01Y7kyZKx47nEk2XaDweYtvb";
+const ODOO_URL="https://vicomer.odoo.com";
+const st={bor:{},dirty:{},saveMsg:{},ord:{},edit:{},confirm:null,ordMsg:{},mcp:null,canEdit:null,meName:"",P:null,pais:"EC",pol:"est",q:"",cat:null,prov:"todos",db:null,user:null,me:null,canWrite:null,dec:{},con:{},loadedDec:false,loadedCon:false};
+try{const p=localStorage.getItem("dp_pais");if(p&&PAISES[p])st.pais=p;const pl=localStorage.getItem("dp_pol");if(pl)st.pol=pl}catch(e){}
+
+function el(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const[k,v]of Object.entries(attrs)){if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k==="html")e.innerHTML=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v)}for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(String(k)))}return e}
+const M=()=>PAISES[st.pais].m;
+function money(v,m){m=m||M();if(v==null||isNaN(v))return "—";const a=Math.abs(v);if(m==="COP")return "COP "+(v/1e6).toLocaleString("es-EC",{maximumFractionDigits:a>=1e9?0:1})+" M";return "USD "+(a>=1e6?(v/1e6).toLocaleString("es-EC",{maximumFractionDigits:2})+" M":a>=1e4?(v/1e3).toLocaleString("es-EC",{maximumFractionDigits:0})+"k":v.toLocaleString("es-EC",{maximumFractionDigits:0}))}
+function n0(v,d){if(v==null||isNaN(v))return "—";return Number(v).toLocaleString("es-EC",{maximumFractionDigits:d==null?0:d,minimumFractionDigits:0})}
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function fdate(iso){if(!iso)return "—";const p=String(iso).split("-");return +p[2]+"-"+MES[+p[1]-1]+"-"+p[0].slice(2)}
+function fmes(m){const p=String(m).split("-");return MES[+p[1]-1]+" "+p[0].slice(2)}
+function qlabel(iso){const p=iso.split("-");return (p[2]==="01"?"1.ª":"2.ª")+" quincena "+MES[+p[1]-1]+" "+p[0]}
+const decId=x=>(st.pais+"_"+x.k).replace(/[^A-Za-z0-9_\-.~:@+]/g,"+");
+const items=()=>(st.P&&st.P.paises[st.pais]?st.P.paises[st.pais].items:[]);
+const qty=x=>st.pol==="8m"?x.qty_8m:x.qty;
+const unitVal=x=>x.qty?x.valor_oc/x.qty:x.costo_u;
+function urgChip(x){const u=x.urg;const c=u==="atrasada"?"red":u==="esta quincena"?"red":u==="próxima quincena"?"amber":u==="planificar"?"blue":u==="cubierto"?"green":"";return el("span",{class:"chip "+c,text:u})}
+function polChip(x){const c={"reponer":"green","reponer con cautela":"amber","bajo pedido":"","liquidar":"red","descontinuado":"","inactivo":""}[x.politica];return el("span",{class:"chip "+(c||""),text:x.politica})}
+function clsChip(x){const c=x.clase;const col=c[0]==="A"?"blue":c[0]==="B"?"violet":"";return el("span",{class:"chip "+col,title:"ABC por venta 12 m · XYZ por variabilidad mensual",text:c})}
+function kpi(l,v,s,cls){return el("div",{class:"kpi "+(cls||"")},el("span",{class:"l",text:l}),el("span",{class:"v",text:String(v)}),el("span",{class:"s",text:s}))}
+function sumBy(a,f){return a.reduce((s,x)=>s+(f(x)||0),0)}
+
+/* ------------------------------------------------ decisiones compartidas (db) */
+function decSelect(x){
+  const d=st.dec[decId(x)]||{};const cur=d.estado||"pendiente";
+  const s=el("select",{class:"dec "+cur,id:"dec-"+decId(x),"aria-label":"Decisión para "+x.cod,disabled:!st.db||st.canWrite===false,onclick:e=>e.stopPropagation(),onchange:async e=>{
+    const v=e.target.value;e.target.disabled=true;
+    try{await st.db.doc("decisiones/"+decId(x)).set({pais:st.pais,sku:x.cod,k:x.k,estado:v,uds:qty(x),politica:st.pol,quincena:(st.P.meta.quincenas||[])[0],fecha:new Date().toISOString(),por:st.me||""});}
+    catch(err){e.target.value=cur;if(err&&err.code==="invalid_argument")st.canWrite=false}
+    finally{e.target.disabled=!st.db||st.canWrite===false}}},
+    ...[["pendiente","Pendiente"],["colocada","OC colocada"],["transferencia","Transferir"],["descartada","Descartar"]].map(([k,l])=>el("option",{value:k,text:l,selected:cur===k})));
+  return s;
+}
+
+/* ------------------------------------------------ vista: quincena */
+function vQuincena(v){
+  const I=items(),P=st.P,m=M();
+  const ahora=I.filter(x=>x.urg==="atrasada"||x.urg==="esta quincena");
+  const prox=I.filter(x=>x.urg==="próxima quincena");
+  const plan=I.filter(x=>x.urg==="planificar");
+  const quiebres=I.filter(x=>x.salud==="quiebre"&&x.politica!=="descontinuado"&&x.politica!=="bajo pedido");
+  const reb=(P.rebal||[]).filter(r=>r.a===st.pais);
+  const valAhora=sumBy(ahora,x=>qty(x)*unitVal(x));
+  const q0=P.meta.quincenas[0],q1=P.meta.quincenas[1];
+  v.append(el("h2",{text:"Quincena · "+qlabel(q0)}),
+    el("p",{class:"lede",text:"Qué orden de compra hay que colocar ahora para que la mercadería llegue antes del quiebre, contando stock real de Odoo, tránsito y lead time histórico de cada proveedor. Próxima revisión: "+fdate(q1)+"."}));
+  const done=ahora.filter(x=>(st.dec[decId(x)]||{}).estado&&st.dec[decId(x)].estado!=="pendiente").length;
+  v.append(el("div",{class:"kpis"},
+    kpi("Colocar ya",ahora.length,(ahora.filter(x=>x.urg==="atrasada").length)+" ya pasaron su fecha límite","red"),
+    kpi("Valor a colocar",money(valAhora,m),"al costo de Odoo · "+(st.pol==="8m"?"política 8 meses":"política estadística"),"red"),
+    kpi("Próxima quincena",prox.length,"fecha límite antes del "+fdate(P.meta.quincenas[2]),"amber"),
+    kpi("Quiebres activos",quiebres.length,"venta perdida ≈ "+money(sumBy(quiebres,x=>x.venta_perdida_mes),m)+"/mes",quiebres.length?"red":""),
+    kpi("En camino",n0(sumBy(I,x=>x.transito))+" uds",I.filter(x=>x.sin_stock_antes_eta_d>0).length+" SKU se agotan antes de que llegue lo suyo",I.filter(x=>x.sin_stock_antes_eta_d>0).length?"amber":""),
+    kpi("Transferencias",reb.length,reb.length?n0(sumBy(reb,r=>r.uds))+" uds desde "+PAISES[reb[0].de].n:"sin excedentes útiles en otro país","violet"),
+    kpi("Decididas",done+" / "+ahora.length,"OC colocadas, transferidas o descartadas",done===ahora.length&&ahora.length?"green":"")));
+  // controles
+  const provs=[...new Set(ahora.concat(prox,plan).map(x=>x.prov))].sort();
+  const f=el("div",{class:"filters"},
+    el("span",{class:"muted",text:"Cantidad sugerida:"}),
+    seg([["est","Estadística (LT + 15 d + SS)"],["8m","Plan Thor (8 meses)"]],st.pol,k=>{st.pol=k;try{localStorage.setItem("dp_pol",k)}catch(e){}render()}),
+    el("select",{class:"f",id:"f-prov","aria-label":"Proveedor",onchange:e=>{st.prov=e.target.value;render()}},el("option",{value:"todos",text:"Todos los proveedores"}),...provs.map(p=>el("option",{value:p,text:p,selected:st.prov===p}))));
+  v.append(f);
+  if(!st.db)v.append(el("p",{class:"muted",style:"margin-top:-6px",text:"Las decisiones se guardan solo con la página abierta en claude.ai con tu sesión iniciada."}));
+  const sel=x=>st.prov==="todos"||x.prov===st.prov;
+  section(v,"Colocar ahora",ahora.filter(sel),"red","Pasaron o pasan su punto de pedido en esta quincena. Cada día de demora es un día más de quiebre al llegar.");
+  section(v,"Próxima quincena",prox.filter(sel),"amber","Entran al punto de pedido antes de la siguiente revisión. Conviene consolidarlas con el pedido de ahora si van al mismo proveedor.");
+  section(v,"Planificar (hasta 120 días)",plan.filter(sel),"blue","Todavía con margen. Útil para armar el contenedor completo con el proveedor.");
+  if(!ahora.length&&!prox.length&&!plan.length)v.append(el("div",{class:"notice",text:"Ningún SKU de "+PAISES[st.pais].n+" necesita orden de compra en los próximos 120 días."}));
+}
+function section(v,title,arr,col,sub){
+  if(!arr.length)return;
+  const g={};arr.forEach(x=>(g[x.prov]=g[x.prov]||[]).push(x));
+  const wrap=el("div",{class:"panel"},el("div",{class:"panel-h"},el("h3",{text:title+" · "+arr.length+" SKU"}),el("span",{class:"muted",text:sub})));
+  Object.entries(g).sort((a,b)=>sumBy(b[1],x=>qty(x)*unitVal(x))-sumBy(a[1],x=>qty(x)*unitVal(x))).forEach(([prov,xs])=>{
+    const lt=xs[0];
+    const neto=xs.map(x=>Math.max(0,qty(x)-((x.rebal||{}).uds||0)));
+    const val=xs.reduce((s,x,i)=>s+neto[i]*unitVal(x),0);
+    const grp=el("div",{class:"grp"},el("div",{class:"grp-h"},el("h3",{text:prov}),
+      el("span",{class:"mono muted",text:"lead time "+lt.lt+" d (p90 "+lt.lt_p90+")"}),
+      el("span",{class:"r num",text:n0(sumBy(neto,x=>x))+" uds · "+money(val)+" al costo · FOB ≈ "+money(val/1.35)})));
+    grp.querySelector(".grp-h").append(el("a",{href:"#ordenes",style:"color:var(--accent);font-size:12.5px",text:"Armar orden de compra →"}));
+    grp.append(skuTable(xs,true));wrap.append(grp)});
+  v.append(wrap);
+}
+function skuTable(xs,decide){
+  const t=el("table",{},el("thead",{},el("tr",{},...["SKU","Clase","Stock","Tránsito","Venta/mes","Cobertura","Punto de pedido","Sugerido","Fecha límite","Quiebre est.",decide?"Decisión":"Política"].map((h,i)=>el("th",{class:i>=2&&i<=7?"r":"",text:h})))));
+  const tb=el("tbody");
+  xs.forEach(x=>{const r=x.rebal;
+    tb.append(el("tr",{class:"click stripe "+(x.urg==="atrasada"||x.urg==="esta quincena"?"red":x.urg==="próxima quincena"?"amber":""),onclick:()=>openSku(x)},
+      el("td",{class:"sku"},el("b",{text:x.cod}),el("span",{text:x.nombre,title:x.nombre})),
+      el("td",{},clsChip(x)),
+      el("td",{class:"r num",text:n0(x.stock)+(x.reservado?" ("+n0(x.reservado)+" res.)":"")}),
+      el("td",{class:"r num"},x.transito?el("b",{text:n0(x.transito)}):"—",x.eta?el("div",{},el("span",{class:"chip "+(x.sin_stock_antes_eta_d>0?"red":"blue"),title:x.sin_stock_antes_eta_d>0?"Se agota "+x.sin_stock_antes_eta_d+" días antes de que llegue":"Llega antes del quiebre",text:"llega "+fdate(x.eta)})):null,x.sin_stock_antes_eta_d>0?el("div",{class:"mono",style:"font-size:11px;color:var(--red)",text:x.sin_stock_antes_eta_d+" d sin stock"}):null),
+      el("td",{class:"r num",text:n0(x.base,1)}),
+      el("td",{class:"r num",text:x.cob_d==null?"—":n0(x.cob_d)+" d"}),
+      el("td",{class:"r num",text:n0(x.rop)}),
+      el("td",{class:"r num"},el("b",{text:n0(qty(x))}),r?el("div",{},el("span",{class:"chip violet",text:"−"+r.uds+" desde "+r.de})):null),
+      el("td",{},x.dias_limite==null?"—":x.dias_limite<0?el("span",{class:"chip red",text:"hace "+(-x.dias_limite)+" d"}):el("span",{class:"mono",text:fdate(x.fecha_limite)})),
+      el("td",{class:"mono",text:x.stock<=0?"agotado":fdate(x.quiebre_est)}),
+      el("td",{},decide?decSelect(x):polChip(x))))});
+  t.append(tb);return el("div",{class:"tbl"},t);
+}
+function seg(opts,cur,on){const s=el("div",{class:"seg",role:"group"});for(const[k,l]of opts)s.append(el("button",{type:"button","aria-pressed":String(cur===k),onclick:()=>on(k),text:l}));return s}
+
+/* ------------------------------------------------ vista: órdenes de compra sugeridas */
+const FIELD_L={picking_type_id:"Entrega en",user_id:"Comprador",fiscal_position_id:"Régimen fiscal",incoterm_id:"Incoterm",currency_id:"Moneda",payment_term_id:"Plazo de pago"};
+const borKey=p=>p.pais+"-"+p.partner_id;      // el borrador guardado sobrevive al cambio de quincena
+// Estado de edición vigente de una orden. Los manejadores de clic lo piden en el momento del clic, nunca
+// guardan una referencia del render: la sincronización con la base puede haber reemplazado el objeto.
+function edOf(p){if(!st.edit[p.id])ordLines(p);return st.edit[p.id]}
+function ordLines(p){
+  // La base entrega documentos congelados (solo lectura): copia profunda antes de editar
+  if(!st.edit[p.id]){const sv=st.bor[borKey(p)];st.edit[p.id]=sv?Object.assign(JSON.parse(JSON.stringify(sv.lineas||{})),{_ref:sv.ref||""}):{};}
+  const e=st.edit[p.id];
+  const base=p.lineas.map(l=>{const o=e[l.product_id]||{};const qty=o.qty!=null?o.qty:(st.pol==="8m"?l.qty_8m:l.qty_est);const precio=o.precio!=null?o.precio:l.precio;
+    return {...l,qty,precio,incluir:o.incluir!=null?o.incluir:qty>0}});
+  // Líneas agregadas a mano: producto del catálogo de Odoo o nota (producto sin ficha)
+  const extra=(e._extra||[]).map((x,i)=>{const it=x.product_id?catInfo(x.product_id,p.pais):null;
+    return {agregado:true,idx:i,nota:!!x.nota,no_comprable:!!(x.no_comprable||(_catById()[String(x.product_id)]||{}).no_comprable),product_id:x.product_id||null,key:"x"+i,cod:x.cod,descripcion:x.desc||x.texto||x.cod,texto:x.texto||"",
+      qty:Number(x.qty)||0,precio:x.precio!=null?Number(x.precio):null,incluir:x.incluir!==false,precio_fuente:x.fuente||null,
+      stock:it?it.stock:null,transito:it?it.transito:null,eta:it?it.eta:null,base:it?it.base:null,d12:it?it.d12:null,clase:it?it.clase:null,
+      urg_plan:it?it.urg:null,politica:it?it.politica:null,cob_d:it?it.cob_d:null,gap:it?it.sin_stock_antes_eta_d:0,otros:it?it.stock_otros_u:0,
+      urg:"agregado",dias_limite:null,qty_est:it?it.qty||0:0,qty_8m:it?it.qty_8m||0:0,rebal:it&&it.rebal?it.rebal.uds:0,en_borrador:[]}});
+  return base.concat(extra);
+}
+const _catById=()=>st._cat||(st._cat=Object.fromEntries((st.P.catalogo_compra||[]).map(c=>[String(c.id),c])));
+function catInfo(pid,pais){const c=_catById()[String(pid)];return c&&c.info?c.info[pais]||null:null}
+function catFind(q,partnerId){
+  q=String(q||"").trim().toLowerCase();if(q.length<2)return [];
+  const nq=q.replace(/[\s\-_.]/g,"");
+  return (st.P.catalogo_compra||[]).filter(c=>c.cod.toLowerCase().replace(/[\s\-_.]/g,"").includes(nq)||c.nombre.toLowerCase().includes(q))
+    .sort((a,b)=>(!!b.precios[String(partnerId)])-(!!a.precios[String(partnerId)])||a.cod.localeCompare(b.cod)).slice(0,8);
+}
+function ordState(p){const d=st.ord[p.id];return d||null}
+function vOrdenes(v){
+  const P=st.P;const props=(P.propuestas||[]).filter(p=>p.pais===st.pais);
+  v.append(el("h2",{text:"Órdenes de compra sugeridas"}),el("p",{class:"lede",text:"Una orden por proveedor con lo que hay que pedir esta quincena y la próxima. La cabecera copia la forma de las OC de importación que ya están en Odoo para ese proveedor. Guardar conserva tus cambios para todo el equipo y para la próxima vez que entres. Al aprobar, se crea en Odoo como borrador: nadie la confirma ni la envía al proveedor desde aquí."}));
+  if(!props.length){v.append(el("div",{class:"notice",text:st.pais==="CR"?"Costa Rica se abastece bajo pedido: no hay órdenes sugeridas.":"No hay SKU de "+PAISES[st.pais].n+" que necesiten orden de compra en esta quincena ni en la próxima."}));return}
+  const f=el("div",{class:"filters"},el("span",{class:"muted",text:"Cantidad sugerida:"}),
+    seg([["est","Estadística (LT + 15 d + SS)"],["8m","Plan Thor (8 meses)"]],st.pol,k=>{st.pol=k;try{localStorage.setItem("dp_pol",k)}catch(e){}render()}));
+  v.append(f);
+  if(!st.db)v.append(el("div",{class:"notice",style:"margin-bottom:16px",text:"Para aprobar órdenes abre la página en claude.ai con tu sesión iniciada."}));
+  else if(st.canEdit===false)v.append(el("div",{class:"notice",style:"margin-bottom:16px",text:"Puedes revisar las órdenes. Aprobarlas requiere permiso de edición del asistente."}));
+  props.forEach(p=>v.append(ordCard(p)));
+}
+function ordCard(p){
+  const m=p.moneda||"USD";const L=ordLines(p);const d=ordState(p);const locked=d&&["aprobada","creando","creada"].includes(d.estado);
+  const inc=L.filter(l=>l.incluir&&l.qty>0);const sinPrecio=inc.filter(l=>!l.nota&&!(l.precio>0));
+  const total=sumBy(inc,l=>l.qty*(l.precio||0));
+  const card=el("section",{class:"oc",id:"oc-"+p.id,"aria-label":"Orden "+p.partner});
+  card.append(el("div",{class:"oc-h"},el("h3",{text:p.partner}),el("span",{class:"chip",text:p.familia}),
+    el("span",{class:"mono muted",text:"lead time "+p.lt+" d · llegada estimada "+fdate(p.date_planned)}),
+    el("span",{class:"r"},el("div",{class:"num",style:"font-weight:600",text:money(total,m)+" FOB"}),el("div",{class:"muted",style:"font-size:12px",text:n0(sumBy(inc,l=>l.qty))+" uds · "+inc.length+" líneas"}))));
+  const b=el("div",{class:"oc-b"});
+  const t=p.plantilla||{};const val=x=>Array.isArray(x)?x[1]:(x||"—");
+  const dl=el("dl",{class:"tpl"},el("div",{},el("dt",{text:"Compañía"}),el("dd",{text:p.pais==="EC"?"VICOMER S.A.S.":"VINTRAL S.A.S."})),
+    ...["picking_type_id","user_id","fiscal_position_id","incoterm_id","currency_id"].map(k=>el("div",{title:(t.src||{})[k]||""},el("dt",{text:FIELD_L[k]}),el("dd",{text:val(t[k])}))),
+    el("div",{style:"grid-column:1/-1"},el("dt",{text:"Condiciones en notas"}),el("dd",{text:t.notes_base||"—"})),
+    el("div",{style:"grid-column:1/-1"},el("dt",{text:"Forma copiada de"}),el("dd",{class:"mono",text:(t.ref||[]).join(" · ")||"—"})));
+  b.append(dl);
+  (t.avisos||[]).forEach(a=>b.append(el("div",{class:"flag",text:a})));
+  if((p.borradores_abiertos||[]).length)b.append(el("div",{class:"flag"},el("b",{text:"Ya hay OC abiertas con este proveedor en Odoo: "}),p.borradores_abiertos.map(o=>o.name+" ("+(o.state==="draft"?"borrador":"enviada")+", "+money(o.total,m)+", "+fdate(o.fecha)+")").join(" · ")+". Las líneas marcadas «ya en» muestran lo que esas OC ya incluyen; revisa que no dupliques."));
+  // estado de la orden
+  if(d)b.append(ordStatus(p,d));
+  // tabla
+  const tb=el("tbody");
+  L.forEach(l=>{const key=l.agregado?l.key:l.product_id;
+    const setE=(k,vv)=>{const e=edOf(p);if(l.agregado){if(e._extra&&e._extra[l.idx])e._extra[l.idx][k]=vv}else{e[key]=Object.assign({},e[key]||{},{[k]:vv})}st.dirty[p.id]=true;st.saveMsg[p.id]=null;};
+    const qIn=el("input",{type:"number",min:"0",step:"1",id:"q-"+p.id+"-"+key,value:String(l.qty),disabled:locked,"aria-label":"Cantidad "+l.cod,onchange:ev=>{setE("qty",Math.max(0,Math.round(Number(ev.target.value)||0)));refreshCard(p)}});
+    const pIn=el("input",{type:"number",min:"0",step:"0.01",id:"p-"+p.id+"-"+key,value:l.precio!=null?String(l.precio):"",placeholder:"PI",class:l.incluir&&!(l.precio>0)?"miss":"",disabled:locked,"aria-label":"Precio FOB "+l.cod,title:l.precio_fuente?"Último precio: "+l.precio_fuente:"Sin precio histórico en Odoo: tomarlo de la PI",onchange:ev=>{const n=ev.target.value===""?null:Number(ev.target.value);setE("precio",n);refreshCard(p)}});
+    const cb=el("input",{type:"checkbox",id:"i-"+p.id+"-"+key,checked:l.incluir,disabled:locked,"aria-label":"Incluir "+l.cod,onchange:ev=>{setE("incluir",ev.target.checked);refreshCard(p)}});
+    tb.append(el("tr",{id:"row-"+p.id+"-"+(l.agregado?l.key:l.product_id),"data-pid":l.product_id||"",class:(l.incluir?"":"off")+(st.flash&&st.flash.id===p.id&&st.flash.key===String(l.agregado?l.key:l.product_id)?" flash":"")},el("td",{},cb),
+      el("td",{class:"sku"},el("b",{text:l.cod}),el("span",{text:l.descripcion,title:l.descripcion}),
+        l.no_comprable?el("span",{class:"chip amber",style:"display:inline-block;margin-top:3px",title:"En Odoo la ficha no tiene marcado «Se puede comprar». Va como nota en la OC hasta que Compras lo active.",text:"no comprable en Odoo"}):null),
+      el("td",{},l.agregado?el("div",{style:"display:flex;gap:6px;align-items:center;flex-wrap:wrap"},el("span",{class:"chip "+(l.nota?"amber":"violet"),title:l.nota?"Producto sin ficha en Odoo: va como nota en la OC":"Agregado a mano",text:l.nota?"nuevo · nota":"agregado"}),
+          !l.nota&&l.urg_plan?el("span",{class:"chip "+(/atrasada|esta quincena/.test(l.urg_plan)?"red":l.urg_plan==="próxima quincena"?"amber":l.urg_plan==="cubierto"?"green":""),title:(l.politica||"")+(l.clase?" · clase "+l.clase:"")+(l.cob_d!=null?" · cobertura "+n0(l.cob_d)+" d":""),text:l.urg_plan+(l.clase?" · "+l.clase:"")}):null,
+          locked?null:el("button",{class:"x",type:"button","aria-label":"Quitar "+l.cod,style:"border:1px solid var(--line);background:none;border-radius:4px;color:var(--muted);cursor:pointer;padding:0 6px",onclick:()=>{const e=edOf(p);(e._extra||[]).splice(l.idx,1);st.dirty[p.id]=true;refreshCard(p)},text:"Quitar"})):
+        el("span",{class:"chip "+(l.urg==="próxima quincena"?"amber":"red"),text:l.dias_limite!=null&&l.dias_limite<0?"hace "+(-l.dias_limite)+" d":l.urg})),
+      el("td",{class:"r num"},el("span",{text:l.stock==null?"—":n0(l.stock)+" / "+n0(l.transito)}),
+        l.agregado&&l.eta?el("div",{class:"mono",style:"font-size:10.5px;color:"+(l.gap>0?"var(--red)":"var(--muted)"),text:"llega "+fdate(l.eta)+(l.gap>0?" · "+l.gap+" d sin stock":"")}):null,
+        l.agregado&&l.otros?el("div",{class:"mono",style:"font-size:10.5px;color:var(--muted)",title:"Stock fuera de tipo A (no cuenta)",text:"+"+n0(l.otros)+" no A"}):null),
+      el("td",{class:"r num",text:l.base==null?"—":n0(l.base,1)}),
+      el("td",{class:"r num"},el("span",{text:l.nota?"—":n0(st.pol==="8m"?l.qty_8m:l.qty_est)}),l.rebal?el("div",{},el("span",{class:"chip violet",text:"−"+l.rebal+" traslado"})):null,(l.en_borrador||[]).length?el("div",{},el("span",{class:"chip amber",title:"Ya incluido en OC abierta",text:"ya en "+l.en_borrador.join(", ")})):null),
+      el("td",{class:"r"},qIn),
+      el("td",{class:"r"},pIn,l.precio_fuente&&/verificar|confirmar|\(2025|\(2024/.test(l.precio_fuente)?el("div",{class:"mono",style:"font-size:10.5px;color:var(--amber)",title:l.precio_fuente,text:/costeo/.test(l.precio_fuente)?"costeo":/\(202[45]/.test(l.precio_fuente)?"precio antiguo":"verificar"}):null),
+      el("td",{class:"r num",text:l.incluir&&l.precio>0?money(l.qty*l.precio,m):"—"})))});
+  b.append(el("div",{class:"tbl"},el("table",{},el("thead",{},el("tr",{},...["","SKU","Urgencia","Stock / tránsito","Venta/mes","Sugerido","Cantidad","Precio FOB","Subtotal"].map((h,i)=>el("th",{class:i>=3?"r":"",text:h})))),tb)));
+  if(!locked)b.append(addPanel(p));
+  card.append(b);
+  // pie: referencia PI + aprobar
+  const foot=el("div",{class:"oc-f"},el("div",{},el("div",{class:"muted",style:"font-size:11px;text-transform:uppercase;letter-spacing:.06em",text:"Total FOB"}),el("div",{class:"tot",text:money(total,m)})));
+  const e=st.edit[p.id];
+  const ref=el("input",{type:"text",id:"ref-"+p.id,placeholder:"N.º de PI (opcional)",value:e._ref||"",disabled:locked,style:"width:180px",oninput:ev=>{edOf(p)._ref=ev.target.value;st.dirty[p.id]=true},onchange:()=>refreshCard(p)});
+  const r=el("div",{class:"r"},ref);
+  if(!locked){
+    const sv=st.bor[borKey(p)];const dirty=!!st.dirty[p.id];const sm=st.saveMsg[p.id];
+    const txt=sm?sm:dirty?"Cambios sin guardar":sv?"Guardado"+(sv.guardado_por_nombre?" por "+sv.guardado_por_nombre:"")+" · "+String(sv.guardado_en||"").slice(0,16).replace("T"," "):"Sin cambios guardados";
+    r.append(el("span",{class:"msg "+(sm&&/No se/.test(sm)?"err":dirty?"err":"ok"),style:dirty&&!sm?"color:var(--amber)":"",text:txt}));
+    r.append(el("button",{class:"btn sec",type:"button",id:"sv-"+p.id,disabled:!st.db||(!dirty&&!!sv),onclick:ev=>guardar(p,ev.target),text:"Guardar"}));
+    if(sv||Object.keys(e).some(k=>k!=="_ref"))r.append(el("button",{class:"btn sec",type:"button",title:"Vuelve a las cantidades y precios que sugiere el asistente",onclick:()=>{st.edit[p.id]={};st.dirty[p.id]=true;st.saveMsg[p.id]=null;refreshCard(p)},text:"Volver al sugerido"}));
+  }
+  if(sinPrecio.length&&!locked)r.append(el("span",{class:"msg err",text:sinPrecio.length+" línea(s) sin precio: escríbelo o desmárcala."}));
+  const can=!!st.db&&st.canEdit!==false&&!locked&&inc.length>0&&!sinPrecio.length;
+  if(!locked)r.append(el("button",{class:"btn",type:"button",disabled:!can,onclick:()=>{st.confirm=p.id;refreshCard(p)},text:"Aprobar y crear borrador en Odoo"}));
+  foot.append(r);card.append(foot);
+  if(st.confirm===p.id&&!locked){
+    card.append(el("div",{class:"oc-b"},el("div",{class:"confirm"},
+      el("b",{text:"¿Crear en Odoo una OC en borrador para "+p.partner+" en "+(p.pais==="EC"?"VICOMER S.A.S.":"VINTRAL S.A.S.")+" por "+money(total,m)+" ("+inc.length+" líneas, "+n0(sumBy(inc,l=>l.qty))+" uds)?"}),
+      el("span",{text:"Queda en borrador con la forma de "+((t.ref||[])[0]||"las OC de importación")+". No se confirma ni se envía al proveedor; Compras la revisa contra la PI."+(inc.some(l=>l.nota||l.no_comprable)?" Los productos sin ficha o no comprables en Odoo van como nota y no suman al total en Odoo.":"")}),
+      el("div",{class:"btns"},el("button",{class:"btn",type:"button",id:"ok-"+p.id,onclick:ev=>aprobar(p,ev.target),text:"Sí, crear borrador"}),el("button",{class:"btn sec",type:"button",onclick:()=>{st.confirm=null;refreshCard(p)},text:"Cancelar"})))));
+  }
+  return card;
+}
+function addPanel(p){
+  const box=el("div",{class:"addp",style:"display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:6px;padding:10px 12px"});
+  box.append(el("b",{style:"font-size:13px",text:"Agregar producto a esta orden"}));
+  const q=el("input",{type:"search",id:"add-q-"+p.id,placeholder:"Código o nombre · Enter agrega la coincidencia exacta",enterkeyhint:"done",style:"flex:1 1 240px",autocomplete:"off"});
+  const res=el("div",{style:"display:flex;flex-direction:column;gap:4px"});
+  const msg=el("span",{class:"msg"});
+  const irA=(key,txt)=>{st.flash={id:p.id,key:String(key),txt};refreshCard(p);
+    setTimeout(()=>{const row=document.getElementById("row-"+p.id+"-"+key);if(row){row.scrollIntoView({block:"center",behavior:"smooth"});const inp=row.querySelector("input[type=number]");if(inp){inp.focus({preventScroll:true});inp.select()}}},60);
+    setTimeout(()=>{if(st.flash&&st.flash.key===String(key)){st.flash=null;const r=document.getElementById("row-"+p.id+"-"+key);if(r)r.classList.remove("flash")}},4000);};
+  const pick=c=>{try{_pick(c)}catch(err){diag("agregar",err,{orden:p.id,sku:c&&c.cod});msg.className="msg err";msg.textContent="No se pudo agregar: "+(err&&err.message||err)}};
+  const _pick=c=>{const pr=c.precios[String(p.partner_id)];
+    const exist=ordLines(p).find(l=>l.product_id&&String(l.product_id)===String(c.id));
+    if(exist){irA(exist.agregado?exist.key:exist.product_id,c.cod+" ya estaba en esta orden: ajusta aquí su cantidad.");return}
+    const inf=(c.info||{})[p.pais]||{};const sug=st.pol==="8m"?inf.qty_8m:inf.qty;
+    const e=edOf(p);
+    (e._extra=e._extra||[]).push({product_id:c.id,cod:c.cod,desc:c.desc,qty:sug>0?sug:1,precio:pr?pr.p:null,fuente:pr?"Último precio "+pr.oc:null,incluir:true,no_comprable:!!c.no_comprable});
+    st.dirty[p.id]=true;st.saveMsg[p.id]=null;irA("x"+(e._extra.length-1),"✓ "+c.cod+" agregado. Ajusta cantidad y precio, y pulsa Guardar.");};
+  const draw=()=>{res.replaceChildren();msg.textContent="";const r=catFind(q.value,p.partner_id);
+    const enOrden=new Set(ordLines(p).filter(l=>l.product_id).map(l=>String(l.product_id)));
+    r.forEach(c=>{const pr=c.precios[String(p.partner_id)];const dentro=enOrden.has(String(c.id));
+      const bt=el("button",{type:"button",class:"chip "+(dentro?"":"blue"),style:"text-align:left;border:0;cursor:pointer;padding:6px 9px;font-size:12.5px;white-space:normal;min-height:36px",onclick:()=>pick(c)},
+      el("b",{text:c.cod+" "}),c.nombre+(pr?" · último "+money(pr.p,"USD")+" ("+pr.oc+")":" · sin precio de este proveedor"),c.no_comprable?el("b",{style:"color:var(--amber)",text:" · no comprable en Odoo (irá como nota)"}):null,dentro?el("b",{style:"color:var(--amber)",text:" · ya en la orden (ir a la línea)"}):null,
+      (()=>{const i=(c.info||{})[p.pais];return i?el("span",{class:"mono",style:"display:block;font-size:11px;color:var(--muted)",text:"stock "+n0(i.stock)+" · tránsito "+n0(i.transito)+(i.eta?" (llega "+fdate(i.eta)+")":"")+" · venta "+n0(i.base,1)+"/mes"+(i.clase?" · "+i.clase:"")+" · "+i.urg+((st.pol==="8m"?i.qty_8m:i.qty)>0?" · sugerido "+n0(st.pol==="8m"?i.qty_8m:i.qty):"")}):null})());
+      // pointerdown sin quitar el foco: en celular el teclado no se cierra y el toque no se pierde
+      bt.addEventListener("pointerdown",ev=>ev.preventDefault());res.append(bt)});
+    if(q.value.trim().length>=2&&!r.length)res.append(el("span",{class:"muted",style:"font-size:12.5px",text:"No está en el catálogo de Odoo. Agrégalo abajo como producto nuevo."}));};
+  q.addEventListener("input",draw);
+  // Enter (o "Ir/Buscar" del teclado del celular) agrega la coincidencia exacta del código, o la primera de la lista
+  q.addEventListener("keydown",ev=>{if(ev.key!=="Enter")return;ev.preventDefault();
+    const r=catFind(q.value,p.partner_id);if(!r.length){msg.className="msg err";msg.textContent="No hay coincidencias en el catálogo de Odoo: agrégalo abajo como producto nuevo.";return}
+    const nq=q.value.trim().toUpperCase().replace(/[\s\-_.]/g,"");
+    pick(r.find(c=>c.cod.toUpperCase().replace(/[\s\-_.]/g,"")===nq)||r[0]);});
+  if(st.flash&&st.flash.id===p.id&&st.flash.txt){msg.className="msg ok";msg.textContent=st.flash.txt}
+  // producto sin ficha en Odoo → nota
+  const nc=el("input",{type:"text",id:"nn-c-"+p.id,placeholder:"Código y descripción del producto nuevo",style:"flex:2 1 260px"});
+  const nq=el("input",{type:"number",id:"nn-q-"+p.id,min:"1",step:"1",placeholder:"Uds",style:"width:80px"});
+  const npr=el("input",{type:"number",id:"nn-p-"+p.id,min:"0",step:"0.01",placeholder:"FOB",style:"width:96px"});
+  const nb=el("button",{class:"btn sec",type:"button",onclick:()=>{const t=nc.value.trim(),u=Math.round(Number(nq.value)),pr=npr.value===""?null:Number(npr.value);
+    if(!t||!(u>0)){msg.className="msg err";msg.textContent="Escribe el producto y las unidades.";return}
+    const e=edOf(p);(e._extra=e._extra||[]).push({nota:true,cod:t.split(/\s+/)[0].toUpperCase(),texto:t,qty:u,precio:pr,incluir:true});st.dirty[p.id]=true;st.saveMsg[p.id]=null;
+    irA("x"+(e._extra.length-1),"✓ "+t+" agregado como producto nuevo (va como nota en la OC). Pulsa Guardar.")},text:"Agregar como producto nuevo"});
+  box.append(el("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},q),res,
+    el("div",{class:"muted",style:"font-size:12px",text:"¿No tiene ficha en Odoo? Va a la OC como nota con código, cantidad y precio; Compras crea la ficha antes de confirmar."}),
+    el("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},nc,nq,npr,nb),msg);
+  return box;
+}
+function ordStatus(p,d){
+  const m=p.moneda||"USD";
+  if(d.estado==="creada")return el("div",{class:"state ok"},el("b",{text:"Creada en Odoo: "}),el("a",{href:ODOO_URL+"/web#id="+d.odoo_id+"&model=purchase.order&view_type=form",target:"_blank",rel:"noopener",text:(d.odoo_po||"OC")+" (borrador) ↗"}),el("span",{text:"· "+money(d.odoo_total!=null?d.odoo_total:d.total,m)+(d.creada_en?" · "+String(d.creada_en).slice(0,16).replace("T"," "):"")}),d.nota?el("span",{class:"muted",text:d.nota}):null);
+  if(d.estado==="error"){const box=el("div",{class:"state err"},el("b",{text:"No se creó: "}),el("span",{text:d.error||"error sin detalle"}));
+    if(st.db&&st.canEdit!==false)box.append(el("button",{class:"btn sec",type:"button",onclick:async ev=>{ev.target.disabled=true;try{await st.db.doc("ordenes/"+p.id).update({estado:"aprobada",error:null,reintento_en:new Date().toISOString()});await disparar(p)}catch(e){ev.target.disabled=false}},text:"Reintentar"}));
+    return box}
+  const msg=st.ordMsg[p.id];
+  return el("div",{class:"state wait"},el("b",{text:d.estado==="creando"?"Creando en Odoo…":"Aprobada, en cola. "}),el("span",{text:msg||"La crea la tarea en la nube en unos minutos; si no se pudo avisarle, en la próxima pasada (8:47 o 14:47, lunes a viernes)."}));
+}
+// Un cambio puede disparar change y blur a la vez: se agrupa en un solo redibujo por tarjeta y cuadro.
+// Sin requestAnimationFrame (algunas apps/ventanas lo pausan y la tarjeta quedaba congelada): microtarea,
+// que siempre corre. Si durante el reemplazo llega otro cambio (blur → change), se redibuja una vez más.
+const _pend=new Set(),_again=new Set();
+function refreshCard(p){if(_pend.has(p.id)){_again.add(p.id);return}_pend.add(p.id);
+  Promise.resolve().then(()=>{try{const old=document.getElementById("oc-"+p.id);if(old&&old.isConnected){let n;
+      try{n=ordCard(p)}catch(err){diag("ordCard",err,{orden:p.id});n=el("section",{class:"oc",id:"oc-"+p.id},el("div",{class:"state err"},el("b",{text:"No se pudo dibujar esta orden: "}),String(err&&err.message||err)))}
+      old.replaceWith(n)}}
+    catch(err){diag("refreshCard",err,{orden:p.id})}
+    finally{_pend.delete(p.id);if(_again.has(p.id)){_again.delete(p.id);refreshCard(p)}}});}
+async function guardar(p,btn){
+  btn.disabled=true;const e=st.edit[p.id]||{};const lineas={};
+  Object.keys(e).forEach(k=>{if(k!=="_ref")lineas[k]=e[k]});
+  try{await st.db.doc("borradores_oc/"+borKey(p)).set({pais:p.pais,partner_id:p.partner_id,partner:p.partner,lineas,ref:(e._ref||"").trim(),
+      politica:st.pol,quincena:(st.P.meta.quincenas||[])[0],guardado_por:st.me||"",guardado_por_nombre:st.meName||"",guardado_en:new Date().toISOString()});
+    st.dirty[p.id]=false;st.saveMsg[p.id]=null;}
+  catch(err){st.saveMsg[p.id]=err&&err.code==="invalid_argument"?"No se guardó: no tienes permiso de escritura en este asistente.":"No se guardó. Revisa la conexión e intenta de nuevo.";}
+  refreshCard(p);
+}
+async function aprobar(p,btn){
+  btn.disabled=true;const L=ordLines(p).filter(l=>l.incluir&&l.qty>0);const e=st.edit[p.id]||{};
+  const doc={estado:"aprobada",pais:p.pais,company_id:p.company_id,partner_id:p.partner_id,partner:p.partner,moneda:p.moneda||"USD",
+    date_planned:p.date_planned,plantilla:p.plantilla,quincena:(st.P.meta.quincenas||[])[0],politica:st.pol,partner_ref:(e._ref||"").trim()||null,
+    lineas:L.map(l=>l.nota?({nota:true,texto:l.texto||l.descripcion,cod:l.cod,qty:l.qty,precio:l.precio!=null?Number(l.precio):0,incluir:true})
+      :l.no_comprable?({nota:true,texto:(l.descripcion||l.cod)+" — en Odoo la ficha no está marcada «Se puede comprar»: activarla y reemplazar esta nota por la línea",cod:l.cod,qty:l.qty,precio:l.precio!=null?Number(l.precio):0,incluir:true})
+      :({product_id:l.product_id,cod:l.cod,qty:l.qty,precio:Number(l.precio),incluir:true,agregado:!!l.agregado,sugerido:l.agregado?0:(st.pol==="8m"?l.qty_8m:l.qty_est)})),
+    total:Math.round(sumBy(L,l=>l.qty*l.precio)*100)/100,aprobado_por:st.me||"",aprobado_por_nombre:st.meName||"",aprobado_en:new Date().toISOString()};
+  try{await st.db.doc("ordenes/"+p.id).set(doc)}
+  catch(err){btn.disabled=false;st.ordMsg[p.id]=null;alertCard(p,err&&err.code==="invalid_argument"?"No tienes permiso para aprobar órdenes en este asistente.":"No se pudo guardar la aprobación. Revisa la conexión e intenta de nuevo.");return}
+  st.confirm=null;st.dirty[p.id]=false;
+  try{await st.db.doc("borradores_oc/"+borKey(p)).delete()}catch(e){}
+  await disparar(p);
+}
+async function disparar(p){
+  if(!st.mcp){st.ordMsg[p.id]="Se crea en la próxima pasada de la tarea (8:47 o 14:47, lunes a viernes).";refreshCard(p);return}
+  try{await st.mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:TRIGGER_OC,text:"Orden aprobada en el asistente: "+p.id});
+    st.ordMsg[p.id]="Tarea avisada: la OC aparece aquí en unos minutos.";}
+  catch(err){const c=err&&err.code;
+    st.ordMsg[p.id]=c==="approval_required"?"Para crearla al instante, permite que la página use Claude Code Remote cuando claude.ai lo pida. Si no, se crea en la próxima pasada (8:47 o 14:47).":
+      c==="server_not_connected"||c==="not_in_manifest"||c==="blocked_by_policy"?"No se pudo avisar a la tarea desde tu cuenta; se crea en la próxima pasada (8:47 o 14:47, lunes a viernes).":
+      "El aviso a la tarea no se confirmó; si no aparece en unos minutos, se crea en la próxima pasada (8:47 o 14:47).";}
+  refreshCard(p);
+}
+function alertCard(p,t){const c=document.getElementById("oc-"+p.id);if(c)c.querySelector(".oc-f").append(el("span",{class:"msg err",text:t}))}
+
+/* ------------------------------------------------ vista: calendario */
+function vCalendario(v){
+  const I=items().filter(x=>x.quincena);const Q=st.P.meta.quincenas;
+  v.append(el("h2",{text:"Calendario de órdenes de compra"}),el("p",{class:"lede",text:"Cada SKU que se repone cae en la quincena en que cruza su punto de pedido. Las alertas llegan por correo el 1 y el 16 de cada mes con la quincena que empieza."}));
+  const cal=el("div",{class:"cal"});
+  Q.forEach((q,i)=>{const xs=I.filter(x=>x.quincena===q).sort((a,b)=>(b.qty*unitVal(b))-(a.qty*unitVal(a)));
+    const val=sumBy(xs,x=>qty(x)*unitVal(x));
+    const c=el("div",{class:"q "+(i===0?"now":i===1?"next":"")},el("h4",{},el("span",{text:qlabel(q)}),el("span",{class:"num muted",text:xs.length?xs.length+" SKU":""})),
+      el("div",{class:"mono muted",text:xs.length?money(val)+" al costo":"sin órdenes"}));
+    if(i===0&&xs.some(x=>x.dias_limite<0))c.append(el("div",{class:"chip red",text:xs.filter(x=>x.dias_limite<0).length+" atrasadas acumuladas"}));
+    const ul=el("ul");xs.slice(0,12).forEach(x=>ul.append(el("li",{},el("span",{title:x.nombre,text:x.cod}),el("span",{class:"num muted",text:n0(qty(x))+" uds"}))));
+    if(xs.length>12)ul.append(el("li",{class:"muted",text:"+ "+(xs.length-12)+" más"}));
+    c.append(ul);cal.append(c)});
+  v.append(cal);
+  // carga de compras por mes (valor)
+  const bym={};I.forEach(x=>{const k=x.quincena.slice(0,7);bym[k]=(bym[k]||0)+qty(x)*unitVal(x)});
+  const ks=Object.keys(bym).sort();const mx=Math.max(1,...Object.values(bym));
+  const p=el("div",{class:"panel",style:"margin-top:20px"},el("div",{class:"panel-h"},el("h3",{text:"Compromiso de compra por mes"}),el("span",{class:"muted",text:"Valor al costo de las OC por fecha límite. Sirve para planear anticipos (Hyxion: 20 % al pedido, 40 % contra BL, 40 % a 90 días)."})));
+  const b=el("div",{class:"bars"});ks.forEach(k=>b.append(el("div",{class:"bar"},el("span",{text:fmes(k)}),el("div",{class:"t"},el("i",{style:"width:"+(bym[k]/mx*100).toFixed(1)+"%;background:var(--accent)"})),el("span",{class:"num r",text:money(bym[k])}))));
+  p.append(b);v.append(p);
+}
+
+/* ------------------------------------------------ vista: calidad ABC-XYZ */
+const XYZK=["X","Y","Z","-","0"];
+function vCalidad(v){
+  const I=items(),m=M();
+  const stock=sumBy(I,x=>x.stock_val),dorm=sumBy(I,x=>x.dormido);
+  const muertos=I.filter(x=>x.salud==="muerto"),sobre=I.filter(x=>x.salud==="sobre");
+  const costoDem=sumBy(I,x=>x.d12*12*x.costo_u);const rot=stock>0?costoDem/stock:null;
+  v.append(el("h2",{text:"Calidad del inventario"}),el("p",{class:"lede",text:(st.pais==="EC"?"Stock = solo producto tipo A en TURI/Existencias. ":"")+"ABC por venta de los últimos 12 meses (Pareto 80/95) y XYZ por variabilidad mensual (CV < 0,5 estable, ≤ 1 variable, > 1 errática), con la misma regla del módulo del tablero «Dashboards Generales». Aquí la ventana usa 12 meses que unen Perseo y Odoo, no solo los meses que Odoo conoce."}));
+  v.append(el("div",{class:"kpis"},
+    kpi("Inventario al costo",money(stock,m),n0(I.filter(x=>x.stock>0).length)+" SKU con stock"),
+    kpi("Capital dormido",money(dorm,m),stock?Math.round(dorm/stock*100)+" % del inventario":"","amber"),
+    kpi("Sin venta 12 meses",money(sumBy(muertos,x=>x.stock_val),m),muertos.length+" SKU para liquidar","red"),
+    kpi("Sobrestock",money(sumBy(sobre,x=>x.stock_val),m),sobre.length+" SKU con más de 180 días","amber"),
+    kpi("Rotación anual",rot?n0(rot,1)+"×":"—",rot?"≈ "+n0(365/rot)+" días de inventario":""),
+    kpi("Fuera de tipo A",money(sumBy(I,x=>x.stock_otros_val),m),n0(sumBy(I,x=>x.stock_otros_u))+" uds en A2, B, C, O y consignación: no cubren demanda",sumBy(I,x=>x.stock_otros_u)?"amber":"")));
+  // matriz
+  const ABC=["A","B","C"];const cells={};I.forEach(x=>{const xz=x.xyz||(x.meses_venta===0?"0":"-");const k=x.abc+xz;(cells[k]=cells[k]||[]).push(x)});
+  const pol=k=>{const a=k[0],z=k[1];if(z==="0")return["liq","liquidar"];if(a==="C"&&(z==="Z"||z==="-"))return["pedido","bajo pedido"];if(z==="-")return["caut","reponer con cautela"];if(z==="Z")return["caut","reponer · SS alto"];return["repo","reponer"]};
+  const mx=el("div",{class:"matrix"},el("div",{class:"mx-h"}),...XYZK.map(z=>el("div",{class:"mx-h"},el("span",{text:z==="-"?"Sin clasificar":z==="0"?"Sin venta":z}),el("small",{text:{X:"CV < 0,5",Y:"0,5 – 1,0",Z:"> 1,0","-":"< 3 meses con venta","0":"stock sin venta 12 m"}[z]}))));
+  ABC.forEach(a=>{mx.append(el("div",{class:"mx-h"},el("span",{text:a}),el("small",{text:{A:"80 % venta",B:"80–95 %",C:"último 5 %"}[a]})));
+    XYZK.forEach(z=>{const k=a+z;const xs=(cells[k]||[]).filter(x=>x.stock>0||x.d12>0);const[cl,pl]=pol(k);
+      mx.append(el("button",{class:"cell "+cl,type:"button","aria-pressed":String(st.cat===k),onclick:()=>{st.cat=st.cat===k?null:k;render()}},
+        el("span",{class:"n num",text:xs.length}),el("span",{class:"num",text:money(sumBy(xs,x=>x.stock_val),m)}),el("span",{class:"p",text:pl+" · venta "+money(sumBy(xs,x=>x.v12),m)})))})});
+  const p=el("div",{class:"panel"},el("div",{class:"panel-h"},el("h3",{text:"Matriz ABC-XYZ · "+PAISES[st.pais].n}),el("span",{class:"muted",text:"Número de SKU, inventario al costo y la política de reposición que aplica el asistente. Toca una celda para ver sus SKU."})),el("div",{class:"tbl"},mx));
+  v.append(p);
+  if(st.cat){const xs=(cells[st.cat]||[]).filter(x=>x.stock>0||x.d12>0).sort((a,b)=>b.stock_val-a.stock_val);
+    v.append(el("div",{class:"panel"},el("div",{class:"panel-h"},el("h3",{text:"Celda "+st.cat+" · "+xs.length+" SKU"}),el("button",{class:"btn sec r",type:"button",onclick:()=>{st.cat=null;render()},text:"Cerrar"})),skuTable(xs,false)))}
+  // salud
+  const S=["quiebre","riesgo","sano","sobre","muerto"];const lab={quiebre:"Quiebre con demanda",riesgo:"Riesgo (< 30 días)",sano:"Saludable (30–180 d)",sobre:"Sobrestock (> 180 d)",muerto:"Sin venta 12 meses"};
+  const col={quiebre:"var(--red)",riesgo:"var(--amber)",sano:"var(--green)",sobre:"var(--amber)",muerto:"var(--red)"};
+  const sv=S.map(k=>({k,xs:I.filter(x=>x.salud===k)}));const mv=Math.max(1,...sv.map(s=>s.k==="quiebre"?sumBy(s.xs,x=>x.venta_perdida_mes*3):sumBy(s.xs,x=>x.stock_val)));
+  const b=el("div",{class:"bars"});sv.forEach(s=>{const val=s.k==="quiebre"?sumBy(s.xs,x=>x.venta_perdida_mes):sumBy(s.xs,x=>x.stock_val);
+    b.append(el("div",{class:"bar"},el("span",{text:lab[s.k]+" · "+s.xs.length}),el("div",{class:"t"},el("i",{style:"width:"+Math.min(100,(s.k==="quiebre"?val*3:val)/mv*100).toFixed(1)+"%;background:"+col[s.k]})),el("span",{class:"num r",text:s.k==="quiebre"?money(val,m)+"/mes":money(val,m)})))});
+  const two=el("div",{class:"two"});
+  two.append(el("div",{class:"panel"},el("div",{class:"panel-h"},el("h3",{text:"Salud por cobertura"}),el("span",{class:"muted",text:"Política del tablero: 30 / 90 / 180 días. Quiebre en venta perdida mensual; el resto en inventario al costo."})),b));
+  const liq=muertos.concat(sobre).sort((a,b)=>b.dormido-a.dormido).slice(0,15);
+  const lt=el("table",{},el("thead",{},el("tr",{},...["SKU","Estado","Stock","Última venta","Dormido"].map((h,i)=>el("th",{class:i===2||i===4?"r":"",text:h})))),el("tbody",{},...liq.map(x=>el("tr",{class:"click",onclick:()=>openSku(x)},el("td",{class:"sku"},el("b",{text:x.cod}),el("span",{text:x.nombre})),el("td",{},el("span",{class:"chip "+(x.salud==="muerto"?"red":"amber"),text:x.salud==="muerto"?"sin venta":"sobrestock"})),el("td",{class:"r num",text:n0(x.stock)}),el("td",{class:"mono",text:x.ult_venta?fmes(x.ult_venta):"nunca"}),el("td",{class:"r num",text:money(x.dormido,m)})))));
+  two.append(el("div",{class:"panel"},el("div",{class:"panel-h"},el("h3",{text:"Dónde está el capital dormido"}),el("span",{class:"muted",text:"Primero liquidar esto: libera caja para las OC de clase A."})),el("div",{class:"tbl"},lt)));
+  v.append(two);
+}
+
+/* ------------------------------------------------ vista: rebalanceo */
+function vRebal(v){
+  const R=st.P.rebal||[];
+  v.append(el("h2",{text:"Rebalanceo entre países"}),el("p",{class:"lede",text:"Stock que sobra en un país (sobre su nivel objetivo) y que cubre un faltante del otro. La regla del memo de agosto: mover antes de comprar, porque un traslado tarda 2 a 3 semanas y una importación 89 a 100 días."}));
+  v.append(el("div",{class:"debate"},el("p",{},el("b",{text:"Antes de aprobar: "}),"la mercadería es de origen chino y no tiene preferencia arancelaria CAN entre Colombia y Ecuador, así que el traslado vuelve a pagar aranceles en destino (costo estimado 15–20 % del valor). Conviene cuando la alternativa es un quiebre de 3 meses en un SKU A; no conviene para SKU C ni cuando la importación nueva ya está en camino."),
+    el("p",{class:"muted",text:"Las cifras son unidades del modelo. El costo real del traslado lo cierra Comercio Exterior con la partida arancelaria de cada SKU."})));
+  if(!R.length){v.append(el("div",{class:"notice",style:"margin-top:16px",text:"No hay excedentes en un país que cubran faltantes del otro."}));return}
+  const t=el("table",{},el("thead",{},el("tr",{},...["SKU","Ruta","Unidades","Stock origen","Cobertura origen","Posición destino","Punto pedido destino","Compra evitada (costo)","Costo traslado est. 17,5 %"].map((h,i)=>el("th",{class:i>=2?"r":"",text:h})))),
+    el("tbody",{},...R.map(r=>el("tr",{},el("td",{class:"sku"},el("b",{text:r.cod}),el("span",{text:r.nombre})),el("td",{},el("span",{class:"chip violet",text:r.de+" → "+r.a})),
+      el("td",{class:"r num"},el("b",{text:n0(r.uds)})),el("td",{class:"r num",text:n0(r.stock_origen)}),el("td",{class:"r num",text:r.cob_origen_d==null?"sin venta":n0(r.cob_origen_d)+" d"}),
+      el("td",{class:"r num",text:n0(r.ip_destino)}),el("td",{class:"r num",text:n0(r.rop_destino)}),el("td",{class:"r num",text:money(r.evita_compra_usd,PAISES[r.a].m)}),el("td",{class:"r num",text:money(r.evita_compra_usd*.175,PAISES[r.a].m)})))));
+  v.append(el("div",{class:"panel",style:"margin-top:16px"},el("div",{class:"panel-h"},el("h3",{text:R.length+" traslados propuestos"}),el("span",{class:"r num",text:n0(sumBy(R,r=>r.uds))+" uds · "+money(sumBy(R.filter(r=>r.a==="EC"),r=>r.evita_compra_usd),"USD")+" de compra evitada en Ecuador"})),el("div",{class:"tbl"},t)));
+}
+
+/* ------------------------------------------------ vista: importaciones */
+function vImpo(v){
+  const P=st.P;const m=M();
+  v.append(el("h2",{text:"Importaciones abiertas y tránsito"}),el("p",{class:"lede",text:"Lo que viene en camino entra a la posición de inventario por SKU y con su ETA. Tres fuentes, en este orden: OC abiertas en Odoo, el Control de Importaciones compartido (documentos de embarque leídos por logística) y lo que se cargue a mano aquí para lo que ninguno de los dos conoce."}));
+  const C=P.control||{};
+  if((C.consistencia||[]).length)v.append(el("div",{class:"debate",style:"margin-bottom:16px"},el("p",{},el("b",{text:"Inconsistencias entre los dos registros de importaciones"})),el("ul",{style:"margin:4px 0 0;padding-left:18px"},...C.consistencia.map(t=>el("li",{text:t})))));
+  // tránsito que ya cuenta: Odoo + Control compartido + carga manual, con ETA
+  const tr=[];items().forEach(x=>(x.tr_det||[]).forEach(t=>tr.push({x,t})));
+  tr.sort((a,b)=>String(a.t.eta||"9999").localeCompare(String(b.t.eta||"9999")));
+  const src={control:["Control compartido","blue"],asistente:["Carga manual","violet"]};
+  const t=el("table",{},el("thead",{},el("tr",{},...["Llega","Operación / OC","SKU","Unidades","Stock hoy","Quiebre est.","Origen del dato"].map((h,i)=>el("th",{class:i===3||i===4?"r":"",text:h})))),
+    el("tbody",{},...(tr.length?tr.map(({x,t})=>{const gap=t.eta&&x.quiebre_est&&x.quiebre_est<t.eta;const sname=src[t.fuente]||["Odoo · OC abierta",""];
+      return el("tr",{class:"click",onclick:()=>openSku(x)},el("td",{},t.eta?el("span",{class:"chip "+(gap?"red":"blue"),title:t.eta_src||"",text:fdate(t.eta)}):el("span",{class:"muted",text:"sin ETA"})),
+        el("td",{class:"mono",style:"font-size:12px",text:t.oc}),el("td",{class:"sku"},el("b",{text:x.cod}),el("span",{text:x.nombre})),
+        el("td",{class:"r num"},el("b",{text:n0(t.uds)})),el("td",{class:"r num",text:n0(x.stock)}),el("td",{class:"mono",style:gap?"color:var(--red)":"",text:x.stock<=0?"agotado":fdate(x.quiebre_est)}),
+        el("td",{},el("span",{class:"chip "+sname[1],text:sname[0]})))}):[el("tr",{},el("td",{colspan:"7",class:"muted",text:"Sin tránsito por SKU conocido en "+PAISES[st.pais].n+"."}))])));
+  v.append(el("div",{class:"panel"},el("div",{class:"panel-h"},el("h3",{text:"Tránsito que ya cuenta en el plan · "+tr.length+" líneas"}),el("span",{class:"muted",text:"Rojo: el SKU se agota antes de que llegue. Control compartido al "+((C.corte||{}).corte?fdate(C.corte.corte)+" "+(C.corte.hora||""):"—")+"."}),el("a",{class:"r",href:"https://claude.ai/artifact/HJKUab4WSACkLztJ9vp47U",target:"_blank",rel:"noopener",style:"color:var(--accent)",text:"Abrir Control compartido ↗"})),el("div",{class:"tbl"},t)));
+  // operaciones abiertas sin detalle utilizable
+  const csd=(C.ops_sin_detalle||[]).filter(o=>!o.pais||o.pais===st.pais);
+  const sd=(P.sin_detalle||[]).filter(x=>x.pais===st.pais);
+  const conIds=new Set(Object.values(st.con).map(c=>c.impo));
+  const faltan=sd.filter(x=>!conIds.has(x.id));
+  if(csd.length||faltan.length){
+    const ul=el("ul",{style:"margin:4px 0 0;padding-left:18px"});
+    csd.forEach(o=>ul.append(el("li",{},el("b",{class:"mono",text:o.op+" "}),(o.impo||"")+" · "+(o.proveedor||"")+": "+(o.detalle||"")+(o.pais?"":" (reparto por país sin definir)"))));
+    faltan.forEach(x=>ul.append(el("li",{},el("b",{class:"mono",text:x.id+" "}),(x.nombre||"")+" · "+x.etapa+" (solo en el registro propio)")));
+    v.append(el("div",{class:"debate",style:"border-left-color:var(--amber);background:var(--amber-soft);margin-bottom:16px"},el("p",{},el("b",{text:"Abiertas sin unidades por SKU: no suman al tránsito. "}),"Si alguna trae mercadería de línea, cárgala abajo o completa el Control compartido."),ul));
+  }
+  // registro abierto
+  const pipe=(P.pipeline||[]).filter(x=>x.pais===st.pais);
+  const pt=el("table",{},el("thead",{},el("tr",{},...["Importación","Descripción","Proveedor","Etapa","Hallazgos abiertos"].map(h=>el("th",{text:h})))),
+    el("tbody",{},...pipe.map(x=>el("tr",{},el("td",{class:"mono",text:x.id}),el("td",{text:x.nombre||"—"}),el("td",{text:x.proveedor||"—"}),el("td",{},el("span",{class:"chip blue",text:x.etapa})),el("td",{class:"muted",style:"font-size:12.5px",text:(x.alertas||[]).join(" · ")||"—"})))));
+  v.append(el("div",{class:"panel"},el("div",{class:"panel-h"},el("h3",{text:"Registro de importaciones abiertas · "+PAISES[st.pais].n}),el("a",{class:"r",href:"https://claude.ai/artifact/KbkUpvHxjBMzfcBMyBHiGr",target:"_blank",rel:"noopener",style:"color:var(--accent)",text:"Abrir Control de Importaciones ↗"})),el("div",{class:"tbl"},pt)));
+  // carga de contenido
+  const box=el("div",{class:"panel"},el("div",{class:"panel-h"},el("h3",{text:"Cargar contenido de una importación"}),el("span",{class:"muted",text:"Una línea por SKU. La corrida quincenal lo suma al tránsito; cuando la importación se recibe en Odoo deja de contarse aquí."})));
+  if(!st.db){box.append(el("p",{class:"muted",text:"Disponible con la página abierta en claude.ai y tu sesión iniciada."}));v.append(box);return}
+  const sImp=el("select",{class:"f",id:"c-impo"},...(P.sin_detalle||[]).concat([]).filter(x=>x.pais===st.pais).map(x=>el("option",{value:x.id,text:x.id+" · "+(x.nombre||"")})));
+  const iSku=el("input",{type:"text",id:"c-sku",placeholder:"TEW30ES",list:"skus"});
+  const dl=el("datalist",{id:"skus"},...items().map(x=>el("option",{value:x.cod})));
+  const iU=el("input",{type:"number",id:"c-uds",min:"1",step:"1",placeholder:"27"});
+  const msg=el("span",{class:"msg"});
+  const add=el("button",{class:"btn",type:"button",onclick:async()=>{const imp=sImp.value,sku=iSku.value.trim().toUpperCase(),u=Number(iU.value);
+    if(!imp){msg.className="msg err";msg.textContent="No hay importaciones abiertas en este país.";return}
+    if(!sku||!(u>0)){msg.className="msg err";msg.textContent="Escribe el SKU y las unidades.";return}
+    add.disabled=true;try{await st.db.doc("contenido/"+(imp+"_"+sku).replace(/[^A-Za-z0-9_\-.~:@+]/g,"+")).set({impo:imp,pais:st.pais,sku,uds:u,fecha:new Date().toISOString(),por:st.me||""});msg.className="msg ok";msg.textContent="Guardado: "+u+" "+sku+" en "+imp+". Entra al plan en la próxima corrida.";iSku.value="";iU.value=""}
+    catch(e){msg.className="msg err";msg.textContent=e&&e.code==="invalid_argument"?"No tienes permiso para guardar en este asistente.":"No se pudo guardar. Revisa la conexión e intenta de nuevo."}finally{add.disabled=false}},text:"Agregar línea"});
+  box.append(el("div",{class:"form"},el("label",{},"Importación",sImp),el("label",{},"SKU",iSku),el("label",{},"Unidades",iU),add),dl,msg);
+  const mine=Object.entries(st.con).filter(([id,c])=>c.pais===st.pais).sort((a,b)=>a[1].impo.localeCompare(b[1].impo));
+  if(mine.length){box.append(el("div",{class:"tbl",style:"margin-top:12px"},el("table",{},el("thead",{},el("tr",{},...["Importación","SKU","Unidades",""].map(h=>el("th",{text:h})))),el("tbody",{},...mine.map(([id,c])=>el("tr",{},el("td",{class:"mono",text:c.impo}),el("td",{class:"mono",text:c.sku}),el("td",{class:"num",text:n0(c.uds)}),el("td",{},el("button",{class:"btn sec",type:"button",style:"padding:2px 10px",onclick:async e=>{e.target.disabled=true;try{await st.db.doc("contenido/"+id).delete()}catch(err){e.target.disabled=false}},text:"Quitar"}))))))))}
+  v.append(box);
+}
+
+/* ------------------------------------------------ vista: catálogo */
+function vCatalogo(v){
+  v.append(el("h2",{text:"Catálogo"}),el("p",{class:"lede",text:"Todos los SKU planificables de "+PAISES[st.pais].n+" con su clase, cobertura y política. Toca uno para ver su historia y cómo se calculó."}));
+  const f=el("div",{class:"filters"},el("input",{type:"search",id:"cat-q",placeholder:"Buscar SKU o nombre…",value:st.q,oninput:e=>{st.q=e.target.value;draw()}}));
+  v.append(f);const box=el("div",{class:"panel"});v.append(box);
+  function draw(){const q=st.q.trim().toLowerCase();const xs=items().filter(x=>(!q||(x.cod+" "+x.nombre).toLowerCase().includes(q))&&(x.stock>0||x.d12>0)).sort((a,b)=>b.v12-a.v12);
+    box.replaceChildren(el("div",{class:"panel-h"},el("h3",{text:xs.length+" SKU"}),el("span",{class:"muted",text:"Ordenados por venta de 12 meses."})),skuTable(xs.slice(0,300),false))}
+  draw();
+}
+
+/* ------------------------------------------------ ficha de SKU */
+function spark(x){
+  const w=500,h=120,pad=26,u=x.u12,mx=Math.max(1,...u);const n=u.length;const bw=(w-pad*2)/n;
+  const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 "+w+" "+(h+22));s.setAttribute("width","100%");s.setAttribute("role","img");s.setAttribute("aria-label","Unidades vendidas por mes, últimos 12 meses");
+  const ns=(t,a)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  s.append(ns("line",{x1:pad,x2:w-pad,y1:h,y2:h,stroke:"var(--line)"}));
+  const by=h-(x.base/mx)*(h-14);
+  u.forEach((val,i)=>{const bh=(val/mx)*(h-14);s.append(ns("rect",{x:pad+i*bw+2,y:h-bh,width:bw-4,height:Math.max(0,bh),fill:i>=n-3?"var(--accent)":"var(--accent-soft)",stroke:"var(--accent)","stroke-width":".5"}));
+    if(val>0){const t=ns("text",{x:pad+i*bw+bw/2,y:h-bh-3,"text-anchor":"middle"});t.textContent=n0(val);s.append(t)}
+    const t2=ns("text",{x:pad+i*bw+bw/2,y:h+14,"text-anchor":"middle"});t2.textContent=MES[+x.meses[i].slice(5)-1];s.append(t2)});
+  s.append(ns("line",{x1:pad,x2:w-pad,y1:by,y2:by,stroke:"var(--red)","stroke-dasharray":"4 3"}));
+  const tl=ns("text",{x:w-pad,y:by-4,"text-anchor":"end"});tl.textContent="pronóstico "+n0(x.base,1)+"/mes";s.append(tl);
+  return s;
+}
+function openSku(x){
+  const host=document.getElementById("drawerHost");const m=M();
+  const close=()=>{host.replaceChildren();document.removeEventListener("keydown",esc)};const esc=e=>{if(e.key==="Escape")close()};document.addEventListener("keydown",esc);
+  const d=el("aside",{class:"drawer",role:"dialog","aria-label":"Ficha "+x.cod},
+    el("div",{style:"display:flex;justify-content:space-between;gap:10px;align-items:flex-start"},el("div",{},el("div",{class:"mono",style:"color:var(--accent)",text:x.cod+" · "+PAISES[st.pais].n}),el("h3",{style:"font-size:19px",text:x.nombre||x.cod}),el("div",{class:"muted",style:"font-size:12.5px",text:x.cat+" · "+x.prov})),el("button",{class:"x",type:"button",onclick:close,text:"Cerrar"})),
+    el("div",{style:"display:flex;gap:6px;flex-wrap:wrap"},clsChip(x),polChip(x),urgChip(x)),
+    spark(x));
+  if((x.flags||[]).length)d.append(el("div",{class:"flags"},...x.flags.map(f=>el("div",{class:"flag",text:f}))));
+  const dl=(a)=>el("dl",{class:"dl"},...a.map(([k,v])=>el("div",{},el("dt",{text:k}),el("dd",{text:v}))));
+  d.append(el("h3",{text:"Demanda"}),dl([["Promedio 12 m",n0(x.d12,1)+" uds/mes"],["Promedio 6 m",n0(x.d6,1)],["Últimos 3 m",n0(x.d3,1)],["Pronóstico base",n0(x.base,2)+" (60 % 6 m + 40 % 12 m)"],["Desviación mensual",n0(x.sd,1)+" uds"],["CV · meses con venta",(x.cv==null?"—":n0(x.cv,2))+" · "+x.meses_venta+" de 12"],["Venta 12 m",money(x.v12,m)],["Precio medio",x.precio_u?money(x.precio_u,m):"—"],["Histórico total",n0(x.hist_u)+" uds"],["Última venta",x.ult_venta?fmes(x.ult_venta):"—"]]));
+  d.append(el("h3",{text:"Reposición"}),dl([[st.pais==="EC"?"Stock tipo A (TURI/Existencias)":"Stock Odoo",n0(x.stock)+(x.reservado?" ("+n0(x.reservado)+" reservadas)":"")],["Stock fuera de tipo A (no cuenta)",x.stock_otros_u?Object.entries(x.stock_otros).map(([k,v])=>k.replace("TURI/EXISTENCIAS ","").replace("CONSIGNACION/DESPACHO","Consignación")+" "+n0(v)).join(" · "):"—"],["Tránsito",n0(x.transito)+(x.eta?" · primera llegada "+fdate(x.eta):"")],["Días sin stock antes de la llegada",x.sin_stock_antes_eta_d?n0(x.sin_stock_antes_eta_d)+" d":"0"],["Posición (disp. + tránsito)",n0(x.ip)],["Cobertura",x.cob_d==null?"—":n0(x.cob_d)+" días"],["Lead time",x.lt+" d · p90 "+x.lt_p90+" (σ "+n0(x.lt_sd,1)+")"],["Fuente lead time",x.src],["Nivel de servicio z",n0(x.z,2)],["Stock de seguridad",n0(x.ss,1)+" uds"],["Punto de pedido",n0(x.rop,1)+" uds"],["Nivel objetivo S",n0(x.S,1)+" uds"],["Sugerido estadístico",n0(x.qty)+" uds"],["Sugerido plan 8 meses",n0(x.qty_8m)+" uds"],["Fecha límite OC",x.fecha_limite?fdate(x.fecha_limite)+(x.dias_limite<0?" (hace "+(-x.dias_limite)+" d)":""):"—"],["Si se pide hoy llega",x.llegada_si_hoy?fdate(x.llegada_si_hoy):"—"],["Días sin stock al llegar",x.hueco_d?n0(x.hueco_d)+" d":"0"],["Costo unitario Odoo",money(x.costo_u,m)]]));
+  if((x.tr_det||[]).length)d.append(el("h3",{text:"En camino"}),el("div",{class:"tbl"},el("table",{},el("tbody",{},...x.tr_det.map(t=>el("tr",{},el("td",{class:"mono",style:"font-size:12px",text:t.oc}),el("td",{class:"r num",text:n0(t.uds)+" uds"}),el("td",{class:"mono",text:t.eta?"llega "+fdate(t.eta):"sin ETA"})))))));
+  if(x.rebal)d.append(el("div",{class:"debate"},el("p",{},el("b",{text:"Rebalanceo: "}),n0(x.rebal.uds)+" uds disponibles en "+PAISES[x.rebal.de].n+" por encima de su nivel objetivo.")));
+  host.replaceChildren(d);d.querySelector("button.x").focus();
+}
+
+/* ------------------------------------------------ vista: método */
+function vMetodo(v){
+  const P=st.P,me=P.meta;
+  const d=el("div",{class:"doc"});
+  d.append(el("h2",{text:"Método y fuentes"}),el("p",{class:"lede",text:"Cómo se calcula cada número del asistente, de dónde sale y qué no se sabe todavía."}));
+  const sec=(t,...k)=>el("section",{},el("h3",{text:t}),...k);
+  d.append(sec("Fuentes de esta corrida",el("ul",{},...me.fuentes.map(f=>el("li",{text:f})),
+    el("li",{text:"Perseo: "+n0(me.perseo.docs)+" documentos de "+fdate(me.perseo.desde.slice(0,4)+"-"+me.perseo.desde.slice(4,6)+"-"+me.perseo.desde.slice(6))+" a "+fdate(me.perseo.hasta.slice(0,4)+"-"+me.perseo.hasta.slice(4,6)+"-"+me.perseo.hasta.slice(6))+". De "+me.perseo.nc+" notas de crédito, "+me.perseo.nc_devolucion_total+" reversan la factura completa y reingresan unidades; las parciales se tratan como descuento."}),
+    el("li",{text:"Colombia jun-2025 a mar-2026: hoja «Control inventarios Colombia ventas vs importaciones» de Drive ("+me.co_drive_filas+" filas SKU-mes). La instancia vintral1.odoo.com no tiene credencial en la nube."}),
+    el("li",{text:"Tránsito por SKU y ETA: artefacto compartido «Control de Importaciones Vicomer» (operaciones tomadas de Gmail y adjuntos por logística). Prioridad por operación: certificado de origen leído, PI final, orden de compra y descripción. Lo que Odoo ya tiene como OC abierta con las mismas unidades no se cuenta dos veces."}),
+    el("li",{text:"Ecuador: Perseo hasta jul-2026 y Odoo desde ago-2026, nunca los dos para el mismo mes. Ventas sin IVA. Ventas intercompañía fuera de la demanda."}))));
+  d.append(sec("Pronóstico y clasificación",
+    el("div",{class:"formula",text:"base mensual = 0,6 × promedio 6 m + 0,4 × promedio 12 m\nventa de proyecto: un mes con > 50 % del año se reemplaza por la mediana de los otros meses\nestacionalidad Ecuador (2023–2025, suavizada 50 %): "+Object.entries(me.seas).map(([k,v])=>MES[k-1]+" "+v).join(" · ")}),
+    el("p",{text:"ABC por venta de 12 meses (80/95). XYZ por coeficiente de variación de las 12 unidades mensuales, incluidos los ceros, y solo con 3 o más meses con venta. Es la misma regla del módulo del tablero; la diferencia es la ventana, que aquí une Perseo y Odoo."})));
+  const lt=me.lt_prov||{};
+  d.append(sec("Lead time por proveedor (pedido → bodega)",el("div",{class:"tbl"},el("table",{},el("thead",{},el("tr",{},...["Proveedor","Mediana","p90","Fuente"].map(h=>el("th",{text:h})))),el("tbody",{},...Object.entries(lt).map(([k,e])=>el("tr",{},el("td",{text:k}),el("td",{class:"num",text:e.lt+" d"}),el("td",{class:"num",text:e.p90+" d"}),el("td",{class:"muted",text:e.src})))))),
+    el("p",{class:"muted",text:"Hyxion es el único con pedido→bodega medido (5 importaciones 2026: 59–101 días). Varias salieron de stock de fábrica, así que la producción nueva de TEW30ES, TMO30H y TRG3601 puede tardar más; hay que pedirle a Hyxion el plazo real. Colombia suma 10 días por supuesto declarado."})));
+  d.append(sec("Punto de pedido y cantidad",
+    el("div",{class:"formula",text:"T  = lead time + 15 días de revisión\nSS = z × √( T/30 × σ²demanda + (demanda diaria × σ lead time)² )\npunto de pedido = demanda estacional durante el lead time + SS\nnivel objetivo S = demanda estacional durante T + SS\nsugerido = S − (stock disponible + tránsito)\nfecha límite = hoy + (posición − punto de pedido) / demanda diaria"}),
+    el("p",{text:"Nivel de servicio por clase: "+Object.entries(me.z).map(([k,z])=>k+" "+z).join(" · ")+". CZ, C sin clasificar y Costa Rica (ventas por proyecto) van bajo pedido. Sin venta en 12 meses con stock: liquidar. Sin stock y sin venta en 6 meses: descontinuado."})));
+  d.append(sec("Política: estadística contra plan de 8 meses",el("div",{class:"debate"},
+    el("p",{},"El plan Thor de marzo y el ajuste de agosto fijan 8 meses de cobertura (6 de demanda + 2 de seguridad) y no comprar sobre 8 meses. Con un lead time de 89 días y revisión quincenal, la cantidad estadística cubre unos 3,5 meses más el stock de seguridad."),
+    el("p",{},"Ocho meses tiene sentido si el pedido se arma a contenedor lleno y el anticipo de 20 % es barato frente al riesgo de quiebre. El costo es capital: en Ecuador la diferencia entre ambas políticas en las OC de esta quincena es "+money(sumBy(P.paises.EC.items.filter(x=>x.urg==="atrasada"||x.urg==="esta quincena"),x=>(x.qty_8m-x.qty)*(x.qty?x.valor_oc/x.qty:x.costo_u)),"USD")+" al costo. Mi recomendación: 8 meses solo para AX y AY; el resto con la cantidad estadística."))));
+  d.append(sec("Lo que el asistente no sabe todavía",el("ul",{},
+    el("li",{text:"Contenido por SKU de las importaciones abiertas que no están en Odoo (pestaña Importaciones). Sin eso el tránsito queda corto."}),
+    el("li",{text:"CBM por modelo: el armado a contenedor de 76 CBM se hace con la matriz Hyxion; aquí solo se suman unidades y valor."}),
+    el("li",{text:"Demanda reprimida por quiebre: un SKU agotado vende cero aunque haya demanda. El pronóstico lo subestima y la ficha lo marca."}),
+    el("li",{text:"Costo unitario: es el costo de Odoo (landed). El FOB se aproxima dividiendo por 1,35, el factor del modelo de agosto; el costeo real va por categoría."}))));
+  d.append(sec("Órdenes de compra en Odoo",el("p",{text:"Al aprobar una orden se guarda en la base del asistente y se avisa a una tarea en la nube, que la crea en Odoo con purchase.order en estado borrador: proveedor, compañía, entrega, comprador, régimen fiscal, incoterm y condiciones copiados de las OC de importación existentes de ese proveedor. Cada OC lleva en notas la marca [PLAN-DEM:id], que impide crearla dos veces. La tarea nunca confirma, edita ni borra órdenes. Tope por orden: USD 400.000."})));
+  d.append(sec("Corrida quincenal",el("p",{text:"El 1 y el 16 de cada mes a las 07:12 (hora de Ecuador) una tarea en la nube vuelve a extraer Odoo, suma el contenido cargado aquí, recalcula el plan, republica esta página y envía el resumen de la quincena por correo. Generado: "+me.generado.replace("T"," ")+"."})));
+  v.append(d);
+}
+
+/* ------------------------------------------------ diagnóstico: aviso visible + registro en la base */
+function diag(donde,err,extra){
+  const msg=String(err&&err.message||err||"error");
+  try{let b=document.getElementById("diag");if(!b){b=el("div",{id:"diag",role:"alert",style:"position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:30;background:var(--red-soft);color:var(--red);border:1px solid var(--red);border-radius:6px;padding:10px 12px;font-size:13px"});document.body.append(b)}
+    b.textContent="Error en la página ("+donde+"): "+msg+". Quedó registrado para revisión."}catch(e){}
+  try{if(st.db)st.db.doc("diag/"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({donde,msg:msg.slice(0,500),stack:String(err&&err.stack||"").slice(0,1500),
+    extra:extra||null,ua:navigator.userAgent.slice(0,200),hash:location.hash,en:new Date().toISOString(),por:st.me||""})}catch(e){}
+}
+window.addEventListener("error",ev=>diag("global",ev.error||ev.message));
+window.addEventListener("unhandledrejection",ev=>diag("promesa",ev.reason));
+
+/* ------------------------------------------------ router */
+function render(){
+  const main=document.getElementById("main");main.replaceChildren();
+  if(!st.P)return;
+  const h=(location.hash||"").slice(1);const cur=VIEWS.includes(h)?h:"quincena";
+  document.querySelectorAll("nav a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===cur?"page":"false"));
+  const ps=document.getElementById("paisSel");ps.replaceChildren(...Object.keys(PAISES).map(k=>el("button",{type:"button","aria-pressed":String(st.pais===k),onclick:()=>{st.pais=k;st.cat=null;st.prov="todos";try{localStorage.setItem("dp_pais",k)}catch(e){}render()},text:PAISES[k].n})));
+  const v=el("div");main.append(v);
+  ({quincena:vQuincena,ordenes:vOrdenes,calendario:vCalendario,calidad:vCalidad,rebalanceo:vRebal,importaciones:vImpo,catalogo:vCatalogo,metodo:vMetodo})[cur](v);
+}
+window.addEventListener("hashchange",()=>{window.scrollTo(0,0);render()});
+
+async function boot(){
+  try{const r=await fetch("plan.json");if(!r.ok)throw new Error("HTTP "+r.status);st.P=await r.json()}
+  catch(e){document.getElementById("main").replaceChildren(el("div",{class:"notice"},el("strong",{text:"No se pudo cargar el plan. "}),"Recarga la página; si persiste, la última corrida no publicó plan.json."));document.getElementById("sync").textContent="Sin plan";return}
+  document.getElementById("sync").textContent="Datos al "+fdate(st.P.meta.hoy)+" · corrida "+st.P.meta.generado.slice(11,16);
+  render();
+  let db=null;try{db=await (window.claude&&window.claude.use?window.claude.use("db"):null)}catch(e){db=null}
+  if(!db)return;
+  st.db=db;
+  try{st.user=await window.claude.use("user")}catch(e){st.user=null}
+  if(st.user){try{st.me=await st.user.id()}catch(e){}try{st.canWrite=await st.user.can("data.write")}catch(e){st.canWrite=null}
+    try{st.canEdit=await st.user.canEdit()}catch(e){st.canEdit=null}try{const me=await st.user.me();st.meName=(me&&me.name)||""}catch(e){}}
+  db.collection("borradores_oc").onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());st.bor=m;
+    // Trae lo que guardó otra persona solo en las órdenes que este usuario no está editando
+    const foco=(document.activeElement&&document.activeElement.closest(".oc")||{}).id;
+    (st.P.propuestas||[]).forEach(p=>{if(!st.dirty[p.id]&&foco!=="oc-"+p.id){delete st.edit[p.id];refreshCard(p)}});
+    if((location.hash||"").slice(1)==="ordenes"&&!document.activeElement.closest(".oc"))render()},()=>{});
+  window.addEventListener("beforeunload",ev=>{if(Object.values(st.dirty).some(Boolean)){ev.preventDefault();ev.returnValue=""}});
+  db.collection("ordenes").onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());st.ord=m;if((location.hash||"").slice(1)==="ordenes"&&!document.activeElement.closest(".oc"))render()},()=>{});
+  (async()=>{try{st.mcp=await window.claude.use("mcp")}catch(e){st.mcp=null}})();
+  db.collection("decisiones").onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());st.dec=m;st.loadedDec=true;if(!document.querySelector("select.dec:focus"))render()},()=>{});
+  db.collection("contenido").onSnapshot(s=>{const m={};s.docs.forEach(d=>m[d.id]=d.data());st.con=m;st.loadedCon=true;if((location.hash||"").slice(1)==="importaciones"&&!document.activeElement.closest(".form"))render()},()=>{});
+  render();
+}
+boot();
+</script>

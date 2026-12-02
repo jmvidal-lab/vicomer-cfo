@@ -1,0 +1,7 @@
+{
+  "_nota": "Proveedor por SKU confirmado por el Gerente General. Manda sobre el historial de OC de Odoo al armar las órdenes sugeridas. Clave = código normalizado (mayúsculas, sin espacios ni guiones); valor = id de res.partner en Odoo.",
+  "_confirmado": {"2026-12-02": "IG1500, IG500P e IG35 se compran a SNOOKER (6694), no a Hicon."},
+  "IG1500": 6694,
+  "IG500P": 6694,
+  "IG35": 6694
+}

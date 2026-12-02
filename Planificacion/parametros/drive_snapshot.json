@@ -1,0 +1,3758 @@
+{
+ "generado": "2026-11-30",
+ "imports": [
+  {
+   "impo": "DAI 028-2024-10-00440997",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": null,
+   "bl": "Z96GZH2312024",
+   "refrendos": [
+    "028-2024-10-00440997"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-01-17",
+   "fecha_llegada_eta": "2024-02-28",
+   "fecha_pago_tributos": "2024-03-01",
+   "fecha_levante_o_bodega": "2024-03-05",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 42,
+   "dias_aduana": 6,
+   "fob_usd": 52585.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "DAI 028-2024-10-00445959",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR",
+   "bl": "Z96GZH2401005",
+   "refrendos": [
+    "028-2024-10-00445959"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-01-30",
+   "fecha_llegada_eta": "2024-02-28",
+   "fecha_pago_tributos": "2024-03-01",
+   "fecha_levante_o_bodega": "2024-03-07",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 29,
+   "dias_aduana": 8,
+   "fob_usd": 82472.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "DAI 028-2024-10-00627865",
+   "pais": "EC",
+   "proveedor": "JIANGSU JINGXIN",
+   "proveedor_raw": "JIANGSU JINGXIN LIFTING EQUIPMENT CO",
+   "marca": null,
+   "bl": "PSLSHAGYL03368",
+   "refrendos": [
+    "028-2024-10-00627865"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-02-13",
+   "fecha_llegada_eta": "2024-03-21",
+   "fecha_pago_tributos": "2024-03-25",
+   "fecha_levante_o_bodega": "2024-04-01",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 37,
+   "dias_aduana": 11,
+   "fob_usd": 2495.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "DAI 055-2024-91-01068591",
+   "pais": "EC",
+   "proveedor": "FEDEX EXPRESS",
+   "proveedor_raw": "FEDEX EXPRESS",
+   "marca": null,
+   "bl": "004545488822",
+   "refrendos": [
+    "055-2024-91-01068591"
+   ],
+   "via": "QUITO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-05-16",
+   "fecha_llegada_eta": "2024-05-16",
+   "fecha_pago_tributos": "2024-05-17",
+   "fecha_levante_o_bodega": "2024-05-17",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": null,
+   "dias_aduana": null,
+   "fob_usd": 20.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": "Courier/aéreo/terrestre: excluido de estadísticas de lead time marítimo"
+  },
+  {
+   "impo": "DAI 028-2024-10-01689426",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR",
+   "bl": "Z96GZH2405028",
+   "refrendos": [
+    "028-2024-10-01689426"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-06-12",
+   "fecha_llegada_eta": "2024-07-27",
+   "fecha_pago_tributos": "2024-07-29",
+   "fecha_levante_o_bodega": "2024-07-30",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 45,
+   "dias_aduana": 3,
+   "fob_usd": 35664.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "DAI 028-2024-10-01691616/028-2024-10-01692143",
+   "pais": "EC",
+   "proveedor": "HICON",
+   "proveedor_raw": "NINGBO HICON INTERNATIONAL INDUSTRY VO LTD",
+   "marca": null,
+   "bl": "Z96GZH2405024",
+   "refrendos": [
+    "028-2024-10-01691616",
+    "028-2024-10-01692143"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-06-17",
+   "fecha_llegada_eta": "2024-07-27",
+   "fecha_pago_tributos": "2024-07-29",
+   "fecha_levante_o_bodega": "2024-08-01",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 40,
+   "dias_aduana": 5,
+   "fob_usd": 242743.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "DAI 028-2024-10-01938425",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR",
+   "bl": "Z96GZH2406025",
+   "refrendos": [
+    "028-2024-10-01938425"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-07-10",
+   "fecha_llegada_eta": "2024-08-22",
+   "fecha_pago_tributos": "2024-08-26",
+   "fecha_levante_o_bodega": "2024-08-26",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 43,
+   "dias_aduana": 4,
+   "fob_usd": 73324.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "DAI 055-2024-10-02074774",
+   "pais": "EC",
+   "proveedor": "ADNAN HK TRADING CO., LIMITED",
+   "proveedor_raw": "ADNAN HK TRADING CO., LIMITED",
+   "marca": "BENHAIDA RUBBERYPLASTIC PRODUCTS",
+   "bl": "278354435143",
+   "refrendos": [
+    "055-2024-10-02074774"
+   ],
+   "via": "QUITO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-08-23",
+   "fecha_llegada_eta": "2024-08-24",
+   "fecha_pago_tributos": "2024-09-17",
+   "fecha_levante_o_bodega": "2024-09-17",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": null,
+   "dias_aduana": null,
+   "fob_usd": 698.7,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": "Courier/aéreo/terrestre: excluido de estadísticas de lead time marítimo"
+  },
+  {
+   "impo": "DAI 055-2024-91-02052208",
+   "pais": "EC",
+   "proveedor": "FEDEX EXPRES",
+   "proveedor_raw": "FEDEX EXPRES",
+   "marca": null,
+   "bl": "004592122461",
+   "refrendos": [
+    "055-2024-91-02052208"
+   ],
+   "via": "QUITO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-09-09",
+   "fecha_llegada_eta": "2024-09-09",
+   "fecha_pago_tributos": "2024-09-10",
+   "fecha_levante_o_bodega": "2024-09-10",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": null,
+   "dias_aduana": null,
+   "fob_usd": 30.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": "Courier/aéreo/terrestre: excluido de estadísticas de lead time marítimo"
+  },
+  {
+   "impo": "DAI 028-2024-10-02357655",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": null,
+   "bl": "Z96GZH2408014",
+   "refrendos": [
+    "028-2024-10-02357655"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-08-31",
+   "fecha_llegada_eta": "2024-10-16",
+   "fecha_pago_tributos": "2024-10-17",
+   "fecha_levante_o_bodega": "2024-10-18",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 46,
+   "dias_aduana": 2,
+   "fob_usd": 67151.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "DAI 019-2024-91-02318729",
+   "pais": "EC",
+   "proveedor": "TMALOGISTICS CORP",
+   "proveedor_raw": "TMALOGISTICS CORP",
+   "marca": null,
+   "bl": "072990198102",
+   "refrendos": [
+    "019-2024-91-02318729"
+   ],
+   "via": "GUAYAQUIL - AEREO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-10-12",
+   "fecha_llegada_eta": "2024-10-12",
+   "fecha_pago_tributos": "2024-10-15",
+   "fecha_levante_o_bodega": "2024-10-15",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": null,
+   "dias_aduana": null,
+   "fob_usd": 198.87,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": "Courier/aéreo/terrestre: excluido de estadísticas de lead time marítimo"
+  },
+  {
+   "impo": "DAI 028-2024-10-02845790",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": null,
+   "bl": "Z96GZH2409015",
+   "refrendos": [
+    "028-2024-10-02845790"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-10-20",
+   "fecha_llegada_eta": "2024-12-01",
+   "fecha_pago_tributos": "2024-12-03",
+   "fecha_levante_o_bodega": "2024-12-05",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 42,
+   "dias_aduana": 4,
+   "fob_usd": 71733.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "DAI 028-2025-10-00055933",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR KITCHEN",
+   "bl": "Z96GZH2411020",
+   "refrendos": [
+    "028-2025-10-00055933"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2024-11-30",
+   "fecha_llegada_eta": "2024-12-27",
+   "fecha_pago_tributos": "2025-01-09",
+   "fecha_levante_o_bodega": "2025-01-10",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 27,
+   "dias_aduana": 14,
+   "fob_usd": 65900.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "EC-IMPO027",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": null,
+   "bl": "Z96GZH2412021",
+   "refrendos": [
+    "028-2025-10-00341640"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-01-10",
+   "fecha_llegada_eta": "2025-02-03",
+   "fecha_pago_tributos": "2025-02-10",
+   "fecha_levante_o_bodega": "2025-02-12",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 24,
+   "dias_aduana": 9,
+   "fob_usd": 81421.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null,
+   "zarpe_eta_control_vial": {
+    "zarpe": "2025-01-10",
+    "eta": "2025-02-04",
+    "fuente": "IMPORTACIONES 2025 - VICOMER.xlsx / 2025"
+   }
+  },
+  {
+   "impo": "EC-IMPO025",
+   "pais": "EC",
+   "proveedor": "NEWBEST/VOOMA",
+   "proveedor_raw": "ZHONGSHAN NEWBEST IMPORT & EXPORT COMPANY LIMITED",
+   "marca": "HIHEAT (hornos pizza Vooma)",
+   "bl": "Z96GZH2412014",
+   "refrendos": [
+    "028-2025-10-00453963"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": "2024-11-13",
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-01-21",
+   "fecha_llegada_eta": "2025-02-22",
+   "fecha_pago_tributos": "2025-02-24",
+   "fecha_levante_o_bodega": "2025-02-25",
+   "dias_total_pedido_a_bodega": 104,
+   "dias_produccion": 69,
+   "dias_transito": 32,
+   "dias_aduana": 3,
+   "fob_usd": 20698.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": "Fecha PI tomada del nombre del archivo \"PI pizza oven Order V-COMER-Vooma 13-Nov-2024 R3 FINAL.pdf\" (IMPORTACIONES 2025 hoja 2025, IMPO 025)",
+   "zarpe_eta_control_vial": {
+    "zarpe": "2025-01-20",
+    "eta": "2025-02-22",
+    "fuente": "IMPORTACIONES 2025 - VICOMER.xlsx / 2025"
+   }
+  },
+  {
+   "impo": "DAI 019-2025-91-00329091",
+   "pais": "EC",
+   "proveedor": "TMALOGISTICS CORP",
+   "proveedor_raw": "TMALOGISTICS CORP",
+   "marca": null,
+   "bl": "072990759465",
+   "refrendos": [
+    "019-2025-91-00329091"
+   ],
+   "via": "GUAYAQUIL - AEREO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-02-07",
+   "fecha_llegada_eta": "2025-02-07",
+   "fecha_pago_tributos": "2025-02-10",
+   "fecha_levante_o_bodega": "2025-02-10",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": null,
+   "dias_aduana": null,
+   "fob_usd": 791.76,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": "Courier/aéreo/terrestre: excluido de estadísticas de lead time marítimo"
+  },
+  {
+   "impo": "EC-IMPO026",
+   "pais": "EC",
+   "proveedor": "CHUANGLI",
+   "proveedor_raw": "SHANGHAI CHUANGLI REFRIGERATION EQUIPMENT CO., LTD",
+   "marca": null,
+   "bl": "Z96GZH2412006",
+   "refrendos": [
+    "028-2025-10-00305795"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-01-03",
+   "fecha_llegada_eta": "2025-02-04",
+   "fecha_pago_tributos": "2025-02-05",
+   "fecha_levante_o_bodega": "2025-02-07",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 32,
+   "dias_aduana": 3,
+   "fob_usd": 69137.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null,
+   "zarpe_eta_control_vial": {
+    "zarpe": "2024-12-28",
+    "eta": "2025-02-04",
+    "fuente": "IMPORTACIONES 2025 - VICOMER.xlsx / 2025"
+   }
+  },
+  {
+   "impo": "EC-IMPO028",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR",
+   "bl": "Z96GZH2501014",
+   "refrendos": [
+    "028-2025-10-00575405"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-02-04",
+   "fecha_llegada_eta": "2025-03-08",
+   "fecha_pago_tributos": "2025-03-10",
+   "fecha_levante_o_bodega": "2025-03-19",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 32,
+   "dias_aduana": 11,
+   "fob_usd": 32368.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null,
+   "zarpe_eta_control_vial": {
+    "zarpe": "2025-02-03",
+    "eta": "2025-03-08",
+    "fuente": "IMPORTACIONES 2025 - VICOMER.xlsx / 2025"
+   }
+  },
+  {
+   "impo": "EC-IMPO029",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": null,
+   "bl": "Z96GZH2503009",
+   "refrendos": [
+    "028-2025-10-01199867"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-04-19",
+   "fecha_llegada_eta": "2025-05-16",
+   "fecha_pago_tributos": "2025-05-20",
+   "fecha_levante_o_bodega": "2025-05-23",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 27,
+   "dias_aduana": 7,
+   "fob_usd": 69562.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null,
+   "zarpe_eta_control_vial": {
+    "zarpe": "2025-04-19",
+    "eta": "2025-05-17",
+    "fuente": "IMPORTACIONES 2025 - VICOMER.xlsx / 2025"
+   }
+  },
+  {
+   "impo": "EC-IMPO030",
+   "pais": "EC",
+   "proveedor": "HAWK",
+   "proveedor_raw": "NINGBO HAWK ELECTRICAL APPLIANCE CO LTD",
+   "marca": null,
+   "bl": "NNBET250301355",
+   "refrendos": [
+    "028-2025-10-01047576"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-03-22",
+   "fecha_llegada_eta": "2025-04-29",
+   "fecha_pago_tributos": "2025-05-05",
+   "fecha_levante_o_bodega": "2025-05-07",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 38,
+   "dias_aduana": 8,
+   "fob_usd": 10300.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null,
+   "zarpe_eta_control_vial": {
+    "zarpe": "2025-03-23",
+    "eta": "2025-04-29",
+    "fuente": "IMPORTACIONES 2025 - VICOMER.xlsx / 2025"
+   }
+  },
+  {
+   "impo": "EC-IMPO034",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR KITCHEN",
+   "bl": "Z96GZH2504017",
+   "refrendos": [
+    "028-2025-10-01467093"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-05-18",
+   "fecha_llegada_eta": "2025-06-13",
+   "fecha_pago_tributos": "2025-06-17",
+   "fecha_levante_o_bodega": "2025-06-25",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 26,
+   "dias_aduana": 12,
+   "fob_usd": 74576.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null,
+   "zarpe_eta_control_vial": {
+    "zarpe": null,
+    "eta": null,
+    "fuente": "IMPORTACIONES 2025 - VICOMER.xlsx / 2025"
+   }
+  },
+  {
+   "impo": "EC-IMPO032",
+   "pais": "EC",
+   "proveedor": "HEFEI SNOWKY",
+   "proveedor_raw": "HEFEI SNOWKY ELECTRIC CO., LTD",
+   "marca": "THOR",
+   "bl": "Z96GZH2504016",
+   "refrendos": [
+    "028-2025-10-01422438"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-04-27",
+   "fecha_llegada_eta": "2025-06-10",
+   "fecha_pago_tributos": "2025-06-12",
+   "fecha_levante_o_bodega": "2025-06-18",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 44,
+   "dias_aduana": 8,
+   "fob_usd": 11034.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null,
+   "zarpe_eta_control_vial": {
+    "zarpe": "2025-04-26",
+    "eta": "2025-06-11",
+    "fuente": "IMPORTACIONES 2025 - VICOMER.xlsx / 2025"
+   }
+  },
+  {
+   "impo": "EC-IMPO031",
+   "pais": "EC",
+   "proveedor": "HICON",
+   "proveedor_raw": "NINGBO HICON INTERNATIONAL INDUSTRY VO LTD",
+   "marca": "IGLACE",
+   "bl": "Z96GZH2504035",
+   "refrendos": [
+    "028-2025-10-01575505"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-05-06",
+   "fecha_llegada_eta": "2025-07-07",
+   "fecha_pago_tributos": null,
+   "fecha_levante_o_bodega": "2025-07-11",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 62,
+   "dias_aduana": 4,
+   "fob_usd": 87800.9,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null,
+   "zarpe_eta_control_vial": {
+    "zarpe": "2025-05-04",
+    "eta": null,
+    "fuente": "IMPORTACIONES 2025 - VICOMER.xlsx / 2025"
+   }
+  },
+  {
+   "impo": "DAI 073-2025-10-01704059",
+   "pais": "EC",
+   "proveedor": "VINTRAL (EXP intercompany)",
+   "proveedor_raw": "VINTRAL SAS",
+   "marca": "THOR",
+   "bl": "CO0003079",
+   "refrendos": [
+    "073-2025-10-01704059"
+   ],
+   "via": "TULCAN",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": null,
+   "fecha_llegada_eta": "2025-07-29",
+   "fecha_pago_tributos": "2025-07-30",
+   "fecha_levante_o_bodega": null,
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": null,
+   "dias_aduana": null,
+   "fob_usd": 14433.18,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": "Courier/aéreo/terrestre: excluido de estadísticas de lead time marítimo"
+  },
+  {
+   "impo": "EC-IMPO033",
+   "pais": "EC",
+   "proveedor": "CHUANGLI",
+   "proveedor_raw": "CHUZHOU CHUANGLI ELECTRICAL APPLIANCES CO., LTD",
+   "marca": null,
+   "bl": "Z96GZH2504036",
+   "refrendos": [
+    "028-2025-10-01572874"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-05-06",
+   "fecha_llegada_eta": "2025-07-06",
+   "fecha_pago_tributos": null,
+   "fecha_levante_o_bodega": "2025-07-09",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 61,
+   "dias_aduana": 3,
+   "fob_usd": 12041.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null,
+   "zarpe_eta_control_vial": {
+    "zarpe": "2025-05-06",
+    "eta": null,
+    "fuente": "IMPORTACIONES 2025 - VICOMER.xlsx / 2025"
+   }
+  },
+  {
+   "impo": "HXM0305/HXM0315 (ETA 2025-09-12)",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR KITCHEN",
+   "bl": "Z96GZH2508008",
+   "refrendos": [
+    "028-2025-10-01980592"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-08-19",
+   "fecha_llegada_eta": "2025-09-13",
+   "fecha_pago_tributos": null,
+   "fecha_levante_o_bodega": "2025-09-19",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 25,
+   "dias_aduana": 6,
+   "fob_usd": 66923.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "HXM0305/HXM0315 (ETA 2025-09-12)",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR KITCHEN",
+   "bl": "Z96GZH2507007",
+   "refrendos": [
+    "028-2025-10-01980569"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-08-19",
+   "fecha_llegada_eta": "2025-09-13",
+   "fecha_pago_tributos": null,
+   "fecha_levante_o_bodega": "2025-09-20",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 25,
+   "dias_aduana": 7,
+   "fob_usd": 63798.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "DAI 028-2025-10-01977543",
+   "pais": "EC",
+   "proveedor": "HAWK",
+   "proveedor_raw": "NINGBO HAWK ELECTRICAL APPLIANCE CO LTD",
+   "marca": null,
+   "bl": "NNBET250701538",
+   "refrendos": [
+    "028-2025-10-01977543"
+   ],
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pago_anticipo": null,
+   "fecha_embarque_etd": "2025-07-15",
+   "fecha_llegada_eta": "2025-09-10",
+   "fecha_pago_tributos": null,
+   "fecha_levante_o_bodega": "2025-09-24",
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": 57,
+   "dias_aduana": 14,
+   "fob_usd": 12200.0,
+   "fuente": "REPORTE IMPORTACIONES VICOMER - 2024 - 2025.xlsx / Worksheet (DAI SENAE)",
+   "nota": null
+  },
+  {
+   "impo": "EC-IMPO045 (HXM0346)",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "HYXION SMART KITCHEN PTE.LTD. / GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR KITCHEN",
+   "bl": null,
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": null,
+   "fecha_pi": null,
+   "fecha_pago_anticipo": "2026-01-05",
+   "fecha_factura_comercial": "2026-01-05",
+   "fecha_embarque_etd": "2026-01-12",
+   "fecha_llegada_eta": null,
+   "fecha_aceptacion_dai": "2026-02-27",
+   "fecha_levante_o_bodega": null,
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": null,
+   "dias_aduana": null,
+   "fuente": "Drive carpetas IMPO (PI Hyxion, comprobantes PAYMENT, DAI SENAE): FIRST PAYMENT IMPO 045.pdf; DAI (12).pdf (028-2026-10-00356972)",
+   "nota": "Sin PI en Drive; anticipo 05/01 = fecha factura comercial 05/01 → mercadería de stock. dias_total contado desde anticipo no aplica (pedido null). BL→DAI = 46 d."
+  },
+  {
+   "impo": "EC-IMPO048 (HXM0353)",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "HYXION SMART KITCHEN PTE.LTD. / GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR KITCHEN",
+   "bl": null,
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": "2026-01-12",
+   "fecha_pi": "2026-01-12",
+   "fecha_pago_anticipo": null,
+   "fecha_factura_comercial": "2026-01-24",
+   "fecha_embarque_etd": "2026-01-28",
+   "fecha_llegada_eta": null,
+   "fecha_aceptacion_dai": "2026-03-12",
+   "fecha_levante_o_bodega": null,
+   "dias_total_pedido_a_bodega": 59,
+   "dias_produccion": 16,
+   "dias_transito": null,
+   "dias_aduana": null,
+   "fuente": "Drive carpetas IMPO (PI Hyxion, comprobantes PAYMENT, DAI SENAE): HXM0353 - Ecuador (1).pdf; PAYMENT 2 - IMPO 048 (11/03/2026); DAI (20).pdf (028-2026-10-00439680)",
+   "nota": "PI 12-Jan-26 (términos 20/50/30, OA 60d). dias_total = PI→aceptación DAI (proxy de nacionalización; DAI \"sin fecha arribo\")."
+  },
+  {
+   "impo": "EC-IMPO049 (HXM0362)",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "HYXION SMART KITCHEN PTE.LTD. / GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR KITCHEN",
+   "bl": null,
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": "2026-03-11",
+   "fecha_pi": "2026-04-14",
+   "fecha_pago_anticipo": "2026-04-27",
+   "fecha_factura_comercial": "2026-04-10",
+   "fecha_embarque_etd": "2026-04-26",
+   "fecha_llegada_eta": "2026-06-04",
+   "fecha_aceptacion_dai": "2026-06-08",
+   "fecha_levante_o_bodega": null,
+   "dias_total_pedido_a_bodega": 89,
+   "dias_produccion": 46,
+   "dias_transito": 39,
+   "dias_aduana": 4,
+   "fuente": "Drive carpetas IMPO (PI Hyxion, comprobantes PAYMENT, DAI SENAE): HXM0362-1 - Ecuador.pdf; PAYMENT 1.pdf (27/04/2026); DAI (54).pdf (028-2026-10-01048673); Plan_Importaciones_Thor_JJ_2026.docx",
+   "nota": "Pedido colocado 11-mar-2026 según Plan_Importaciones_Thor_JJ_2026; PI HXM0362-1 fechada 14-Apr-26 (revisión) y factura 10/04/2026. Llegada 04-Jun de encabezado \"IMP. HXM0362 (04-Jun)\" en ANALISIS DE PEDIDOS NUEVOS/ECUADOR."
+  },
+  {
+   "impo": "EC-IMPO051 (HXM0360)",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "HYXION SMART KITCHEN PTE.LTD. / GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR KITCHEN",
+   "bl": null,
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": "2026-04-14",
+   "fecha_pi": "2026-04-14",
+   "fecha_pago_anticipo": "2026-04-27",
+   "fecha_factura_comercial": "2026-04-10",
+   "fecha_embarque_etd": "2026-05-10",
+   "fecha_llegada_eta": "2026-06-16",
+   "fecha_aceptacion_dai": "2026-06-24",
+   "fecha_levante_o_bodega": null,
+   "dias_total_pedido_a_bodega": 71,
+   "dias_produccion": 26,
+   "dias_transito": 37,
+   "dias_aduana": 8,
+   "fuente": "Drive carpetas IMPO (PI Hyxion, comprobantes PAYMENT, DAI SENAE): HXM0360 - Ecuador.pdf; FIRST PAYMENT IMPO 051.pdf (27/04/2026); DAI (60).pdf (028-2026-10-01152528)",
+   "nota": "Llegada 16-Jun de encabezado \"IMP. HXM0360 (16-Jun)\" en ANALISIS DE PEDIDOS NUEVOS/ECUADOR. Factura comercial 10/04/2026 (anterior a la PI) → mayormente stock de fábrica."
+  },
+  {
+   "impo": "EC-IMPO053 (HXM0380)",
+   "pais": "EC",
+   "proveedor": "HYXION",
+   "proveedor_raw": "HYXION SMART KITCHEN PTE.LTD. / GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR KITCHEN",
+   "bl": null,
+   "via": "GUAYAQUIL - MARITIMO",
+   "fecha_pedido_o_pi": "2026-06-22",
+   "fecha_pi": "2026-06-22",
+   "fecha_pago_anticipo": "2026-07-13",
+   "fecha_factura_comercial": "2026-07-25",
+   "fecha_embarque_etd": "2026-08-01",
+   "fecha_llegada_eta": null,
+   "fecha_aceptacion_dai": "2026-09-28",
+   "fecha_levante_o_bodega": null,
+   "dias_total_pedido_a_bodega": 98,
+   "dias_produccion": 40,
+   "dias_transito": null,
+   "dias_aduana": null,
+   "fuente": "Drive carpetas IMPO (PI Hyxion, comprobantes PAYMENT, DAI SENAE): HXM0380 - Ecuador.pdf; PAYMENT 1/2/3 HXM0380.pdf; DAI (2).pdf (028-2026-10-01796827)",
+   "nota": "PI 22-Jun-26; anticipo 13/07; factura 25/07; BL 01/08; pago 2 (contra BL) 26/08; DAI aceptada 28/09; pago 3 14/10. BL→DAI 58 d (más lento que el resto)."
+  },
+  {
+   "impo": "CO-IMPO010 (HXM0366)",
+   "pais": "CO",
+   "proveedor": "HYXION",
+   "proveedor_raw": "HYXION SMART KITCHEN PTE.LTD. / GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR KITCHEN",
+   "bl": null,
+   "via": "MARITIMO (COL)",
+   "fecha_pedido_o_pi": "2026-03-16",
+   "fecha_pi": "2026-03-16",
+   "fecha_pago_anticipo": null,
+   "fecha_factura_comercial": null,
+   "fecha_embarque_etd": null,
+   "fecha_llegada_eta": "2026-06-25",
+   "fecha_aceptacion_dai": null,
+   "fecha_levante_o_bodega": null,
+   "dias_total_pedido_a_bodega": 101,
+   "dias_produccion": null,
+   "dias_transito": null,
+   "dias_aduana": null,
+   "fuente": "Drive carpetas IMPO (PI Hyxion, comprobantes PAYMENT, DAI SENAE): HXM0366 - Colombia.pdf; ANALISIS DE PEDIDOS NUEVOS .xlsx/COLOMBIA",
+   "nota": "PI Vintral 16-Mar-26. Llegada 25-Jun de encabezado \"IMP. HXM0366 (25-Jun)\" en ANALISIS DE PEDIDOS NUEVOS/COLOMBIA. Sin BL/DIM leídos. dias_total = PI→llegada."
+  },
+  {
+   "impo": "CO-IMPO007 (HXM0363)",
+   "pais": "CO",
+   "proveedor": "HYXION",
+   "proveedor_raw": "HYXION SMART KITCHEN PTE.LTD. / GUANGDONG HYXION SMART KITCHEN CO LTD",
+   "marca": "THOR KITCHEN",
+   "bl": null,
+   "via": "MARITIMO (COL)",
+   "fecha_pedido_o_pi": "2026-02-05",
+   "fecha_pi": "2026-02-05",
+   "fecha_pago_anticipo": null,
+   "fecha_factura_comercial": null,
+   "fecha_embarque_etd": null,
+   "fecha_llegada_eta": null,
+   "fecha_aceptacion_dai": null,
+   "fecha_levante_o_bodega": null,
+   "dias_total_pedido_a_bodega": null,
+   "dias_produccion": null,
+   "dias_transito": null,
+   "dias_aduana": null,
+   "fuente": "Drive carpetas IMPO (PI Hyxion, comprobantes PAYMENT, DAI SENAE): HXM0363 - Colombia.pdf",
+   "nota": "Solo PI (05-Feb-26) encontrada; sin fechas de embarque/llegada leídas."
+  }
+ ],
+ "leadtime_por_proveedor": {
+  "HYXION": {
+   "n": 5,
+   "mediana_dias": 89,
+   "p90_dias": 99.8,
+   "componentes": {
+    "dias_transito": {
+     "n": 15,
+     "mediana": 32,
+     "p90": 44.2,
+     "min": 24,
+     "max": 46,
+     "valores": [
+      42,
+      29,
+      45,
+      43,
+      46,
+      42,
+      27,
+      24,
+      32,
+      27,
+      26,
+      25,
+      25,
+      39,
+      37
+     ]
+    },
+    "dias_aduana": {
+     "n": 15,
+     "mediana": 7,
+     "p90": 11.6,
+     "min": 2,
+     "max": 14,
+     "valores": [
+      6,
+      8,
+      3,
+      4,
+      2,
+      4,
+      14,
+      9,
+      11,
+      7,
+      12,
+      6,
+      7,
+      4,
+      8
+     ]
+    },
+    "emb_a_levante": {
+     "n": 13,
+     "mediana": 41,
+     "p90": 48.0,
+     "min": 31,
+     "max": 48,
+     "valores": [
+      48,
+      37,
+      48,
+      47,
+      48,
+      46,
+      41,
+      33,
+      43,
+      34,
+      38,
+      31,
+      32
+     ]
+    },
+    "emb_a_dai": {
+     "n": 5,
+     "mediana": 45,
+     "p90": 53.2,
+     "min": 43,
+     "max": 58,
+     "valores": [
+      46,
+      43,
+      43,
+      45,
+      58
+     ]
+    },
+    "dias_total_pedido_a_bodega": {
+     "n": 5,
+     "mediana": 89,
+     "p90": 99.8,
+     "min": 59,
+     "max": 101,
+     "valores": [
+      59,
+      89,
+      71,
+      98,
+      101
+     ]
+    },
+    "dias_produccion": {
+     "n": 4,
+     "mediana": 33.0,
+     "p90": 44.2,
+     "min": 16,
+     "max": 46,
+     "valores": [
+      16,
+      46,
+      26,
+      40
+     ]
+    }
+   },
+   "nota": "PI Hyxion declara \"Lead time: 45 days after receiving the payment\". Real 2026: PI→BL 16-46 d (mucho de stock); BL→llegada 37-39 d; BL→DAI 43-58 d; PI→DAI 59-98 d. Plan JJ y Memo CFO usan ~90 días para Ecuador."
+  },
+  "_TODOS": {
+   "n": 6,
+   "mediana_dias": 93.5,
+   "p90_dias": 102.5,
+   "componentes": {
+    "dias_transito": {
+     "n": 24,
+     "mediana": 37.5,
+     "p90": 53.7,
+     "min": 24,
+     "max": 62,
+     "valores": [
+      42,
+      29,
+      37,
+      45,
+      40,
+      43,
+      46,
+      42,
+      27,
+      24,
+      32,
+      32,
+      32,
+      27,
+      38,
+      26,
+      44,
+      62,
+      61,
+      25,
+      25,
+      57,
+      39,
+      37
+     ]
+    },
+    "dias_aduana": {
+     "n": 24,
+     "mediana": 6.5,
+     "p90": 11.7,
+     "min": 2,
+     "max": 14,
+     "valores": [
+      6,
+      8,
+      11,
+      3,
+      5,
+      4,
+      2,
+      4,
+      14,
+      9,
+      3,
+      3,
+      11,
+      7,
+      8,
+      12,
+      8,
+      4,
+      3,
+      6,
+      7,
+      14,
+      4,
+      8
+     ]
+    },
+    "emb_a_levante": {
+     "n": 22,
+     "mediana": 45.5,
+     "p90": 62.8,
+     "min": 31,
+     "max": 71,
+     "valores": [
+      48,
+      37,
+      48,
+      48,
+      45,
+      47,
+      48,
+      46,
+      41,
+      33,
+      35,
+      35,
+      43,
+      34,
+      46,
+      38,
+      52,
+      66,
+      64,
+      31,
+      32,
+      71
+     ]
+    },
+    "dias_total_pedido_a_bodega": {
+     "n": 6,
+     "mediana": 93.5,
+     "p90": 102.5,
+     "min": 59,
+     "max": 104,
+     "valores": [
+      104,
+      59,
+      89,
+      71,
+      98,
+      101
+     ]
+    },
+    "dias_produccion": {
+     "n": 5,
+     "mediana": 40,
+     "p90": 59.8,
+     "min": 16,
+     "max": 69,
+     "valores": [
+      69,
+      16,
+      46,
+      26,
+      40
+     ]
+    },
+    "emb_a_dai": {
+     "n": 5,
+     "mediana": 45,
+     "p90": 53.2,
+     "min": 43,
+     "max": 58,
+     "valores": [
+      46,
+      43,
+      43,
+      45,
+      58
+     ]
+    }
+   },
+   "nota": "Pedido→bodega solo medible en 6 importaciones (5 Hyxion 2026 + Vooma 2024). Para el modelo: lead time = producción (PI/anticipo→BL) + embarque→levante. Embarque→levante (2024-25, DAI) es la serie más robusta."
+  },
+  "JIANGSU JINGXIN": {
+   "n": 0,
+   "mediana_dias": null,
+   "p90_dias": null,
+   "componentes": {
+    "dias_transito": {
+     "n": 1,
+     "mediana": 37,
+     "p90": 37.0,
+     "min": 37,
+     "max": 37,
+     "valores": [
+      37
+     ]
+    },
+    "dias_aduana": {
+     "n": 1,
+     "mediana": 11,
+     "p90": 11.0,
+     "min": 11,
+     "max": 11,
+     "valores": [
+      11
+     ]
+    },
+    "emb_a_levante": {
+     "n": 1,
+     "mediana": 48,
+     "p90": 48.0,
+     "min": 48,
+     "max": 48,
+     "valores": [
+      48
+     ]
+    }
+   }
+  },
+  "HICON": {
+   "n": 0,
+   "mediana_dias": null,
+   "p90_dias": null,
+   "componentes": {
+    "dias_transito": {
+     "n": 2,
+     "mediana": 51.0,
+     "p90": 59.8,
+     "min": 40,
+     "max": 62,
+     "valores": [
+      40,
+      62
+     ]
+    },
+    "dias_aduana": {
+     "n": 2,
+     "mediana": 4.5,
+     "p90": 4.9,
+     "min": 4,
+     "max": 5,
+     "valores": [
+      5,
+      4
+     ]
+    },
+    "emb_a_levante": {
+     "n": 2,
+     "mediana": 55.5,
+     "p90": 63.9,
+     "min": 45,
+     "max": 66,
+     "valores": [
+      45,
+      66
+     ]
+    }
+   },
+   "nota": "Solo tramo embarque→llegada→levante (DAI 2024-25); sin fecha de pedido."
+  },
+  "NEWBEST/VOOMA": {
+   "n": 1,
+   "mediana_dias": 104,
+   "p90_dias": 104.0,
+   "componentes": {
+    "dias_transito": {
+     "n": 1,
+     "mediana": 32,
+     "p90": 32.0,
+     "min": 32,
+     "max": 32,
+     "valores": [
+      32
+     ]
+    },
+    "dias_aduana": {
+     "n": 1,
+     "mediana": 3,
+     "p90": 3.0,
+     "min": 3,
+     "max": 3,
+     "valores": [
+      3
+     ]
+    },
+    "dias_total_pedido_a_bodega": {
+     "n": 1,
+     "mediana": 104,
+     "p90": 104.0,
+     "min": 104,
+     "max": 104,
+     "valores": [
+      104
+     ]
+    },
+    "dias_produccion": {
+     "n": 1,
+     "mediana": 69,
+     "p90": 69.0,
+     "min": 69,
+     "max": 69,
+     "valores": [
+      69
+     ]
+    },
+    "emb_a_levante": {
+     "n": 1,
+     "mediana": 35,
+     "p90": 35.0,
+     "min": 35,
+     "max": 35,
+     "valores": [
+      35
+     ]
+    }
+   },
+   "nota": "Solo tramo embarque→llegada→levante (DAI 2024-25); sin fecha de pedido."
+  },
+  "CHUANGLI": {
+   "n": 0,
+   "mediana_dias": null,
+   "p90_dias": null,
+   "componentes": {
+    "dias_transito": {
+     "n": 2,
+     "mediana": 46.5,
+     "p90": 58.1,
+     "min": 32,
+     "max": 61,
+     "valores": [
+      32,
+      61
+     ]
+    },
+    "dias_aduana": {
+     "n": 2,
+     "mediana": 3.0,
+     "p90": 3.0,
+     "min": 3,
+     "max": 3,
+     "valores": [
+      3,
+      3
+     ]
+    },
+    "emb_a_levante": {
+     "n": 2,
+     "mediana": 49.5,
+     "p90": 61.1,
+     "min": 35,
+     "max": 64,
+     "valores": [
+      35,
+      64
+     ]
+    }
+   },
+   "nota": "Solo tramo embarque→llegada→levante (DAI 2024-25); sin fecha de pedido."
+  },
+  "HAWK": {
+   "n": 0,
+   "mediana_dias": null,
+   "p90_dias": null,
+   "componentes": {
+    "dias_transito": {
+     "n": 2,
+     "mediana": 47.5,
+     "p90": 55.1,
+     "min": 38,
+     "max": 57,
+     "valores": [
+      38,
+      57
+     ]
+    },
+    "dias_aduana": {
+     "n": 2,
+     "mediana": 11.0,
+     "p90": 13.4,
+     "min": 8,
+     "max": 14,
+     "valores": [
+      8,
+      14
+     ]
+    },
+    "emb_a_levante": {
+     "n": 2,
+     "mediana": 58.5,
+     "p90": 68.5,
+     "min": 46,
+     "max": 71,
+     "valores": [
+      46,
+      71
+     ]
+    }
+   },
+   "nota": "Solo tramo embarque→llegada→levante (DAI 2024-25); sin fecha de pedido."
+  },
+  "HEFEI SNOWKY": {
+   "n": 0,
+   "mediana_dias": null,
+   "p90_dias": null,
+   "componentes": {
+    "dias_transito": {
+     "n": 1,
+     "mediana": 44,
+     "p90": 44.0,
+     "min": 44,
+     "max": 44,
+     "valores": [
+      44
+     ]
+    },
+    "dias_aduana": {
+     "n": 1,
+     "mediana": 8,
+     "p90": 8.0,
+     "min": 8,
+     "max": 8,
+     "valores": [
+      8
+     ]
+    },
+    "emb_a_levante": {
+     "n": 1,
+     "mediana": 52,
+     "p90": 52.0,
+     "min": 52,
+     "max": 52,
+     "valores": [
+      52
+     ]
+    }
+   },
+   "nota": "Solo tramo embarque→llegada→levante (DAI 2024-25); sin fecha de pedido."
+  }
+ },
+ "minimos": [
+  {
+   "sku": "TGC36F",
+   "pais": "EC",
+   "minimo_unidades": 25,
+   "tipo": "lanzamiento producto nuevo",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §1"
+  },
+  {
+   "sku": "TGC30F",
+   "pais": "EC",
+   "minimo_unidades": 25,
+   "tipo": "lanzamiento producto nuevo",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §1"
+  },
+  {
+   "sku": "TPG3601-G",
+   "pais": "EC",
+   "minimo_unidades": 25,
+   "tipo": "lanzamiento producto nuevo",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §1"
+  },
+  {
+   "sku": "TMW30ED",
+   "pais": "EC",
+   "minimo_unidades": 25,
+   "tipo": "lanzamiento producto nuevo",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §1"
+  }
+ ],
+ "pedidos_planificados": [
+  {
+   "sku": "TRH3606",
+   "pais": "EC",
+   "cantidad": 35,
+   "fecha_objetivo": "llegada est. 2026-10/2026-11 (orden ago-2026)",
+   "impo": "IMPO-050EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "XRF3016BBP",
+   "pais": "EC",
+   "cantidad": 17,
+   "fecha_objetivo": "llegada est. 2026-10/2026-11 (orden ago-2026)",
+   "impo": "IMPO-050EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "TRH4806",
+   "pais": "EC",
+   "cantidad": 20,
+   "fecha_objetivo": "llegada est. 2026-10/2026-11 (orden ago-2026)",
+   "impo": "IMPO-050EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "HRT4806U",
+   "pais": "EC",
+   "cantidad": 10,
+   "fecha_objetivo": "llegada est. 2026-10/2026-11 (orden ago-2026)",
+   "impo": "IMPO-050EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "TRF3602",
+   "pais": "EC",
+   "cantidad": 10,
+   "fecha_objetivo": "llegada est. 2026-10/2026-11 (orden ago-2026)",
+   "impo": "IMPO-050EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "TRF24U",
+   "pais": "EC",
+   "cantidad": 4,
+   "fecha_objetivo": "llegada est. 2026-10/2026-11 (orden ago-2026)",
+   "impo": "IMPO-050EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "TRZ24U",
+   "pais": "EC",
+   "cantidad": 4,
+   "fecha_objetivo": "llegada est. 2026-10/2026-11 (orden ago-2026)",
+   "impo": "IMPO-050EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "TGC36F",
+   "pais": "EC",
+   "cantidad": 15,
+   "fecha_objetivo": "llegada est. 2026-10/2026-11 (orden ago-2026)",
+   "impo": "IMPO-050EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "TGC30F",
+   "pais": "EC",
+   "cantidad": 15,
+   "fecha_objetivo": "llegada est. 2026-10/2026-11 (orden ago-2026)",
+   "impo": "IMPO-050EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "TMW30ED",
+   "pais": "EC",
+   "cantidad": 25,
+   "fecha_objetivo": "llegada est. 2026-10/2026-11 (orden ago-2026)",
+   "impo": "IMPO-050EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "TRG3601",
+   "pais": "EC",
+   "cantidad": 30,
+   "fecha_objetivo": "llegada est. 2026-11/2026-12 (orden ago-sep-2026)",
+   "impo": "IMPO-051EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "MK04SS304",
+   "pais": "EC",
+   "cantidad": 40,
+   "fecha_objetivo": "llegada est. 2026-11/2026-12 (orden ago-sep-2026)",
+   "impo": "IMPO-051EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "TRF3601FD",
+   "pais": "EC",
+   "cantidad": 18,
+   "fecha_objetivo": "llegada est. 2026-11/2026-12 (orden ago-sep-2026)",
+   "impo": "IMPO-051EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "GR-DW24X8BA00",
+   "pais": "EC",
+   "cantidad": 12,
+   "fecha_objetivo": "llegada est. 2026-11/2026-12 (orden ago-sep-2026)",
+   "impo": "IMPO-051EC",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido ECUADOR"
+  },
+  {
+   "sku": "MK04SS304",
+   "pais": "CO",
+   "cantidad": 50,
+   "fecha_objetivo": "llegada est. 2026-10/2026-12 (orden ago-2026)",
+   "impo": "IMPO-COL",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido COLOMBIA"
+  },
+  {
+   "sku": "HRT3618U",
+   "pais": "CO",
+   "cantidad": 40,
+   "fecha_objetivo": "llegada est. 2026-10/2026-12 (orden ago-2026)",
+   "impo": "IMPO-COL",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido COLOMBIA"
+  },
+  {
+   "sku": "TMO24H",
+   "pais": "CO",
+   "cantidad": 25,
+   "fecha_objetivo": "llegada est. 2026-10/2026-12 (orden ago-2026)",
+   "impo": "IMPO-COL",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido COLOMBIA"
+  },
+  {
+   "sku": "TRG3601",
+   "pais": "CO",
+   "cantidad": 10,
+   "fecha_objetivo": "llegada est. 2026-10/2026-12 (orden ago-2026)",
+   "impo": "IMPO-COL",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido COLOMBIA"
+  },
+  {
+   "sku": "HRT4806U",
+   "pais": "CO",
+   "cantidad": 10,
+   "fecha_objetivo": "llegada est. 2026-10/2026-12 (orden ago-2026)",
+   "impo": "IMPO-COL",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido COLOMBIA"
+  },
+  {
+   "sku": "MK07SS304",
+   "pais": "CO",
+   "cantidad": 15,
+   "fecha_objetivo": "llegada est. 2026-10/2026-12 (orden ago-2026)",
+   "impo": "IMPO-COL",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido COLOMBIA"
+  },
+  {
+   "sku": "MK03SS304",
+   "pais": "CO",
+   "cantidad": 10,
+   "fecha_objetivo": "llegada est. 2026-10/2026-12 (orden ago-2026)",
+   "impo": "IMPO-COL",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido COLOMBIA"
+  },
+  {
+   "sku": "MK01SS304",
+   "pais": "CO",
+   "cantidad": 8,
+   "fecha_objetivo": "llegada est. 2026-10/2026-12 (orden ago-2026)",
+   "impo": "IMPO-COL",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido COLOMBIA"
+  },
+  {
+   "sku": "TIM1501",
+   "pais": "CO",
+   "cantidad": 10,
+   "fecha_objetivo": "llegada est. 2026-10/2026-12 (orden ago-2026)",
+   "impo": "IMPO-COL",
+   "estado": "recomendado CFO ago-2026",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Pedido COLOMBIA"
+  },
+  {
+   "sku": "TRH3606",
+   "pais": "EC",
+   "cantidad": 20,
+   "fecha_objetivo": null,
+   "impo": "Transferencia COL → EC",
+   "estado": "transferencia intercompany propuesta",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Transferencias EXP"
+  },
+  {
+   "sku": "TEW30ES",
+   "pais": "EC",
+   "cantidad": 16,
+   "fecha_objetivo": null,
+   "impo": "Transferencia COL → EC",
+   "estado": "transferencia intercompany propuesta",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Transferencias EXP"
+  },
+  {
+   "sku": "TMO30H",
+   "pais": "EC",
+   "cantidad": 18,
+   "fecha_objetivo": null,
+   "impo": "Transferencia COL → EC",
+   "estado": "transferencia intercompany propuesta",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Transferencias EXP"
+  },
+  {
+   "sku": "HDW2401SS",
+   "pais": "EC",
+   "cantidad": 14,
+   "fecha_objetivo": null,
+   "impo": "Transferencia COL → EC",
+   "estado": "transferencia intercompany propuesta",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Transferencias EXP"
+  },
+  {
+   "sku": "GR-DW24X8BA00",
+   "pais": "EC",
+   "cantidad": 7,
+   "fecha_objetivo": null,
+   "impo": "Transferencia COL → EC",
+   "estado": "transferencia intercompany propuesta",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Transferencias EXP"
+  },
+  {
+   "sku": "TMO24H",
+   "pais": "CO",
+   "cantidad": 20,
+   "fecha_objetivo": null,
+   "impo": "Transferencia EC → COL",
+   "estado": "transferencia intercompany propuesta",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Transferencias EXP"
+  },
+  {
+   "sku": "IG20",
+   "pais": "CO",
+   "cantidad": 20,
+   "fecha_objetivo": null,
+   "impo": "Transferencia EC → COL",
+   "estado": "transferencia intercompany propuesta",
+   "fuente": "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx / Transferencias EXP"
+  },
+  {
+   "sku": "TMO30H",
+   "pais": "EC",
+   "cantidad": 30,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "TEW30ES",
+   "pais": "EC",
+   "cantidad": 30,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "HRT3606",
+   "pais": "EC",
+   "cantidad": 20,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "HRT4806U",
+   "pais": "EC",
+   "cantidad": 20,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "RSG36BLP",
+   "pais": "EC",
+   "cantidad": 20,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "TPG3601",
+   "pais": "EC",
+   "cantidad": 20,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "MK03SS304",
+   "pais": "EC",
+   "cantidad": 15,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "TWC24UL",
+   "pais": "EC",
+   "cantidad": 10,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "XRF3016BBP",
+   "pais": "EC",
+   "cantidad": 10,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "TRZ24U",
+   "pais": "EC",
+   "cantidad": 10,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "TRF3603",
+   "pais": "EC",
+   "cantidad": 10,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "XRD48E",
+   "pais": "EC",
+   "cantidad": 7,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 052 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": "Replaces HRG4808U",
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC ECUADOR"
+  },
+  {
+   "sku": "TMO24H",
+   "pais": "CO",
+   "cantidad": 20,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 009 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC COLOMBIA"
+  },
+  {
+   "sku": "MK01SS304",
+   "pais": "CO",
+   "cantidad": 10,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 009 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC COLOMBIA"
+  },
+  {
+   "sku": "HRH3607",
+   "pais": "CO",
+   "cantidad": 25,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 009 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC COLOMBIA"
+  },
+  {
+   "sku": "RSG36",
+   "pais": "CO",
+   "cantidad": 10,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 009 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC COLOMBIA"
+  },
+  {
+   "sku": "TRH4806",
+   "pais": "CO",
+   "cantidad": 5,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 009 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC COLOMBIA"
+  },
+  {
+   "sku": "MK03SS304",
+   "pais": "CO",
+   "cantidad": 5,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 009 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC COLOMBIA"
+  },
+  {
+   "sku": "TPG3601",
+   "pais": "CO",
+   "cantidad": 30,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 009 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC COLOMBIA"
+  },
+  {
+   "sku": "TRF3603",
+   "pais": "CO",
+   "cantidad": 10,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 009 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC COLOMBIA"
+  },
+  {
+   "sku": "MK07SS304",
+   "pais": "CO",
+   "cantidad": 5,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 009 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC COLOMBIA"
+  },
+  {
+   "sku": "TOTAL UNITS",
+   "pais": "CO",
+   "cantidad": 120,
+   "fecha_objetivo": null,
+   "fecha_oc": "2026-05-31",
+   "impo": "IMPO 009 (OC)",
+   "estado": "OC borrador 2026-05-31 (sin aprobar en archivo)",
+   "nota": null,
+   "fuente": "ANALISIS DE PEDIDOS NUEVOS .xlsx / OC COLOMBIA"
+  },
+  {
+   "sku": "TEW30ES",
+   "pais": "EC",
+   "cantidad": 40,
+   "fecha_orden": "11 mar 2026 (placed)",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-049",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TMO30",
+   "pais": "EC",
+   "cantidad": 40,
+   "fecha_orden": "11 mar 2026 (placed)",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-049",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TRE3601",
+   "pais": "EC",
+   "cantidad": 20,
+   "fecha_orden": "11 mar 2026 (placed)",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-049",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TPG3601-G",
+   "pais": "EC",
+   "cantidad": 10,
+   "fecha_orden": "11 mar 2026 (placed)",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-049",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "HDW2401SS",
+   "pais": "EC",
+   "cantidad": 15,
+   "fecha_orden": "11 mar 2026 (placed)",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-049",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "HRH3607",
+   "pais": "EC",
+   "cantidad": 10,
+   "fecha_orden": "11 mar 2026 (placed)",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-049",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TRH3606",
+   "pais": "EC",
+   "cantidad": 10,
+   "fecha_orden": "11 mar 2026 (placed)",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-049",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TRH4806",
+   "pais": "EC",
+   "cantidad": 10,
+   "fecha_orden": "11 mar 2026 (placed)",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-049",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "MK04SS304",
+   "pais": "EC",
+   "cantidad": 50,
+   "fecha_orden": "Abril 2026",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-050A",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TRH3606",
+   "pais": "EC",
+   "cantidad": 36,
+   "fecha_orden": "Abril 2026",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-050A",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "XRF3016BBP",
+   "pais": "EC",
+   "cantidad": 17,
+   "fecha_orden": "Abril 2026",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-050A",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "HDW2401SS",
+   "pais": "EC",
+   "cantidad": 15,
+   "fecha_orden": "Abril 2026",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-050A",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TRH4806",
+   "pais": "EC",
+   "cantidad": 14,
+   "fecha_orden": "Abril 2026",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-050A",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TGC36F",
+   "pais": "EC",
+   "cantidad": 25,
+   "fecha_orden": "Abril 2026",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-050A",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TGC30F",
+   "pais": "EC",
+   "cantidad": 25,
+   "fecha_orden": "Abril 2026",
+   "fecha_objetivo": "Jun–Jul 2026",
+   "impo": "IMPO-050A",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TEW30ES",
+   "pais": "EC",
+   "cantidad": 76,
+   "fecha_orden": "Abril 2026 (c/ prod.)",
+   "fecha_objetivo": "Jul–Ago 2026",
+   "impo": "IMPO-050B",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TMO30",
+   "pais": "EC",
+   "cantidad": 53,
+   "fecha_orden": "Abril 2026 (c/ prod.)",
+   "fecha_objetivo": "Jul–Ago 2026",
+   "impo": "IMPO-050B",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TRG3601",
+   "pais": "EC",
+   "cantidad": 60,
+   "fecha_orden": "Junio 2026",
+   "fecha_objetivo": "Ago–Sep 2026",
+   "impo": "IMPO-051A",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "GR-RSG36BLP",
+   "pais": "EC",
+   "cantidad": 20,
+   "fecha_orden": "Junio 2026",
+   "fecha_objetivo": "Ago–Sep 2026",
+   "impo": "IMPO-051A",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "HRT3618U",
+   "pais": "EC",
+   "cantidad": 24,
+   "fecha_orden": "Junio 2026",
+   "fecha_objetivo": "Ago–Sep 2026",
+   "impo": "IMPO-051A",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "GR-RSG36BLP",
+   "pais": "EC",
+   "cantidad": 11,
+   "fecha_orden": "Junio 2026",
+   "fecha_objetivo": "Ago–Sep 2026",
+   "impo": "IMPO-051B",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "HRG4808LP",
+   "pais": "EC",
+   "cantidad": 15,
+   "fecha_orden": "Junio 2026",
+   "fecha_objetivo": "Ago–Sep 2026",
+   "impo": "IMPO-051B",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "HRT3618U",
+   "pais": "EC",
+   "cantidad": 20,
+   "fecha_orden": "Junio 2026",
+   "fecha_objetivo": "Ago–Sep 2026",
+   "impo": "IMPO-051B",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "HRT4806U",
+   "pais": "EC",
+   "cantidad": 27,
+   "fecha_orden": "Junio 2026",
+   "fecha_objetivo": "Ago–Sep 2026",
+   "impo": "IMPO-051B",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "GR-DW24X8BA00",
+   "pais": "EC",
+   "cantidad": 23,
+   "fecha_orden": "Junio 2026",
+   "fecha_objetivo": "Ago–Sep 2026",
+   "impo": "IMPO-051B",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "MK04SS304/CAB",
+   "pais": "EC",
+   "cantidad": 24,
+   "fecha_orden": "Junio 2026",
+   "fecha_objetivo": "Ago–Sep 2026",
+   "impo": "IMPO-051B",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TMW30ED",
+   "pais": "EC",
+   "cantidad": 14,
+   "fecha_orden": "Junio 2026",
+   "fecha_objetivo": "Ago–Sep 2026",
+   "impo": "IMPO-051B",
+   "estado": "plan mar-2026 (superado por ajuste ago-2026; 050B cancelada)",
+   "fuente": "Plan_Importaciones_Thor_JJ_2026.docx §5-9"
+  },
+  {
+   "sku": "TMO24",
+   "pais": "CO",
+   "cantidad": 50.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO ENERO 2026",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "TEW30ES",
+   "pais": "CO",
+   "cantidad": 30.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO NOV-2025",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "TEW30ES",
+   "pais": "CO",
+   "cantidad": 45.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO ENERO 2026",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "HDW2401SS",
+   "pais": "CO",
+   "cantidad": 25.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO ENERO 2026",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "TMO30",
+   "pais": "CO",
+   "cantidad": 30.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO NOV-2025",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "TMO30",
+   "pais": "CO",
+   "cantidad": 40.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO ENERO 2026",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "HRT3618U",
+   "pais": "CO",
+   "cantidad": 20.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO NOV-2025",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "HRT4806U",
+   "pais": "CO",
+   "cantidad": 6.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO NOV-2025",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "HRH3607",
+   "pais": "CO",
+   "cantidad": 15.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO NOV-2025",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "TIH36",
+   "pais": "CO",
+   "cantidad": 20.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO NOV-2025",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "MK04SS304",
+   "pais": "CO",
+   "cantidad": 20.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO NOV-2025",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "MK04SS304",
+   "pais": "CO",
+   "cantidad": 20.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO ENERO 2026",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "TWC24",
+   "pais": "CO",
+   "cantidad": 15.0,
+   "fecha_objetivo": null,
+   "impo": "PEDIDO ENERO 2026",
+   "estado": "columna de pedido en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / COLOMBIA"
+  },
+  {
+   "sku": "TMO24",
+   "pais": "EC",
+   "cantidad": 10.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  },
+  {
+   "sku": "MK04SS304",
+   "pais": "EC",
+   "cantidad": 20.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  },
+  {
+   "sku": "XRF3016BBP",
+   "pais": "EC",
+   "cantidad": 10.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  },
+  {
+   "sku": "IGR200",
+   "pais": "EC",
+   "cantidad": 10.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  },
+  {
+   "sku": "HDW2401SS",
+   "pais": "EC",
+   "cantidad": 6.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  },
+  {
+   "sku": "HRG4808LP",
+   "pais": "EC",
+   "cantidad": 4.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  },
+  {
+   "sku": "TRZ24U",
+   "pais": "EC",
+   "cantidad": 10.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  },
+  {
+   "sku": "TEW30ES",
+   "pais": "EC",
+   "cantidad": 40.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  },
+  {
+   "sku": "iG-55",
+   "pais": "EC",
+   "cantidad": 15.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  },
+  {
+   "sku": "TRE3601",
+   "pais": "EC",
+   "cantidad": 15.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  },
+  {
+   "sku": "TMO30",
+   "pais": "EC",
+   "cantidad": 40.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  },
+  {
+   "sku": "TRF3601FD",
+   "pais": "EC",
+   "cantidad": 15.0,
+   "fecha_objetivo": null,
+   "impo": "IMPO045",
+   "estado": "columna IMPO045 en hoja de reunión",
+   "fuente": "REUNION IMPORTACIONES / ECUADOR"
+  }
+ ],
+ "colombia_ventas_mensuales": [
+  {
+   "sku": "MK04SS304",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "MK04SS304",
+   "mes": "2025-07",
+   "unidades": 22.0
+  },
+  {
+   "sku": "MK04SS304",
+   "mes": "2025-08",
+   "unidades": 6.0
+  },
+  {
+   "sku": "MK04SS304",
+   "mes": "2025-09",
+   "unidades": 5.0
+  },
+  {
+   "sku": "MK04SS304",
+   "mes": "2025-10",
+   "unidades": 7.0
+  },
+  {
+   "sku": "MK04SS304",
+   "mes": "2025-11",
+   "unidades": 3.0
+  },
+  {
+   "sku": "MK04SS304",
+   "mes": "2025-12",
+   "unidades": 6.0
+  },
+  {
+   "sku": "MK04SS304",
+   "mes": "2026-01",
+   "unidades": 11.0
+  },
+  {
+   "sku": "MK04SS304",
+   "mes": "2026-02",
+   "unidades": 1.0
+  },
+  {
+   "sku": "MK04SS304",
+   "mes": "2026-03",
+   "unidades": 1.0
+  },
+  {
+   "sku": "MK04SS304",
+   "mes": "2026-03",
+   "unidades": -1.0,
+   "tipo": "nota_credito"
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2025-07",
+   "unidades": 8.0
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2025-08",
+   "unidades": 3.0
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2025-09",
+   "unidades": 15.0
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2025-10",
+   "unidades": 6.0
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2025-11",
+   "unidades": 0
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2025-12",
+   "unidades": 25.0
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2026-01",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2025-10",
+   "unidades": -1.0,
+   "tipo": "nota_credito"
+  },
+  {
+   "sku": "TEW30ES",
+   "mes": "2025-11",
+   "unidades": -2.0,
+   "tipo": "nota_credito"
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2025-07",
+   "unidades": 10.0
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2025-08",
+   "unidades": 3.0
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2025-09",
+   "unidades": 9.0
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2025-10",
+   "unidades": 5.0
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2025-11",
+   "unidades": 0
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2025-12",
+   "unidades": 17.0
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2026-01",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2025-10",
+   "unidades": -1.0,
+   "tipo": "nota_credito"
+  },
+  {
+   "sku": "TMO30",
+   "mes": "2025-11",
+   "unidades": -1.0,
+   "tipo": "nota_credito"
+  },
+  {
+   "sku": "HRT3618U",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "HRT3618U",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "HRT3618U",
+   "mes": "2025-08",
+   "unidades": 3.0
+  },
+  {
+   "sku": "HRT3618U",
+   "mes": "2025-09",
+   "unidades": 7.0
+  },
+  {
+   "sku": "HRT3618U",
+   "mes": "2025-10",
+   "unidades": 7.0
+  },
+  {
+   "sku": "HRT3618U",
+   "mes": "2025-11",
+   "unidades": 0
+  },
+  {
+   "sku": "HRT3618U",
+   "mes": "2025-12",
+   "unidades": 13.0
+  },
+  {
+   "sku": "HRT3618U",
+   "mes": "2026-01",
+   "unidades": 7.0
+  },
+  {
+   "sku": "HRT3618U",
+   "mes": "2026-02",
+   "unidades": 1.0
+  },
+  {
+   "sku": "HRT3618U",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "TIH36",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "TIH36",
+   "mes": "2025-07",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TIH36",
+   "mes": "2025-08",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TIH36",
+   "mes": "2025-09",
+   "unidades": 5.0
+  },
+  {
+   "sku": "TIH36",
+   "mes": "2025-10",
+   "unidades": 6.0
+  },
+  {
+   "sku": "TIH36",
+   "mes": "2025-11",
+   "unidades": 4.0
+  },
+  {
+   "sku": "TIH36",
+   "mes": "2025-12",
+   "unidades": 5.0
+  },
+  {
+   "sku": "TIH36",
+   "mes": "2026-01",
+   "unidades": 0
+  },
+  {
+   "sku": "TIH36",
+   "mes": "2026-02",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TIH36",
+   "mes": "2026-03",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TMO24",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "TMO24",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "TMO24",
+   "mes": "2025-08",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TMO24",
+   "mes": "2025-09",
+   "unidades": 5.0
+  },
+  {
+   "sku": "TMO24",
+   "mes": "2025-10",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TMO24",
+   "mes": "2025-11",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TMO24",
+   "mes": "2025-12",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TMO24",
+   "mes": "2026-01",
+   "unidades": 9.0
+  },
+  {
+   "sku": "TMO24",
+   "mes": "2026-02",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TMO24",
+   "mes": "2026-03",
+   "unidades": 2.0
+  },
+  {
+   "sku": "HRT4806U",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "HRT4806U",
+   "mes": "2025-07",
+   "unidades": 1.0
+  },
+  {
+   "sku": "HRT4806U",
+   "mes": "2025-08",
+   "unidades": 1.0
+  },
+  {
+   "sku": "HRT4806U",
+   "mes": "2025-09",
+   "unidades": 6.0
+  },
+  {
+   "sku": "HRT4806U",
+   "mes": "2025-10",
+   "unidades": 3.0
+  },
+  {
+   "sku": "HRT4806U",
+   "mes": "2025-11",
+   "unidades": 2.0
+  },
+  {
+   "sku": "HRT4806U",
+   "mes": "2025-12",
+   "unidades": 3.0
+  },
+  {
+   "sku": "HRT4806U",
+   "mes": "2026-01",
+   "unidades": 0
+  },
+  {
+   "sku": "HRT4806U",
+   "mes": "2026-02",
+   "unidades": 3.0
+  },
+  {
+   "sku": "HRT4806U",
+   "mes": "2026-03",
+   "unidades": 5.0
+  },
+  {
+   "sku": "HRT4806U",
+   "mes": "2026-03",
+   "unidades": -1.0,
+   "tipo": "nota_credito"
+  },
+  {
+   "sku": "TRG3601",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "TRG3601",
+   "mes": "2025-07",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TRG3601",
+   "mes": "2025-08",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TRG3601",
+   "mes": "2025-09",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TRG3601",
+   "mes": "2025-10",
+   "unidades": 5.0
+  },
+  {
+   "sku": "TRG3601",
+   "mes": "2025-11",
+   "unidades": 3.0
+  },
+  {
+   "sku": "TRG3601",
+   "mes": "2025-12",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TRG3601",
+   "mes": "2026-01",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TRG3601",
+   "mes": "2026-02",
+   "unidades": 3.0
+  },
+  {
+   "sku": "TRG3601",
+   "mes": "2026-03",
+   "unidades": 2.0
+  },
+  {
+   "sku": "HDW2401SS",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "HDW2401SS",
+   "mes": "2025-07",
+   "unidades": 4.0
+  },
+  {
+   "sku": "HDW2401SS",
+   "mes": "2025-08",
+   "unidades": 2.0
+  },
+  {
+   "sku": "HDW2401SS",
+   "mes": "2025-09",
+   "unidades": 2.0
+  },
+  {
+   "sku": "HDW2401SS",
+   "mes": "2025-10",
+   "unidades": 5.0
+  },
+  {
+   "sku": "HDW2401SS",
+   "mes": "2025-11",
+   "unidades": 1.0
+  },
+  {
+   "sku": "HDW2401SS",
+   "mes": "2025-12",
+   "unidades": 0
+  },
+  {
+   "sku": "HDW2401SS",
+   "mes": "2026-01",
+   "unidades": 4.0
+  },
+  {
+   "sku": "HDW2401SS",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "HDW2401SS",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "HRH3607",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "HRH3607",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "HRH3607",
+   "mes": "2025-08",
+   "unidades": 2.0
+  },
+  {
+   "sku": "HRH3607",
+   "mes": "2025-09",
+   "unidades": 2.0
+  },
+  {
+   "sku": "HRH3607",
+   "mes": "2025-10",
+   "unidades": 5.0
+  },
+  {
+   "sku": "HRH3607",
+   "mes": "2025-11",
+   "unidades": 3.0
+  },
+  {
+   "sku": "HRH3607",
+   "mes": "2025-12",
+   "unidades": 3.0
+  },
+  {
+   "sku": "HRH3607",
+   "mes": "2026-01",
+   "unidades": 0
+  },
+  {
+   "sku": "HRH3607",
+   "mes": "2026-02",
+   "unidades": 1.0
+  },
+  {
+   "sku": "HRH3607",
+   "mes": "2026-03",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TRH3605",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "TRH3605",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "TRH3605",
+   "mes": "2025-08",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TRH3605",
+   "mes": "2025-09",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TRH3605",
+   "mes": "2025-10",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TRH3605",
+   "mes": "2025-11",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TRH3605",
+   "mes": "2025-12",
+   "unidades": 3.0
+  },
+  {
+   "sku": "TRH3605",
+   "mes": "2026-01",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TRH3605",
+   "mes": "2026-02",
+   "unidades": 4.0
+  },
+  {
+   "sku": "TRH3605",
+   "mes": "2026-03",
+   "unidades": 4.0
+  },
+  {
+   "sku": "TRH3605",
+   "mes": "2026-03",
+   "unidades": -1.0,
+   "tipo": "nota_credito"
+  },
+  {
+   "sku": "TIM15",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "TIM15",
+   "mes": "2025-07",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TIM15",
+   "mes": "2025-08",
+   "unidades": 2.0
+  },
+  {
+   "sku": "TIM15",
+   "mes": "2025-09",
+   "unidades": 3.0
+  },
+  {
+   "sku": "TIM15",
+   "mes": "2025-10",
+   "unidades": 3.0
+  },
+  {
+   "sku": "TIM15",
+   "mes": "2025-11",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TIM15",
+   "mes": "2025-12",
+   "unidades": 4.0
+  },
+  {
+   "sku": "TIM15",
+   "mes": "2026-01",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TIM15",
+   "mes": "2026-02",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TIM15",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "IG20",
+   "mes": "2025-06",
+   "unidades": 1.0
+  },
+  {
+   "sku": "IG20",
+   "mes": "2025-07",
+   "unidades": 2.0
+  },
+  {
+   "sku": "IG20",
+   "mes": "2025-08",
+   "unidades": 0
+  },
+  {
+   "sku": "IG20",
+   "mes": "2025-09",
+   "unidades": 2.0
+  },
+  {
+   "sku": "IG20",
+   "mes": "2025-10",
+   "unidades": 3.0
+  },
+  {
+   "sku": "IG20",
+   "mes": "2025-11",
+   "unidades": 1.0
+  },
+  {
+   "sku": "IG20",
+   "mes": "2025-12",
+   "unidades": 4.0
+  },
+  {
+   "sku": "IG20",
+   "mes": "2026-01",
+   "unidades": 1.0
+  },
+  {
+   "sku": "IG20",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "IG20",
+   "mes": "2026-03",
+   "unidades": 2.0
+  },
+  {
+   "sku": "MK03SS304",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "MK03SS304",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "MK03SS304",
+   "mes": "2025-08",
+   "unidades": 2.0
+  },
+  {
+   "sku": "MK03SS304",
+   "mes": "2025-09",
+   "unidades": 2.0
+  },
+  {
+   "sku": "MK03SS304",
+   "mes": "2025-10",
+   "unidades": 2.0
+  },
+  {
+   "sku": "MK03SS304",
+   "mes": "2025-11",
+   "unidades": 1.0
+  },
+  {
+   "sku": "MK03SS304",
+   "mes": "2025-12",
+   "unidades": 3.0
+  },
+  {
+   "sku": "MK03SS304",
+   "mes": "2026-01",
+   "unidades": 4.0
+  },
+  {
+   "sku": "MK03SS304",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "MK03SS304",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "HI-O16",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "HI-O16",
+   "mes": "2025-07",
+   "unidades": 1.0
+  },
+  {
+   "sku": "HI-O16",
+   "mes": "2025-08",
+   "unidades": 0
+  },
+  {
+   "sku": "HI-O16",
+   "mes": "2025-09",
+   "unidades": 0
+  },
+  {
+   "sku": "HI-O16",
+   "mes": "2025-10",
+   "unidades": 1.0
+  },
+  {
+   "sku": "HI-O16",
+   "mes": "2025-11",
+   "unidades": 2.0
+  },
+  {
+   "sku": "HI-O16",
+   "mes": "2025-12",
+   "unidades": 1.0
+  },
+  {
+   "sku": "HI-O16",
+   "mes": "2026-01",
+   "unidades": 1.0
+  },
+  {
+   "sku": "HI-O16",
+   "mes": "2026-02",
+   "unidades": 1.0
+  },
+  {
+   "sku": "HI-O16",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "MK07SS304",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "MK07SS304",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "MK07SS304",
+   "mes": "2025-08",
+   "unidades": 0
+  },
+  {
+   "sku": "MK07SS304",
+   "mes": "2025-09",
+   "unidades": 1.0
+  },
+  {
+   "sku": "MK07SS304",
+   "mes": "2025-10",
+   "unidades": 1.0
+  },
+  {
+   "sku": "MK07SS304",
+   "mes": "2025-11",
+   "unidades": 0
+  },
+  {
+   "sku": "MK07SS304",
+   "mes": "2025-12",
+   "unidades": 2.0
+  },
+  {
+   "sku": "MK07SS304",
+   "mes": "2026-01",
+   "unidades": 3.0
+  },
+  {
+   "sku": "MK07SS304",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "MK07SS304",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "MK01SS304",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "MK01SS304",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "MK01SS304",
+   "mes": "2025-08",
+   "unidades": 0
+  },
+  {
+   "sku": "MK01SS304",
+   "mes": "2025-09",
+   "unidades": 0
+  },
+  {
+   "sku": "MK01SS304",
+   "mes": "2025-10",
+   "unidades": 0
+  },
+  {
+   "sku": "MK01SS304",
+   "mes": "2025-11",
+   "unidades": 0
+  },
+  {
+   "sku": "MK01SS304",
+   "mes": "2025-12",
+   "unidades": 2.0
+  },
+  {
+   "sku": "MK01SS304",
+   "mes": "2026-01",
+   "unidades": 3.0
+  },
+  {
+   "sku": "MK01SS304",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "MK01SS304",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "IG36",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "IG36",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "IG36",
+   "mes": "2025-08",
+   "unidades": 0
+  },
+  {
+   "sku": "IG36",
+   "mes": "2025-09",
+   "unidades": 0
+  },
+  {
+   "sku": "IG36",
+   "mes": "2025-10",
+   "unidades": 1.0
+  },
+  {
+   "sku": "IG36",
+   "mes": "2025-11",
+   "unidades": 0
+  },
+  {
+   "sku": "IG36",
+   "mes": "2025-12",
+   "unidades": 2.0
+  },
+  {
+   "sku": "IG36",
+   "mes": "2026-01",
+   "unidades": 1.0
+  },
+  {
+   "sku": "IG36",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "IG36",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "XRF3016BPP",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "XRF3016BPP",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "XRF3016BPP",
+   "mes": "2025-08",
+   "unidades": 0
+  },
+  {
+   "sku": "XRF3016BPP",
+   "mes": "2025-09",
+   "unidades": 3.0
+  },
+  {
+   "sku": "XRF3016BPP",
+   "mes": "2025-10",
+   "unidades": 0
+  },
+  {
+   "sku": "XRF3016BPP",
+   "mes": "2025-11",
+   "unidades": 0
+  },
+  {
+   "sku": "XRF3016BPP",
+   "mes": "2025-12",
+   "unidades": 0
+  },
+  {
+   "sku": "XRF3016BPP",
+   "mes": "2026-01",
+   "unidades": 0
+  },
+  {
+   "sku": "XRF3016BPP",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "XRF3016BPP",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "TRH4806",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "TRH4806",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "TRH4806",
+   "mes": "2025-08",
+   "unidades": 0
+  },
+  {
+   "sku": "TRH4806",
+   "mes": "2025-09",
+   "unidades": 0
+  },
+  {
+   "sku": "TRH4806",
+   "mes": "2025-10",
+   "unidades": 0
+  },
+  {
+   "sku": "TRH4806",
+   "mes": "2025-11",
+   "unidades": 1.0
+  },
+  {
+   "sku": "TRH4806",
+   "mes": "2025-12",
+   "unidades": 0
+  },
+  {
+   "sku": "TRH4806",
+   "mes": "2026-01",
+   "unidades": 0
+  },
+  {
+   "sku": "TRH4806",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "TRH4806",
+   "mes": "2026-03",
+   "unidades": 1.0
+  },
+  {
+   "sku": "RHDC3656",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "RHDC3656",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "RHDC3656",
+   "mes": "2025-08",
+   "unidades": 0
+  },
+  {
+   "sku": "RHDC3656",
+   "mes": "2025-09",
+   "unidades": 1.0
+  },
+  {
+   "sku": "RHDC3656",
+   "mes": "2025-10",
+   "unidades": 0
+  },
+  {
+   "sku": "RHDC3656",
+   "mes": "2025-11",
+   "unidades": 0
+  },
+  {
+   "sku": "RHDC3656",
+   "mes": "2025-12",
+   "unidades": 0
+  },
+  {
+   "sku": "RHDC3656",
+   "mes": "2026-01",
+   "unidades": 0
+  },
+  {
+   "sku": "RHDC3656",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "RHDC3656",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "DW24X8BA00",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "DW24X8BA00",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "DW24X8BA00",
+   "mes": "2025-08",
+   "unidades": 0
+  },
+  {
+   "sku": "DW24X8BA00",
+   "mes": "2025-09",
+   "unidades": 0
+  },
+  {
+   "sku": "DW24X8BA00",
+   "mes": "2025-10",
+   "unidades": 0
+  },
+  {
+   "sku": "DW24X8BA00",
+   "mes": "2025-11",
+   "unidades": 0
+  },
+  {
+   "sku": "DW24X8BA00",
+   "mes": "2025-12",
+   "unidades": 0
+  },
+  {
+   "sku": "DW24X8BA00",
+   "mes": "2026-01",
+   "unidades": 0
+  },
+  {
+   "sku": "DW24X8BA00",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "DW24X8BA00",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "H7",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "H7",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "H7",
+   "mes": "2025-08",
+   "unidades": 0
+  },
+  {
+   "sku": "H7",
+   "mes": "2025-09",
+   "unidades": 0
+  },
+  {
+   "sku": "H7",
+   "mes": "2025-10",
+   "unidades": 0
+  },
+  {
+   "sku": "H7",
+   "mes": "2025-11",
+   "unidades": 0
+  },
+  {
+   "sku": "H7",
+   "mes": "2025-12",
+   "unidades": 0
+  },
+  {
+   "sku": "H7",
+   "mes": "2026-01",
+   "unidades": 0
+  },
+  {
+   "sku": "H7",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "H7",
+   "mes": "2026-03",
+   "unidades": 0
+  },
+  {
+   "sku": "H9",
+   "mes": "2025-06",
+   "unidades": 0
+  },
+  {
+   "sku": "H9",
+   "mes": "2025-07",
+   "unidades": 0
+  },
+  {
+   "sku": "H9",
+   "mes": "2025-08",
+   "unidades": 0
+  },
+  {
+   "sku": "H9",
+   "mes": "2025-09",
+   "unidades": 0
+  },
+  {
+   "sku": "H9",
+   "mes": "2025-10",
+   "unidades": 0
+  },
+  {
+   "sku": "H9",
+   "mes": "2025-11",
+   "unidades": 0
+  },
+  {
+   "sku": "H9",
+   "mes": "2025-12",
+   "unidades": 0
+  },
+  {
+   "sku": "H9",
+   "mes": "2026-01",
+   "unidades": 0
+  },
+  {
+   "sku": "H9",
+   "mes": "2026-02",
+   "unidades": 0
+  },
+  {
+   "sku": "H9",
+   "mes": "2026-03",
+   "unidades": 0
+  }
+ ],
+ "politicas_texto": [
+  "PI Hyxion (HXM0346..HXM0380): \"Lead time: 45 days after receiving the payment\"; Trade Term FOB.",
+  "Términos Hyxion 2026: \"20% deposit, 40% against B/L and 40% OA 90 days\" (HXM0360/0362/0363/0366/0380); HXM0353 (ene-2026): 20/50/30 OA 60 días. Memo/Excel ago-2026 modelan 20/40/40 con OA 60d.",
+  "Plan JJ mar-2026: \"Safety stock: 2 meses de demanda proyectada (lead time Ecuador ~90 días)\". \"Necesidad total: demanda 6M + safety stock 2M = 8 meses de cobertura objetivo\".",
+  "Plan JJ: \"Demanda proyectada: promedio mensual H2 2025 (meses con venta únicamente), ajustado por ratio H2/H1\". Gap = Necesidad − (Stock + IMPO confirmada).",
+  "Contenedor: \"40HQ = 76 CBM utilizables\"; CBM por SKU de la matriz de pedidos Hyxion. Pedidos se arman a contenedor lleno (78-100% del 40HQ).",
+  "Productos nuevos: \"25 unidades mínimo por lanzamiento, sin historial de venta como base\" (Plan JJ). Memo ago-2026 los baja a 15u (TGC36F/TGC30F).",
+  "Sobrestock: cobertura > 8 meses → \"NO COMPRAR\", plan de evacuación (bundles, canal ESPECIAL/DIGITAL).",
+  "Pedidos_Ajustados (ago-2026): \"Cobertura objetivo (meses) 8 — 6 meses demanda + 2 meses safety stock (lead time ~90 días). Editable.\"",
+  "Demanda EC = sell-out Sukasa / 0.73 (Sukasa 72.6% del canal). SKUs con quiebre en Sukasa tienen demanda real probablemente MAYOR a la observada.",
+  "Factor landed sobre FOB 1.35 (supuesto del modelo ago-2026; ajustar con liquidaciones reales).",
+  "Regla de oro (Memo CFO ago-2026): \"cada país ordena lo suyo, pero nadie ordena sin ver primero la foto de los tres\"; \"ninguna PI (EC o COL) se firma sin cruzar antes esta tabla de demanda y stock por país\"; firma dual en PI > $50K.",
+  "Transferencias entre países antes que compras: lead time transferencia \"2-3 semanas vs 90 días\" de importación; costo re-nacionalización est. 15-20% (origen China sin preferencia CAN).",
+  "S&OP regional mensual con CONTROL INTER como tabla única de demanda EC+COL+PAN (Memo CFO, permanente).",
+  "Panamá: sin PI propia; se abastece vía EXP-03 desde EC/COL (rotación ~1 u/mes).",
+  "IMPO-052EC opcional: decisión 15-sep-2026 con sell-through ago (TEC30 ~12u, TEW30ES/TMO30 si aceleran, sustituto HRG4808LP).",
+  "Plan JJ: \"1 jun 2026: Evaluar sell-through H1 antes de confirmar cantidades IMPO-051\"; pedir lead time de producción nueva a Hyxion (TEW30ES, TMO30, TRG3601 sin disponibilidad en fábrica).",
+  "Otros proveedores (PI en Drive): Vooma hornos pizza \"EX-FACTORY 100% advance\"; Snooker \"30% in advance, balance before shipping\" / \"T/T 100% in advance\"; PI20260330 (IMPO 050 cafeteras) y PI20261007: \"30% deposit, 70% before arrival\"."
+ ],
+ "notas": [
+  "No existe en Drive un MAESTRO_IMPORTACIONES ni archivo de lead times; la búsqueda \"Lead\" solo devolvió documentos de marketing (lead generation).",
+  "REPORTE IMPORTACIONES 2024-2025 es una extracción de DAI (SENAE) Ecuador: trae Fecha_de_Embarque, Fecha_de_Llegada, Fecha_Pago (tributos) y Fecha_Salid (levante), pero NO fecha de pedido/PI. Varios Fecha_Pago = 0000-00-00 (pago garantizado).",
+  "Para 2026 se leyeron PI, comprobantes PAYMENT y DAI de las carpetas IMPO en Drive (fuera de la lista original) para obtener pedido→embarque. La DAI 2026 dice \"Sin fecha arribo\": fecha_aceptacion_dai se usa como proxy de nacionalización.",
+  "Varias importaciones Hyxion 2026 se despacharon desde stock de fábrica (factura comercial anterior o igual a la PI/anticipo: HXM0346, HXM0360, HXM0362), por eso PI→BL es corto (7-26 d); producción nueva (TEW30ES/TMO30/TRG3601) no tiene dato real medido.",
+  "HXM0362 (IMPO-049): Plan JJ dice orden 11-mar-2026; la PI disponible es revisión HXM0362-1 del 14-Apr-26. Se usó 11-mar como fecha de pedido.",
+  "Colombia: solo HXM0366 tiene PI y llegada (25-Jun, encabezado de columna en ANALISIS DE PEDIDOS NUEVOS); no se leyeron DIM colombianas.",
+  "REUNION IMPORTACIONES: columnas \"LEAD TIME\" vacías en todas las hojas salvo ECUADOR H7/H9 (proveedor HAWK) = 100, que parece cantidad mal ubicada (IMPO 052 = 100 cafeteras H9), no días.",
+  "ANALISIS DE PEDIDOS NUEVOS: columnas \"LEAD TIME\" y \"FECHA DE ULTIMA COMPRA\" de la hoja COLOMBIA están vacías.",
+  "Los archivos \"2. MINIMAS (8)\" y \"2. MINIMAS (13)\" NO son mínimos de inventario: son \"descripciones mínimas\" aduaneras (ARCA/VUCE, subpartidas, seriales) más una lista de items/precios de factura (Hoja1). No aportan MOQ ni stock mínimo.",
+  "CONTROL INVENTARIOS COLOMBIA: ventas facturadas jun-2025 a mar-2026 por SKU (unidades); notas de crédito por mes cargadas con unidades negativas y tipo=nota_credito (los encabezados de NC están mal fechados como 2026 en la hoja). Celdas vacías = 0. Stock físico 14-mar y 27-mar disponible en el archivo, no exportado.",
+  "Códigos SKU no homogéneos entre archivos (p.ej. TMO24 vs TMO24H, TIM15 vs TIM1501, HDW24SS01 vs HDW2401SS, XRF3016BPP vs XRF3016BBP, MK04SS304/CAB vs MK04SS304/CABINET). Se mantuvieron tal cual.",
+  "Importación HEFEI SNOWKY (refrigeradores, PO HXM0284) aparece en IMPORTACIONES 2025 como IMPO 032 con shipper Snowky pero PO Hyxion: se clasificó por remitente del DAI."
+ ]
+}
