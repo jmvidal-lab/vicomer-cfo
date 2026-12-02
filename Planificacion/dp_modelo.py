@@ -543,7 +543,7 @@ out = {"meta": {"generado": datetime.datetime.now().isoformat(timespec="minutes"
                 "imports_drive": DRV.get("imports", [])},
        "paises": paises_out, "pipeline": pipe, "hist": hist, "rebal": rebal, "consol": consol,
        "sin_detalle": SIN_DETALLE, "transito_registro": TR_REG,
-       "propuestas": PROPUESTAS, "control": {"corte": CTRL_META, "lineas": CTRL, "ops_sin_detalle": CTRL_SIN, "consistencia": CONSIST}}
+       "propuestas": PROPUESTAS, "catalogo_compra": dp_propuestas.catalogo(O), "control": {"corte": CTRL_META, "lineas": CTRL, "ops_sin_detalle": CTRL_SIN, "consistencia": CONSIST}}
 (D / "plan.json").write_text(json.dumps(out, ensure_ascii=False, default=str))
 for pais, b in paises_out.items():
     it = b["items"]

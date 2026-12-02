@@ -71,4 +71,7 @@ y `files={"plan.json": "data/dp/plan.json"}`. No pasar `capabilities` (se conser
   dispara la tarea "Crear OC en borrador" (`trig_01Y7kyZKx47nEk2XaDweYtvb`, también 8:47 y 14:47 L–V).
 - La tarea corre `DP_CREAR_OC=1 python3 Planificacion/dp_crear_oc.py` y escribe en el documento
   `estado=creada`, `odoo_po`, `odoo_id` o `estado=error`.
+- Líneas agregadas a mano: productos del catálogo de Odoo (`catalogo_compra` en plan.json, precio = último FOB
+  de ese mismo proveedor) o productos sin ficha, que viajan como `line_note` (código, uds, FOB en texto) porque
+  la excepción de escritura no autoriza crear productos. Las notas no suman al total de la OC en Odoo.
 - Prueba en seco: guarda un documento en `data/dp/ordenes/` y corre el script sin `DP_CREAR_OC`.

@@ -63,6 +63,9 @@ def procesar(doc_id, d):
     if not partner: return {"estado": "error", "error": "Proveedor %s no existe en Odoo." % d["partner_id"]}
     lineas = [l for l in d.get("lineas", []) if l.get("incluir", True)]
     if not lineas: return {"estado": "error", "error": "La orden no tiene líneas."}
+    notas_l = [l for l in lineas if l.get("nota")]           # producto sin ficha en Odoo → línea de nota
+    lineas = [l for l in lineas if not l.get("nota")]
+    if not lineas: return {"estado": "error", "error": "La orden solo tiene notas: necesita al menos un producto con ficha."}
     pids = sorted({int(l["product_id"]) for l in lineas})
     prods = {p["id"]: p for p in kw("product.product", "search_read", [[("id", "in", pids)]],
                                     {"fields": ["id", "display_name", "purchase_ok", "uom_id", "uom_po_id", "default_code"]}, cid)}
@@ -80,11 +83,20 @@ def procesar(doc_id, d):
         ol.append((0, 0, {"product_id": p["id"], "name": p["display_name"], "product_qty": q, "price_unit": pr,
                           "product_uom": id_de(p.get("uom_po_id")) or id_de(p.get("uom_id")),
                           "date_planned": plan, "taxes_id": [(6, 0, [])]}))
+    for n in notas_l:
+        txt = str(n.get("texto") or "").strip()[:300]
+        q = float(n.get("qty") or 0); pr = float(n.get("precio") or 0)
+        if not txt or q <= 0: errs.append("nota sin texto o sin cantidad"); continue
+        total += q * pr
+        ol.append((0, 0, {"display_type": "line_note",
+                          "name": "PRODUCTO SIN FICHA EN ODOO — crear la ficha y reemplazar esta nota antes de confirmar: "
+                                  "%s · %s uds · FOB %.2f · subtotal %.2f" % (txt, int(q), pr, q * pr)}))
     if errs: return {"estado": "error", "error": "; ".join(errs)}
     if total > TOPE: return {"estado": "error", "error": "Total %.2f supera el tope de %.0f por orden." % (total, TOPE)}
     nota_base = (t.get("notes_base") or "").strip()
     quien = d.get("aprobado_por_nombre") or d.get("aprobado_por")
-    notas = ("<p>%s</p>" % nota_base if nota_base else "") + \
+    aviso = ("<p><b>%d línea(s) de producto sin ficha en Odoo</b> van como nota: el total de la OC no las incluye.</p>" % len(notas_l)) if notas_l else ""
+    notas = ("<p>%s</p>" % nota_base if nota_base else "") + aviso + \
             "<p>Orden sugerida por el Asistente de Planificación de Demanda (quincena %s, política %s). " \
             "Aprobada en el asistente por %s el %s. Borrador: revisar contra la PI antes de confirmar.</p><p>%s</p>" % (
                 d.get("quincena"), "plan 8 meses" if d.get("politica") == "8m" else "estadística", quien,

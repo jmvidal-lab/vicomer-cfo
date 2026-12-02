@@ -289,8 +289,21 @@ const borKey=p=>p.pais+"-"+p.partner_id;      // el borrador guardado sobrevive 
 function ordLines(p){
   if(!st.edit[p.id]){const sv=st.bor[borKey(p)];st.edit[p.id]=sv?Object.assign({},sv.lineas||{},{_ref:sv.ref||""}):{};}
   const e=st.edit[p.id];
-  return p.lineas.map(l=>{const o=e[l.product_id]||{};const qty=o.qty!=null?o.qty:(st.pol==="8m"?l.qty_8m:l.qty_est);const precio=o.precio!=null?o.precio:l.precio;
+  const base=p.lineas.map(l=>{const o=e[l.product_id]||{};const qty=o.qty!=null?o.qty:(st.pol==="8m"?l.qty_8m:l.qty_est);const precio=o.precio!=null?o.precio:l.precio;
     return {...l,qty,precio,incluir:o.incluir!=null?o.incluir:qty>0}});
+  // Líneas agregadas a mano: producto del catálogo de Odoo o nota (producto sin ficha)
+  const items=Object.fromEntries(((st.P.paises[p.pais]||{}).items||[]).map(x=>[String(x.pid),x]));
+  const extra=(e._extra||[]).map((x,i)=>{const it=x.product_id?items[String(x.product_id)]:null;
+    return {agregado:true,idx:i,nota:!!x.nota,product_id:x.product_id||null,key:"x"+i,cod:x.cod,descripcion:x.desc||x.texto||x.cod,texto:x.texto||"",
+      qty:Number(x.qty)||0,precio:x.precio!=null?Number(x.precio):null,incluir:x.incluir!==false,precio_fuente:x.fuente||null,
+      stock:it?it.stock:null,transito:it?it.transito:null,base:it?it.base:null,clase:it?it.clase:null,urg:"agregado",dias_limite:null,qty_est:0,qty_8m:0,rebal:0,en_borrador:[]}});
+  return base.concat(extra);
+}
+function catFind(q,partnerId){
+  q=String(q||"").trim().toLowerCase();if(q.length<2)return [];
+  const nq=q.replace(/[\s\-_.]/g,"");
+  return (st.P.catalogo_compra||[]).filter(c=>c.cod.toLowerCase().replace(/[\s\-_.]/g,"").includes(nq)||c.nombre.toLowerCase().includes(q))
+    .sort((a,b)=>(!!b.precios[String(partnerId)])-(!!a.precios[String(partnerId)])||a.cod.localeCompare(b.cod)).slice(0,8);
 }
 function ordState(p){const d=st.ord[p.id];return d||null}
 function vOrdenes(v){
@@ -306,7 +319,7 @@ function vOrdenes(v){
 }
 function ordCard(p){
   const m=p.moneda||"USD";const L=ordLines(p);const d=ordState(p);const locked=d&&["aprobada","creando","creada"].includes(d.estado);
-  const inc=L.filter(l=>l.incluir&&l.qty>0);const sinPrecio=inc.filter(l=>!(l.precio>0));
+  const inc=L.filter(l=>l.incluir&&l.qty>0);const sinPrecio=inc.filter(l=>!l.nota&&!(l.precio>0));
   const total=sumBy(inc,l=>l.qty*(l.precio||0));
   const card=el("section",{class:"oc",id:"oc-"+p.id,"aria-label":"Orden "+p.partner});
   card.append(el("div",{class:"oc-h"},el("h3",{text:p.partner}),el("span",{class:"chip",text:p.familia}),
@@ -325,21 +338,24 @@ function ordCard(p){
   if(d)b.append(ordStatus(p,d));
   // tabla
   const tb=el("tbody");
-  L.forEach(l=>{const key=l.product_id;const e=st.edit[p.id];
-    const setE=(k,vv)=>{e[key]=Object.assign({},e[key]||{},{[k]:vv});st.dirty[p.id]=true;st.saveMsg[p.id]=null;};
+  L.forEach(l=>{const key=l.agregado?l.key:l.product_id;const e=st.edit[p.id];
+    const setE=(k,vv)=>{if(l.agregado){e._extra[l.idx][k]=vv}else{e[key]=Object.assign({},e[key]||{},{[k]:vv})}st.dirty[p.id]=true;st.saveMsg[p.id]=null;};
     const qIn=el("input",{type:"number",min:"0",step:"1",id:"q-"+p.id+"-"+key,value:String(l.qty),disabled:locked,"aria-label":"Cantidad "+l.cod,onchange:ev=>{setE("qty",Math.max(0,Math.round(Number(ev.target.value)||0)));refreshCard(p)}});
     const pIn=el("input",{type:"number",min:"0",step:"0.01",id:"p-"+p.id+"-"+key,value:l.precio!=null?String(l.precio):"",placeholder:"PI",class:l.incluir&&!(l.precio>0)?"miss":"",disabled:locked,"aria-label":"Precio FOB "+l.cod,title:l.precio_fuente?"Último precio: "+l.precio_fuente:"Sin precio histórico en Odoo: tomarlo de la PI",onchange:ev=>{const n=ev.target.value===""?null:Number(ev.target.value);setE("precio",n);refreshCard(p)}});
     const cb=el("input",{type:"checkbox",id:"i-"+p.id+"-"+key,checked:l.incluir,disabled:locked,"aria-label":"Incluir "+l.cod,onchange:ev=>{setE("incluir",ev.target.checked);refreshCard(p)}});
     tb.append(el("tr",{class:l.incluir?"":"off"},el("td",{},cb),
       el("td",{class:"sku"},el("b",{text:l.cod}),el("span",{text:l.descripcion,title:l.descripcion})),
-      el("td",{},el("span",{class:"chip "+(l.urg==="próxima quincena"?"amber":"red"),text:l.dias_limite!=null&&l.dias_limite<0?"hace "+(-l.dias_limite)+" d":l.urg})),
-      el("td",{class:"r num",text:n0(l.stock)+" / "+n0(l.transito)}),
-      el("td",{class:"r num",text:n0(l.base,1)}),
-      el("td",{class:"r num"},el("span",{text:n0(st.pol==="8m"?l.qty_8m:l.qty_est)}),l.rebal?el("div",{},el("span",{class:"chip violet",text:"−"+l.rebal+" traslado"})):null,(l.en_borrador||[]).length?el("div",{},el("span",{class:"chip amber",title:"Ya incluido en OC abierta",text:"ya en "+l.en_borrador.join(", ")})):null),
+      el("td",{},l.agregado?el("div",{style:"display:flex;gap:6px;align-items:center;flex-wrap:wrap"},el("span",{class:"chip "+(l.nota?"amber":"violet"),title:l.nota?"Producto sin ficha en Odoo: va como nota en la OC":"Agregado a mano",text:l.nota?"nuevo · nota":"agregado"}),
+          locked?null:el("button",{class:"x",type:"button","aria-label":"Quitar "+l.cod,style:"border:1px solid var(--line);background:none;border-radius:4px;color:var(--muted);cursor:pointer;padding:0 6px",onclick:()=>{e._extra.splice(l.idx,1);st.dirty[p.id]=true;refreshCard(p)},text:"Quitar"})):
+        el("span",{class:"chip "+(l.urg==="próxima quincena"?"amber":"red"),text:l.dias_limite!=null&&l.dias_limite<0?"hace "+(-l.dias_limite)+" d":l.urg})),
+      el("td",{class:"r num",text:l.stock==null?"—":n0(l.stock)+" / "+n0(l.transito)}),
+      el("td",{class:"r num",text:l.base==null?"—":n0(l.base,1)}),
+      el("td",{class:"r num"},el("span",{text:l.agregado?"—":n0(st.pol==="8m"?l.qty_8m:l.qty_est)}),l.rebal?el("div",{},el("span",{class:"chip violet",text:"−"+l.rebal+" traslado"})):null,(l.en_borrador||[]).length?el("div",{},el("span",{class:"chip amber",title:"Ya incluido en OC abierta",text:"ya en "+l.en_borrador.join(", ")})):null),
       el("td",{class:"r"},qIn),
       el("td",{class:"r"},pIn,l.precio_fuente&&/verificar/.test(l.precio_fuente)?el("div",{class:"mono",style:"font-size:10.5px;color:var(--amber)",text:"verificar"}):null),
       el("td",{class:"r num",text:l.incluir&&l.precio>0?money(l.qty*l.precio,m):"—"})))});
   b.append(el("div",{class:"tbl"},el("table",{},el("thead",{},el("tr",{},...["","SKU","Urgencia","Stock / tránsito","Venta/mes","Sugerido","Cantidad","Precio FOB","Subtotal"].map((h,i)=>el("th",{class:i>=3?"r":"",text:h})))),tb)));
+  if(!locked)b.append(addPanel(p));
   card.append(b);
   // pie: referencia PI + aprobar
   const foot=el("div",{class:"oc-f"},el("div",{},el("div",{class:"muted",style:"font-size:11px;text-transform:uppercase;letter-spacing:.06em",text:"Total FOB"}),el("div",{class:"tot",text:money(total,m)})));
@@ -360,10 +376,39 @@ function ordCard(p){
   if(st.confirm===p.id&&!locked){
     card.append(el("div",{class:"oc-b"},el("div",{class:"confirm"},
       el("b",{text:"¿Crear en Odoo una OC en borrador para "+p.partner+" en "+(p.pais==="EC"?"VICOMER S.A.S.":"VINTRAL S.A.S.")+" por "+money(total,m)+" ("+inc.length+" líneas, "+n0(sumBy(inc,l=>l.qty))+" uds)?"}),
-      el("span",{text:"Queda en borrador con la forma de "+((t.ref||[])[0]||"las OC de importación")+". No se confirma ni se envía al proveedor; Compras la revisa contra la PI."}),
+      el("span",{text:"Queda en borrador con la forma de "+((t.ref||[])[0]||"las OC de importación")+". No se confirma ni se envía al proveedor; Compras la revisa contra la PI."+(inc.some(l=>l.nota)?" Los productos sin ficha van como nota y no suman al total en Odoo.":"")}),
       el("div",{class:"btns"},el("button",{class:"btn",type:"button",id:"ok-"+p.id,onclick:ev=>aprobar(p,ev.target),text:"Sí, crear borrador"}),el("button",{class:"btn sec",type:"button",onclick:()=>{st.confirm=null;refreshCard(p)},text:"Cancelar"})))));
   }
   return card;
+}
+function addPanel(p){
+  const e=st.edit[p.id];const box=el("div",{class:"addp",style:"display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:6px;padding:10px 12px"});
+  box.append(el("b",{style:"font-size:13px",text:"Agregar producto a esta orden"}));
+  const q=el("input",{type:"search",id:"add-q-"+p.id,placeholder:"Código o nombre (mín. 2 letras)",style:"flex:1 1 240px",autocomplete:"off"});
+  const res=el("div",{style:"display:flex;flex-direction:column;gap:4px"});
+  const msg=el("span",{class:"msg"});
+  const ya=new Set(ordLines(p).filter(l=>l.product_id).map(l=>String(l.product_id)));
+  const pick=c=>{const pr=c.precios[String(p.partner_id)];
+    if(ya.has(String(c.id))){msg.className="msg err";msg.textContent=c.cod+" ya está en esta orden: ajusta su cantidad en la tabla.";return}
+    (e._extra=e._extra||[]).push({product_id:c.id,cod:c.cod,desc:c.desc,qty:1,precio:pr?pr.p:null,fuente:pr?"Último precio "+pr.oc:null,incluir:true});
+    st.dirty[p.id]=true;st.saveMsg[p.id]=null;refreshCard(p);
+    requestAnimationFrame(()=>{const inp=document.getElementById("q-"+p.id+"-x"+(e._extra.length-1));if(inp){inp.focus();inp.select()}});};
+  const draw=()=>{res.replaceChildren();msg.textContent="";const r=catFind(q.value,p.partner_id);
+    r.forEach(c=>{const pr=c.precios[String(p.partner_id)];res.append(el("button",{type:"button",class:"chip blue",style:"text-align:left;border:0;cursor:pointer;padding:5px 8px;font-size:12.5px;white-space:normal",onclick:()=>pick(c)},
+      el("b",{text:c.cod+" "}),c.nombre+(pr?" · último "+money(pr.p,"USD")+" ("+pr.oc+")":" · sin precio de este proveedor")+(ya.has(String(c.id))?" · ya en la orden":"")))});
+    if(q.value.trim().length>=2&&!r.length)res.append(el("span",{class:"muted",style:"font-size:12.5px",text:"No está en el catálogo de Odoo. Agrégalo abajo como producto nuevo."}));};
+  q.addEventListener("input",draw);
+  // producto sin ficha en Odoo → nota
+  const nc=el("input",{type:"text",id:"nn-c-"+p.id,placeholder:"Código y descripción del producto nuevo",style:"flex:2 1 260px"});
+  const nq=el("input",{type:"number",id:"nn-q-"+p.id,min:"1",step:"1",placeholder:"Uds",style:"width:80px"});
+  const npr=el("input",{type:"number",id:"nn-p-"+p.id,min:"0",step:"0.01",placeholder:"FOB",style:"width:96px"});
+  const nb=el("button",{class:"btn sec",type:"button",onclick:()=>{const t=nc.value.trim(),u=Math.round(Number(nq.value)),pr=npr.value===""?null:Number(npr.value);
+    if(!t||!(u>0)){msg.className="msg err";msg.textContent="Escribe el producto y las unidades.";return}
+    (e._extra=e._extra||[]).push({nota:true,cod:t.split(/\s+/)[0].toUpperCase(),texto:t,qty:u,precio:pr,incluir:true});st.dirty[p.id]=true;st.saveMsg[p.id]=null;refreshCard(p)},text:"Agregar como producto nuevo"});
+  box.append(el("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},q),res,
+    el("div",{class:"muted",style:"font-size:12px",text:"¿No tiene ficha en Odoo? Va a la OC como nota con código, cantidad y precio; Compras crea la ficha antes de confirmar."}),
+    el("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},nc,nq,npr,nb),msg);
+  return box;
 }
 function ordStatus(p,d){
   const m=p.moneda||"USD";
@@ -391,7 +436,8 @@ async function aprobar(p,btn){
   btn.disabled=true;const L=ordLines(p).filter(l=>l.incluir&&l.qty>0);const e=st.edit[p.id]||{};
   const doc={estado:"aprobada",pais:p.pais,company_id:p.company_id,partner_id:p.partner_id,partner:p.partner,moneda:p.moneda||"USD",
     date_planned:p.date_planned,plantilla:p.plantilla,quincena:(st.P.meta.quincenas||[])[0],politica:st.pol,partner_ref:(e._ref||"").trim()||null,
-    lineas:L.map(l=>({product_id:l.product_id,cod:l.cod,qty:l.qty,precio:Number(l.precio),incluir:true,sugerido:st.pol==="8m"?l.qty_8m:l.qty_est})),
+    lineas:L.map(l=>l.nota?({nota:true,texto:l.texto||l.descripcion,cod:l.cod,qty:l.qty,precio:l.precio!=null?Number(l.precio):0,incluir:true})
+      :({product_id:l.product_id,cod:l.cod,qty:l.qty,precio:Number(l.precio),incluir:true,agregado:!!l.agregado,sugerido:l.agregado?0:(st.pol==="8m"?l.qty_8m:l.qty_est)})),
     total:Math.round(sumBy(L,l=>l.qty*l.precio)*100)/100,aprobado_por:st.me||"",aprobado_por_nombre:st.meName||"",aprobado_en:new Date().toISOString()};
   try{await st.db.doc("ordenes/"+p.id).set(doc)}
   catch(err){btn.disabled=false;st.ordMsg[p.id]=null;alertCard(p,err&&err.code==="invalid_argument"?"No tienes permiso para aprobar órdenes en este asistente.":"No se pudo guardar la aprobación. Revisa la conexión e intenta de nuevo.");return}

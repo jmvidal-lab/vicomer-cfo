@@ -123,3 +123,31 @@ def construir(O, paises_out, odoo_by_norm, hoy, quincena):
                                                    "fecha": o["date_order"][:10]} for o in abiertas]})
     props.sort(key=lambda p: (p["pais"], -sum(l["qty_est"] * (l["precio"] or 0) for l in p["lineas"])))
     return props
+
+
+def catalogo(O, cias=(1, 2)):
+    """Productos comprables para agregar a mano en una orden: todo lo que tiene ficha en Odoo con
+    purchase_ok, salvo repuestos (-F-C/E/M-) y servicios. Precio = último FOB por proveedor (USD; OC
+    vivas primero) para precargar la línea."""
+    po = {p["id"]: p for p in O.get("po_ref", [])}
+    precios = collections.defaultdict(dict)       # pid → {partner_id: (precio, viva, fecha, oc)}
+    for l in O.get("pol_ref", []):
+        o = po.get(m2o(l["order_id"])[0]); pid = m2o(l["product_id"])[0]
+        if not o or not pid or m2o(o["currency_id"])[1] != "USD" or not l.get("price_unit"): continue
+        part = m2o(o["partner_id"])
+        if INTERCO.search(part[1] or ""): continue
+        viva = o["state"] in ("draft", "sent")
+        cur = precios[pid].get(part[0])
+        cand = (round(l["price_unit"], 2), viva, o["date_order"], o["name"])
+        if not cur or (viva, o["date_order"]) > (cur[1], cur[2]): precios[pid][part[0]] = cand
+    out = []
+    for p in O["productos"]:
+        cod = p.get("default_code") or ""
+        if not cod or not p.get("purchase_ok", True) or re.search(r"-F-[CEM]-\d", cod): continue
+        if re.search(r"Repuestos|SERVICIOS|Otros Cargos|Expenses", (p.get("categ_id") or [0, ""])[1] or "", re.I): continue
+        out.append({"id": p["id"], "cod": cod, "nombre": (p.get("name") or "")[:80],
+                    "desc": p.get("display_name") or "[%s] %s" % (cod, p.get("name", "")),
+                    "uom": m2o(p.get("uom_po_id") or p.get("uom_id"))[1],
+                    "precios": {str(k): {"p": v[0], "oc": v[3] + ("" if v[1] else " · verificar")} for k, v in precios.get(p["id"], {}).items()}})
+    out.sort(key=lambda x: x["cod"])
+    return out
