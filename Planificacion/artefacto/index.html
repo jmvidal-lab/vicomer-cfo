@@ -400,7 +400,8 @@ function addPanel(p){
   const irA=(key,txt)=>{st.flash={id:p.id,key:String(key),txt};refreshCard(p);
     setTimeout(()=>{const row=document.getElementById("row-"+p.id+"-"+key);if(row){row.scrollIntoView({block:"center",behavior:"smooth"});const inp=row.querySelector("input[type=number]");if(inp){inp.focus({preventScroll:true});inp.select()}}},60);
     setTimeout(()=>{if(st.flash&&st.flash.key===String(key)){st.flash=null;const r=document.getElementById("row-"+p.id+"-"+key);if(r)r.classList.remove("flash")}},4000);};
-  const pick=c=>{const pr=c.precios[String(p.partner_id)];
+  const pick=c=>{try{_pick(c)}catch(err){diag("agregar",err,{orden:p.id,sku:c&&c.cod});msg.className="msg err";msg.textContent="No se pudo agregar: "+(err&&err.message||err)}};
+  const _pick=c=>{const pr=c.precios[String(p.partner_id)];
     const exist=ordLines(p).find(l=>l.product_id&&String(l.product_id)===String(c.id));
     if(exist){irA(exist.agregado?exist.key:exist.product_id,c.cod+" ya estaba en esta orden: ajusta aquí su cantidad.");return}
     const inf=(c.info||{})[p.pais]||{};const sug=st.pol==="8m"?inf.qty_8m:inf.qty;
@@ -446,9 +447,15 @@ function ordStatus(p,d){
   return el("div",{class:"state wait"},el("b",{text:d.estado==="creando"?"Creando en Odoo…":"Aprobada, en cola. "}),el("span",{text:msg||"La crea la tarea en la nube en unos minutos; si no se pudo avisarle, en la próxima pasada (8:47 o 14:47, lunes a viernes)."}));
 }
 // Un cambio puede disparar change y blur a la vez: se agrupa en un solo redibujo por tarjeta y cuadro.
-const _pend=new Set();
-function refreshCard(p){if(_pend.has(p.id))return;_pend.add(p.id);
-  requestAnimationFrame(()=>{_pend.delete(p.id);const old=document.getElementById("oc-"+p.id);if(!old||!old.isConnected)return;old.replaceWith(ordCard(p))});}
+// Sin requestAnimationFrame (algunas apps/ventanas lo pausan y la tarjeta quedaba congelada): microtarea,
+// que siempre corre. Si durante el reemplazo llega otro cambio (blur → change), se redibuja una vez más.
+const _pend=new Set(),_again=new Set();
+function refreshCard(p){if(_pend.has(p.id)){_again.add(p.id);return}_pend.add(p.id);
+  Promise.resolve().then(()=>{try{const old=document.getElementById("oc-"+p.id);if(old&&old.isConnected){let n;
+      try{n=ordCard(p)}catch(err){diag("ordCard",err,{orden:p.id});n=el("section",{class:"oc",id:"oc-"+p.id},el("div",{class:"state err"},el("b",{text:"No se pudo dibujar esta orden: "}),String(err&&err.message||err)))}
+      old.replaceWith(n)}}
+    catch(err){diag("refreshCard",err,{orden:p.id})}
+    finally{_pend.delete(p.id);if(_again.has(p.id)){_again.delete(p.id);refreshCard(p)}}});}
 async function guardar(p,btn){
   btn.disabled=true;const e=st.edit[p.id]||{};const lineas={};
   Object.keys(e).forEach(k=>{if(k!=="_ref")lineas[k]=e[k]});
@@ -684,6 +691,17 @@ function vMetodo(v){
   d.append(sec("Corrida quincenal",el("p",{text:"El 1 y el 16 de cada mes a las 07:12 (hora de Ecuador) una tarea en la nube vuelve a extraer Odoo, suma el contenido cargado aquí, recalcula el plan, republica esta página y envía el resumen de la quincena por correo. Generado: "+me.generado.replace("T"," ")+"."})));
   v.append(d);
 }
+
+/* ------------------------------------------------ diagnóstico: aviso visible + registro en la base */
+function diag(donde,err,extra){
+  const msg=String(err&&err.message||err||"error");
+  try{let b=document.getElementById("diag");if(!b){b=el("div",{id:"diag",role:"alert",style:"position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:30;background:var(--red-soft);color:var(--red);border:1px solid var(--red);border-radius:6px;padding:10px 12px;font-size:13px"});document.body.append(b)}
+    b.textContent="Error en la página ("+donde+"): "+msg+". Quedó registrado para revisión."}catch(e){}
+  try{if(st.db)st.db.doc("diag/"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({donde,msg:msg.slice(0,500),stack:String(err&&err.stack||"").slice(0,1500),
+    extra:extra||null,ua:navigator.userAgent.slice(0,200),hash:location.hash,en:new Date().toISOString(),por:st.me||""})}catch(e){}
+}
+window.addEventListener("error",ev=>diag("global",ev.error||ev.message));
+window.addEventListener("unhandledrejection",ev=>diag("promesa",ev.reason));
 
 /* ------------------------------------------------ router */
 function render(){
