@@ -88,6 +88,21 @@ pol_ref = sr("purchase.order.line", [("order_id.state", "!=", "cancel"), ("displ
 OUT["po_ref"] = po_ref; OUT["pol_ref"] = pol_ref
 print("po_ref", len(po_ref), "pol_ref", len(pol_ref))
 
+# 3c) Facturas de proveedor con producto (FOB facturado: FacExt de importaciones). Solo lectura.
+fmov = sr("account.move", [("move_type", "=", "in_invoice"), ("state", "!=", "cancel")],
+          ["id", "name", "ref", "partner_id", "invoice_date", "currency_id", "company_id", "state"])
+fmeta = {m["id"]: m for m in fmov}; fids = list(fmeta); fact = []
+for k in range(0, len(fids), 200):
+    for l in kw("account.move.line", "search_read", [[("move_id", "in", fids[k:k+200]), ("product_id", "!=", False)]],
+                {"fields": ["move_id", "product_id", "quantity", "price_unit", "display_type"]}):
+        if l.get("display_type") not in (False, None, "", "product"): continue
+        m = fmeta[m2o(l["move_id"])[0]]
+        fact.append({"pid": m2o(l["product_id"])[0], "precio": l["price_unit"], "qty": l["quantity"],
+                     "moneda": m2o(m["currency_id"])[1], "partner_id": m2o(m["partner_id"])[0],
+                     "proveedor": m2o(m["partner_id"])[1], "fecha": m["invoice_date"], "doc": m["ref"] or m["name"],
+                     "company_id": m2o(m["company_id"])[0]})
+OUT["fact_prov"] = fact; print("lineas factura proveedor", len(fact))
+
 # 4) Maestro de productos involucrados
 pids = set(int(p) for c in stock.values() for p in c) | set(int(p) for c in dem.values() for p in c) \
        | {m2o(l["product_id"])[0] for l in pol if l["product_id"]}

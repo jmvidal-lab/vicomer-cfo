@@ -26,7 +26,43 @@ m2o = lambda v: (v[0], v[1]) if isinstance(v, list) and v else (None, None)
 strip_html = lambda s: re.sub(r"<[^>]+>", " ", s or "").strip()
 
 
+import json as _json
+from pathlib import Path as _Path
+_OVR = _Path(__file__).resolve().parent / "parametros" / "proveedor_sku.json"
+PROVEEDOR_SKU = {k: v for k, v in (_json.loads(_OVR.read_text()) if _OVR.exists() else {}).items() if not k.startswith("_")}
+
+
+# Precio FOB de referencia, en este orden: (1) OC viva (borrador/enviada, nace de la PI); (2) factura de
+# proveedor en USD (FacExt de la importación); (3) documento de Drive (PI / factura comercial / costeo,
+# parametros/fob_referencia.json); (4) OC confirmada, marcada "verificar" porque puede estar registrada al
+# recibir con costo puesto en bodega. Siempre del mismo proveedor: no se mezclan precios entre proveedores.
+_FOBR = _Path(__file__).resolve().parent / "parametros" / "fob_referencia.json"
+FOB_DRIVE = _json.loads(_FOBR.read_text()) if _FOBR.exists() else {}
+_FACT = {}
+
+
+def _init_fact(O):
+    _FACT.clear()
+    for f in O.get("fact_prov", []):
+        if f["moneda"] != "USD" or not f["precio"] or INTERCO.search(f.get("proveedor") or ""): continue
+        k = (f["pid"], f["partner_id"]); cur = _FACT.get(k)
+        if not cur or (f["fecha"] or "") > (cur["fecha"] or ""): _FACT[k] = f
+
+
+def precio_fob(pid, partner_id, h, cod=None):
+    cand = [e for e in h if e[1][0] == partner_id and e[3] == "USD" and e[2]]
+    viva = [e for e in cand if e[5] in ("draft", "sent")]
+    if viva: return round(viva[0][2], 2), viva[0][4]
+    f = _FACT.get((pid, partner_id))
+    if f: return round(f["precio"], 2), "Factura %s (%s)" % (f["doc"], f["fecha"])
+    dr = (FOB_DRIVE.get("por_sku") or {}).get("%s|%s" % (cod, partner_id)) if cod else None
+    if dr: return round(dr["fob_usd"], 2), "Drive: %s (%s)" % (dr["documento"], dr.get("fecha_doc") or "s/f")
+    if cand: return round(cand[0][2], 2), cand[0][4] + " · verificar: OC confirmada, puede incluir costos"
+    return None, None
+
+
 def construir(O, paises_out, odoo_by_norm, hoy, quincena):
+    _init_fact(O)
     prods = {p["id"]: p for p in O["productos"]}
     po = {p["id"]: p for p in O.get("po_ref", [])}
     lines = O.get("pol_ref", [])
@@ -79,6 +115,7 @@ def construir(O, paises_out, odoo_by_norm, hoy, quincena):
             ext = [e for e in todos if not INTERCO.search(e[1][1] or "")]
             local = [e for e in ext if any(e is z for z in hist.get((cid, pid), []))]
             partner_id = (local or ext)[0][1][0] if (local or ext) else DEFAULT_PARTNER.get(x["prov"])
+            if x["k"] in PROVEEDOR_SKU: partner_id = int(PROVEEDOR_SKU[x["k"]])     # confirmado por el GG
             if not partner_id: continue
             g[partner_id].append((x, pid, ext))
         for partner_id, xs in g.items():
@@ -88,11 +125,7 @@ def construir(O, paises_out, odoo_by_norm, hoy, quincena):
             for x, pid, h in xs:
                 # FOB: primero OC vivas (nacen de la PI); una OC confirmada puede estar registrada al recibir
                 # con costo puesto en bodega, así que su precio sale marcado para verificar.
-                cand = [e for e in h if e[1][0] == partner_id and e[3] == "USD" and e[2]]
-                viva = [e for e in cand if e[5] in ("draft", "sent")]
-                e0 = (viva or cand or [None])[0]
-                precio = round(e0[2], 2) if e0 else None
-                fuente = (e0[4] + ("" if viva else " · verificar: OC confirmada, puede incluir costos")) if e0 else None
+                precio, fuente = precio_fob(pid, partner_id, h, x["k"])
                 p = prods.get(pid, {})
                 rebal = (x.get("rebal") or {}).get("uds", 0)
                 lineas.append({"k": x["k"], "cod": x["cod"], "product_id": pid,
