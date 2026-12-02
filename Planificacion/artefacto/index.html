@@ -292,13 +292,16 @@ function ordLines(p){
   const base=p.lineas.map(l=>{const o=e[l.product_id]||{};const qty=o.qty!=null?o.qty:(st.pol==="8m"?l.qty_8m:l.qty_est);const precio=o.precio!=null?o.precio:l.precio;
     return {...l,qty,precio,incluir:o.incluir!=null?o.incluir:qty>0}});
   // Líneas agregadas a mano: producto del catálogo de Odoo o nota (producto sin ficha)
-  const items=Object.fromEntries(((st.P.paises[p.pais]||{}).items||[]).map(x=>[String(x.pid),x]));
-  const extra=(e._extra||[]).map((x,i)=>{const it=x.product_id?items[String(x.product_id)]:null;
+  const extra=(e._extra||[]).map((x,i)=>{const it=x.product_id?catInfo(x.product_id,p.pais):null;
     return {agregado:true,idx:i,nota:!!x.nota,product_id:x.product_id||null,key:"x"+i,cod:x.cod,descripcion:x.desc||x.texto||x.cod,texto:x.texto||"",
       qty:Number(x.qty)||0,precio:x.precio!=null?Number(x.precio):null,incluir:x.incluir!==false,precio_fuente:x.fuente||null,
-      stock:it?it.stock:null,transito:it?it.transito:null,base:it?it.base:null,clase:it?it.clase:null,urg:"agregado",dias_limite:null,qty_est:0,qty_8m:0,rebal:0,en_borrador:[]}});
+      stock:it?it.stock:null,transito:it?it.transito:null,eta:it?it.eta:null,base:it?it.base:null,d12:it?it.d12:null,clase:it?it.clase:null,
+      urg_plan:it?it.urg:null,politica:it?it.politica:null,cob_d:it?it.cob_d:null,gap:it?it.sin_stock_antes_eta_d:0,otros:it?it.stock_otros_u:0,
+      urg:"agregado",dias_limite:null,qty_est:it?it.qty||0:0,qty_8m:it?it.qty_8m||0:0,rebal:it&&it.rebal?it.rebal.uds:0,en_borrador:[]}});
   return base.concat(extra);
 }
+const _catById=()=>st._cat||(st._cat=Object.fromEntries((st.P.catalogo_compra||[]).map(c=>[String(c.id),c])));
+function catInfo(pid,pais){const c=_catById()[String(pid)];return c&&c.info?c.info[pais]||null:null}
 function catFind(q,partnerId){
   q=String(q||"").trim().toLowerCase();if(q.length<2)return [];
   const nq=q.replace(/[\s\-_.]/g,"");
@@ -346,11 +349,14 @@ function ordCard(p){
     tb.append(el("tr",{class:l.incluir?"":"off"},el("td",{},cb),
       el("td",{class:"sku"},el("b",{text:l.cod}),el("span",{text:l.descripcion,title:l.descripcion})),
       el("td",{},l.agregado?el("div",{style:"display:flex;gap:6px;align-items:center;flex-wrap:wrap"},el("span",{class:"chip "+(l.nota?"amber":"violet"),title:l.nota?"Producto sin ficha en Odoo: va como nota en la OC":"Agregado a mano",text:l.nota?"nuevo · nota":"agregado"}),
+          !l.nota&&l.urg_plan?el("span",{class:"chip "+(/atrasada|esta quincena/.test(l.urg_plan)?"red":l.urg_plan==="próxima quincena"?"amber":l.urg_plan==="cubierto"?"green":""),title:(l.politica||"")+(l.clase?" · clase "+l.clase:"")+(l.cob_d!=null?" · cobertura "+n0(l.cob_d)+" d":""),text:l.urg_plan+(l.clase?" · "+l.clase:"")}):null,
           locked?null:el("button",{class:"x",type:"button","aria-label":"Quitar "+l.cod,style:"border:1px solid var(--line);background:none;border-radius:4px;color:var(--muted);cursor:pointer;padding:0 6px",onclick:()=>{e._extra.splice(l.idx,1);st.dirty[p.id]=true;refreshCard(p)},text:"Quitar"})):
         el("span",{class:"chip "+(l.urg==="próxima quincena"?"amber":"red"),text:l.dias_limite!=null&&l.dias_limite<0?"hace "+(-l.dias_limite)+" d":l.urg})),
-      el("td",{class:"r num",text:l.stock==null?"—":n0(l.stock)+" / "+n0(l.transito)}),
+      el("td",{class:"r num"},el("span",{text:l.stock==null?"—":n0(l.stock)+" / "+n0(l.transito)}),
+        l.agregado&&l.eta?el("div",{class:"mono",style:"font-size:10.5px;color:"+(l.gap>0?"var(--red)":"var(--muted)"),text:"llega "+fdate(l.eta)+(l.gap>0?" · "+l.gap+" d sin stock":"")}):null,
+        l.agregado&&l.otros?el("div",{class:"mono",style:"font-size:10.5px;color:var(--muted)",title:"Stock fuera de tipo A (no cuenta)",text:"+"+n0(l.otros)+" no A"}):null),
       el("td",{class:"r num",text:l.base==null?"—":n0(l.base,1)}),
-      el("td",{class:"r num"},el("span",{text:l.agregado?"—":n0(st.pol==="8m"?l.qty_8m:l.qty_est)}),l.rebal?el("div",{},el("span",{class:"chip violet",text:"−"+l.rebal+" traslado"})):null,(l.en_borrador||[]).length?el("div",{},el("span",{class:"chip amber",title:"Ya incluido en OC abierta",text:"ya en "+l.en_borrador.join(", ")})):null),
+      el("td",{class:"r num"},el("span",{text:l.nota?"—":n0(st.pol==="8m"?l.qty_8m:l.qty_est)}),l.rebal?el("div",{},el("span",{class:"chip violet",text:"−"+l.rebal+" traslado"})):null,(l.en_borrador||[]).length?el("div",{},el("span",{class:"chip amber",title:"Ya incluido en OC abierta",text:"ya en "+l.en_borrador.join(", ")})):null),
       el("td",{class:"r"},qIn),
       el("td",{class:"r"},pIn,l.precio_fuente&&/verificar/.test(l.precio_fuente)?el("div",{class:"mono",style:"font-size:10.5px;color:var(--amber)",text:"verificar"}):null),
       el("td",{class:"r num",text:l.incluir&&l.precio>0?money(l.qty*l.precio,m):"—"})))});
@@ -390,12 +396,14 @@ function addPanel(p){
   const ya=new Set(ordLines(p).filter(l=>l.product_id).map(l=>String(l.product_id)));
   const pick=c=>{const pr=c.precios[String(p.partner_id)];
     if(ya.has(String(c.id))){msg.className="msg err";msg.textContent=c.cod+" ya está en esta orden: ajusta su cantidad en la tabla.";return}
-    (e._extra=e._extra||[]).push({product_id:c.id,cod:c.cod,desc:c.desc,qty:1,precio:pr?pr.p:null,fuente:pr?"Último precio "+pr.oc:null,incluir:true});
+    const inf=(c.info||{})[p.pais]||{};const sug=st.pol==="8m"?inf.qty_8m:inf.qty;
+    (e._extra=e._extra||[]).push({product_id:c.id,cod:c.cod,desc:c.desc,qty:sug>0?sug:1,precio:pr?pr.p:null,fuente:pr?"Último precio "+pr.oc:null,incluir:true});
     st.dirty[p.id]=true;st.saveMsg[p.id]=null;refreshCard(p);
     requestAnimationFrame(()=>{const inp=document.getElementById("q-"+p.id+"-x"+(e._extra.length-1));if(inp){inp.focus();inp.select()}});};
   const draw=()=>{res.replaceChildren();msg.textContent="";const r=catFind(q.value,p.partner_id);
     r.forEach(c=>{const pr=c.precios[String(p.partner_id)];res.append(el("button",{type:"button",class:"chip blue",style:"text-align:left;border:0;cursor:pointer;padding:5px 8px;font-size:12.5px;white-space:normal",onclick:()=>pick(c)},
-      el("b",{text:c.cod+" "}),c.nombre+(pr?" · último "+money(pr.p,"USD")+" ("+pr.oc+")":" · sin precio de este proveedor")+(ya.has(String(c.id))?" · ya en la orden":"")))});
+      el("b",{text:c.cod+" "}),c.nombre+(pr?" · último "+money(pr.p,"USD")+" ("+pr.oc+")":" · sin precio de este proveedor")+(ya.has(String(c.id))?" · ya en la orden":""),
+      (()=>{const i=(c.info||{})[p.pais];return i?el("span",{class:"mono",style:"display:block;font-size:11px;color:var(--muted)",text:"stock "+n0(i.stock)+" · tránsito "+n0(i.transito)+(i.eta?" (llega "+fdate(i.eta)+")":"")+" · venta "+n0(i.base,1)+"/mes"+(i.clase?" · "+i.clase:"")+" · "+i.urg+((st.pol==="8m"?i.qty_8m:i.qty)>0?" · sugerido "+n0(st.pol==="8m"?i.qty_8m:i.qty):"")}):null})()))});
     if(q.value.trim().length>=2&&!r.length)res.append(el("span",{class:"muted",style:"font-size:12.5px",text:"No está en el catálogo de Odoo. Agrégalo abajo como producto nuevo."}));};
   q.addEventListener("input",draw);
   // producto sin ficha en Odoo → nota

@@ -526,6 +526,25 @@ for pais in ("EC", "CO", "CR"):
     hist[pais] = [{"m": m, "v": round(c[m], 2), "u": round(cu[m], 1)} for m in sorted(c)]
 
 import dp_propuestas
+# Catálogo comprable con la foto de planificación por país, para que una línea agregada a mano en una orden
+# muestre lo mismo que una sugerida. Sin historial de venta: stock y tránsito reales, venta 0.
+CATALOGO = dp_propuestas.catalogo(O)
+_idx_items = {p: {x["k"]: x for x in b["items"]} for p, b in paises_out.items()}
+for c in CATALOGO:
+    k = canon(c["cod"])[0][0]; c["info"] = {}
+    for pais in ("EC", "CO"):
+        x = _idx_items[pais].get(k)
+        if x:
+            c["info"][pais] = {f: x.get(f) for f in ("stock", "transito", "eta", "base", "d12", "d3", "clase", "qty", "qty_8m",
+                                                     "urg", "politica", "salud", "cob_d", "sin_stock_antes_eta_d", "stock_otros_u",
+                                                     "rop", "lt", "rebal")}
+        else:
+            s_ = stock[pais].get(k, {"q": 0, "res": 0, "otros": {}}); tr = transito[pais].get(k, [])
+            etas = sorted(t["eta"] for t in tr if t.get("eta"))
+            c["info"][pais] = {"stock": round(s_["q"], 1), "transito": round(sum(t["uds"] for t in tr), 1),
+                               "eta": etas[0] if etas else None, "base": 0, "d12": 0, "d3": 0, "clase": None, "qty": 0,
+                               "qty_8m": 0, "urg": "sin historial", "politica": "sin historial de venta",
+                               "stock_otros_u": round(sum(s_.get("otros", {}).values()), 1)}
 PROPUESTAS = dp_propuestas.construir(O, paises_out, {k: v for k, v in ODOO_BY_NORM.items()}, HOY, QUINCENAS[0])
 
 out = {"meta": {"generado": datetime.datetime.now().isoformat(timespec="minutes"), "hoy": HOY.isoformat(),
@@ -543,7 +562,7 @@ out = {"meta": {"generado": datetime.datetime.now().isoformat(timespec="minutes"
                 "imports_drive": DRV.get("imports", [])},
        "paises": paises_out, "pipeline": pipe, "hist": hist, "rebal": rebal, "consol": consol,
        "sin_detalle": SIN_DETALLE, "transito_registro": TR_REG,
-       "propuestas": PROPUESTAS, "catalogo_compra": dp_propuestas.catalogo(O), "control": {"corte": CTRL_META, "lineas": CTRL, "ops_sin_detalle": CTRL_SIN, "consistencia": CONSIST}}
+       "propuestas": PROPUESTAS, "catalogo_compra": CATALOGO, "control": {"corte": CTRL_META, "lineas": CTRL, "ops_sin_detalle": CTRL_SIN, "consistencia": CONSIST}}
 (D / "plan.json").write_text(json.dumps(out, ensure_ascii=False, default=str))
 for pais, b in paises_out.items():
     it = b["items"]
