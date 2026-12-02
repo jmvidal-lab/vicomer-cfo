@@ -291,7 +291,8 @@ const borKey=p=>p.pais+"-"+p.partner_id;      // el borrador guardado sobrevive 
 // guardan una referencia del render: la sincronización con la base puede haber reemplazado el objeto.
 function edOf(p){if(!st.edit[p.id])ordLines(p);return st.edit[p.id]}
 function ordLines(p){
-  if(!st.edit[p.id]){const sv=st.bor[borKey(p)];st.edit[p.id]=sv?Object.assign({},sv.lineas||{},{_ref:sv.ref||""}):{};}
+  // La base entrega documentos congelados (solo lectura): copia profunda antes de editar
+  if(!st.edit[p.id]){const sv=st.bor[borKey(p)];st.edit[p.id]=sv?Object.assign(JSON.parse(JSON.stringify(sv.lineas||{})),{_ref:sv.ref||""}):{};}
   const e=st.edit[p.id];
   const base=p.lineas.map(l=>{const o=e[l.product_id]||{};const qty=o.qty!=null?o.qty:(st.pol==="8m"?l.qty_8m:l.qty_est);const precio=o.precio!=null?o.precio:l.precio;
     return {...l,qty,precio,incluir:o.incluir!=null?o.incluir:qty>0}});
