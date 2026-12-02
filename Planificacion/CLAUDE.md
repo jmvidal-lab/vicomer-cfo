@@ -46,8 +46,9 @@ y `files={"plan.json": "data/dp/plan.json"}`. No pasar `capabilities` (se conser
   embarque→levante del proveedor. Colombia +10 d (supuesto declarado). Insumos en
   `parametros/drive_snapshot.json` (leído de Drive el 2026-11-30); si se actualiza en Drive, regenerarlo.
 - Dos políticas en pantalla: estadística (LT + 15 d + SS) y plan Thor (8 meses). No mezclarlas.
-- Tránsito: (1) OC abiertas de Odoo, (2) Control compartido (certificado de origen > PI final > OC >
-  descripción; ETA de la operación, o zarpe + 45 d, o la fecha de llegada de la OC), (3) carga manual en
+- Tránsito: (1) OC abiertas de Odoo, (2) Control compartido: primero sus líneas estructuradas (`prod`,
+  por proveedor factura > PI final > PI > OC); si no hay, el texto (certificado de origen > PI final > OC >
+  descripción). Lo "entregado sin recepción en Odoo" también cuenta; ETA de la operación, o zarpe + 45 d, o la fecha de llegada de la OC), (3) carga manual en
   el asistente. Lo que Odoo ya tiene con las mismas unidades no se duplica. Reparto por país sin definir
   no suma. Inconsistencias entre registros (IMPO duplicada, IMPO que no existe en el registro) se muestran.
 - El tránsito sin detalle por SKU no se inventa: se lista como "sin contenido" hasta que Logística lo cargue.

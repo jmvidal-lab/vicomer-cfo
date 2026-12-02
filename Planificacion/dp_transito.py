@@ -26,10 +26,35 @@ OUT = ROOT / "data" / "dp" / "control_impo_compartido.json"
 norm = lambda s: re.sub(r"[\s\-_\.]", "", (s or "").upper())
 
 # Alias de documentos de proveedor → código de Odoo (versión LP / nombre de fábrica)
-ALIAS_DOC = {"HRT4806ULP": "HRT4806UM1", "HRT3606ULP": "HRT3618UM1",  # confirmado por GG 2026-12-01: mismo rangetop 36" (P00014)
+ALIAS_DOC = {"TRG3601LPTM": "TRG3601", "HRT4806ULP": "HRT4806UM1", "HRT3606ULP": "HRT3618UM1",  # confirmado por GG 2026-12-01: mismo rangetop 36" (P00014)
              "HRT3618ULP": "HRT3618UM1", "TRG3601LP": "TRG3601",
              "TMO24": "TMO24H", "M970": "H9", "HIO16": "HIO16", "TMO30": "TMO30H", "RSG36BLP": "RSG36B"}
 CERRADA = re.compile(r"^(Entregada|Cerrada|Planificaci|Reclamo)", re.I)
+# Entregada físicamente pero sin recepción en Odoo: la mercadería existe y no está en ningún stock → cuenta
+SIN_RECEPCION = re.compile(r"(falta registrar[^.]*recepci|no hay recepci[oó]n en Odoo|sin recepci[oó]n en Odoo)", re.I)
+# Líneas estructuradas del Control ("prod"): mejor documento por proveedor
+PRIO_DOC = {"factura": 0, "pi final": 1, "pi": 2, "oc": 3}
+
+
+def _prod_lineas(docs, catalogo):
+    """docs = d["prod"][op]. Por proveedor, el documento de mayor jerarquía; devuelve [(k, uds, code, en_cat)], fuente."""
+    porprov = {}
+    for doc in docs:
+        r = PRIO_DOC.get(str(doc.get("estado", "")).strip().lower(), 9)
+        if doc.get("prov") not in porprov or r < porprov[doc["prov"]][0]: porprov[doc.get("prov")] = (r, doc)
+    out, fuentes = [], []
+    for r, doc in porprov.values():
+        n = 0
+        for ln in doc.get("lines") or []:
+            code, qty = (ln[0] or "").strip(), ln[2]
+            if not code or not qty or float(qty) <= 0: continue
+            m = re.search(r"\(([^)]+)\)", code)                     # "M970 (H9)" → H9
+            cands = [norm(m.group(1))] if m else []
+            cands += [norm(x) for x in re.split(r"[ /]", code) if x]
+            k = next((norm(ALIAS_DOC.get(c, c)) for c in cands if norm(ALIAS_DOC.get(c, c)) in catalogo), norm(ALIAS_DOC.get(cands[-1] if m else norm(code), norm(code))))
+            out.append((k, int(round(float(qty))), code, k in catalogo)); n += 1
+        if n: fuentes.append("%s · %s" % (doc.get("prov"), doc.get("doc")))
+    return out, " + ".join(fuentes)
 # código + separador obligatorio (espacio y/o "x") + cantidad; así "MK04SS304" no se parte en "MK04SS30 4"
 TOK = re.compile(r"\b([A-Z][A-Z0-9][A-Z0-9\-/]{0,18})(?:\s+x?\s*|x)(\d{1,4})\b(?![\.,]\d)(?!\s*(?:%|kg|cbm|CBM|ctns|d[ií]as|u\)))")
 TOK_REV = re.compile(r"(?:\+|agrega)\s*(\d{1,4})\s+([A-Z][A-Z0-9\-]{2,18})\b")
@@ -79,7 +104,9 @@ def lineas(catalogo, d=None):
     res = []
     for o in d.get("ops", []):
         est = o.get("Estado") or ""
-        if CERRADA.match(est): continue
+        prod_docs = (d.get("prod") or {}).get(o["ID"]) or []
+        if CERRADA.match(est) and not (SIN_RECEPCION.search(est) or any(SIN_RECEPCION.search(x.get("nota") or "") for x in prod_docs)):
+            continue
         op = o["ID"]; pais_txt = o.get("País / Importador") or ""
         eta = (o.get("ETA") or "")[:10] or None; etd = (o.get("ETD / Carga") or "")[:10] or None
         eta_src = "operación"
@@ -91,17 +118,20 @@ def lineas(catalogo, d=None):
                lambda r: r[1].lower().startswith("orden de compra"),
                lambda r: r[1].lower().startswith("pi ")]
         elegido, fuente = [], None
-        for f in pri:
+        if prod_docs:                                    # fuente estructurada del Control: manda sobre el texto
+            elegido, fuente = _prod_lineas(prod_docs, catalogo)
+            if elegido: fuente = "Control (líneas) · " + fuente
+        for f in ([] if elegido else pri):
             for r in reversed(docs):
                 if f(r):
                     p = [x for x in _parse(str(r[4]), catalogo) if x[3] or len(x[0]) >= 5]
                     if p: elegido, fuente = p, "%s %s (%s)" % (r[1], r[2], r[3]); break
             if elegido: break
-        prod = _parse(o.get("Productos / marca") or "", catalogo)
+        prod = [] if prod_docs and elegido else _parse(o.get("Productos / marca") or "", catalogo)
         ya = {x[0] for x in elegido}
         extra = [x for x in prod if x[0] not in ya]          # p. ej. las 70 H9 de Hawk que no están en la OC de Hicon
         if extra: elegido += extra; fuente = (fuente + " + Productos / marca") if fuente else "Productos / marca"
-        for r in docs:                                   # ampliaciones de orden se suman (una vez por SKU)
+        for r in ([] if prod_docs and elegido else docs):   # ampliaciones de orden se suman (una vez por SKU)
             if r[1].lower().startswith("ampliaci"):
                 vistos = set()
                 for x in _parse(str(r[2]) + " " + str(r[4]), catalogo, rev=True):

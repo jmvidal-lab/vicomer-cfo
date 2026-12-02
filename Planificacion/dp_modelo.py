@@ -209,9 +209,11 @@ import dp_transito
 IMPO_NUM = lambda t, pais: ["%s-%03d" % ("CO" if re.search(r"IMPO\s*CO", t or "", re.I) else "CR" if re.search(r"\bCR\b", t or "") else "EC", int(n))
                             for n in re.findall(r"IMPO\s*(?:CO\s*)?0*(\d{1,3})", t or "")]
 CTRL, CTRL_META = dp_transito.lineas(set(ODOO_BY_NORM) | {norm(v) for v in ALIAS.values()})
-ctrl_impos, ctrl_ops_sin = set(), []
+ctrl_impos, ctrl_ops_sin, ctrl_con_sku = set(), [], set()
 for l in CTRL:
-    for i in IMPO_NUM(l.get("impo"), l.get("pais") or "EC"): ctrl_impos.add(i)
+    for i in IMPO_NUM(l.get("impo"), l.get("pais") or "EC"):
+        ctrl_impos.add(i)
+        if l["sku"] and l["en_catalogo"] and l["pais"] and l["uds"]: ctrl_con_sku.add(i)
     if not l["sku"] or not l["pais"] or not l["en_catalogo"] or not l["uds"]:
         continue
     k = canon(l["sku"])[0][0]
@@ -234,11 +236,11 @@ TR_REG = json.loads((D / "transito_registro.json").read_text()) if (D / "transit
 for f in sorted((D / "contenido").glob("*.json")) if (D / "contenido").exists() else []:
     c = json.loads(f.read_text()); c = c.get("data", c)          # ArtifactData out_dir guarda el documento
     TR_REG.append({"impo": c.get("impo"), "sku": c.get("sku"), "uds": c.get("uds"), "eta": c.get("eta"), "fuente": "asistente"})
-con_detalle = set(ctrl_impos)
+con_detalle = set(ctrl_con_sku)
 for r in TR_REG:
     imp = ABIERTAS.get(r.get("impo"))
     if not imp or not r.get("sku") or not r.get("uds"): continue      # impo cerrada/recibida: ya está en stock
-    if r["impo"] in ctrl_impos: continue                            # el Control compartido ya la detalla
+    if r["impo"] in ctrl_con_sku: continue                          # el Control compartido ya la detalla por SKU
     con_detalle.add(r["impo"])
     k = canon(r["sku"])[0][0]
     transito[imp.get("pais")][k].append({"oc": r["impo"], "prov": imp.get("proveedor") or "", "uds": float(r["uds"]),
