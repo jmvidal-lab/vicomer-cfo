@@ -88,7 +88,7 @@ def procesar(doc_id, d):
         q = float(n.get("qty") or 0); pr = float(n.get("precio") or 0)
         if not txt or q <= 0: errs.append("nota sin texto o sin cantidad"); continue
         total += q * pr
-        ol.append((0, 0, {"display_type": "line_note",
+        ol.append((0, 0, {"display_type": "line_note", "product_qty": 0,   # Odoo exige cantidad aun en notas
                           "name": "PRODUCTO SIN FICHA EN ODOO — crear la ficha y reemplazar esta nota antes de confirmar: "
                                   "%s · %s uds · FOB %.2f · subtotal %.2f" % (txt, int(q), pr, q * pr)}))
     if errs: return {"estado": "error", "error": "; ".join(errs)}
