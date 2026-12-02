@@ -394,7 +394,7 @@ function ordCard(p){
 function addPanel(p){
   const box=el("div",{class:"addp",style:"display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:6px;padding:10px 12px"});
   box.append(el("b",{style:"font-size:13px",text:"Agregar producto a esta orden"}));
-  const q=el("input",{type:"search",id:"add-q-"+p.id,placeholder:"Código o nombre (mín. 2 letras)",style:"flex:1 1 240px",autocomplete:"off"});
+  const q=el("input",{type:"search",id:"add-q-"+p.id,placeholder:"Código o nombre · Enter agrega la coincidencia exacta",enterkeyhint:"done",style:"flex:1 1 240px",autocomplete:"off"});
   const res=el("div",{style:"display:flex;flex-direction:column;gap:4px"});
   const msg=el("span",{class:"msg"});
   const irA=(key,txt)=>{st.flash={id:p.id,key:String(key),txt};refreshCard(p);
@@ -417,6 +417,11 @@ function addPanel(p){
       bt.addEventListener("pointerdown",ev=>ev.preventDefault());res.append(bt)});
     if(q.value.trim().length>=2&&!r.length)res.append(el("span",{class:"muted",style:"font-size:12.5px",text:"No está en el catálogo de Odoo. Agrégalo abajo como producto nuevo."}));};
   q.addEventListener("input",draw);
+  // Enter (o "Ir/Buscar" del teclado del celular) agrega la coincidencia exacta del código, o la primera de la lista
+  q.addEventListener("keydown",ev=>{if(ev.key!=="Enter")return;ev.preventDefault();
+    const r=catFind(q.value,p.partner_id);if(!r.length){msg.className="msg err";msg.textContent="No hay coincidencias en el catálogo de Odoo: agrégalo abajo como producto nuevo.";return}
+    const nq=q.value.trim().toUpperCase().replace(/[\s\-_.]/g,"");
+    pick(r.find(c=>c.cod.toUpperCase().replace(/[\s\-_.]/g,"")===nq)||r[0]);});
   if(st.flash&&st.flash.id===p.id&&st.flash.txt){msg.className="msg ok";msg.textContent=st.flash.txt}
   // producto sin ficha en Odoo → nota
   const nc=el("input",{type:"text",id:"nn-c-"+p.id,placeholder:"Código y descripción del producto nuevo",style:"flex:2 1 260px"});
