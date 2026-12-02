@@ -1,0 +1,879 @@
+{
+ "_nota": "FOB USD por SKU|proveedor leído de Drive (solo lectura). Documento de proveedor más reciente; costeo solo como respaldo y marcado.",
+ "generado": "2026-12-02",
+ "notas_lectura": [
+  "Fuente: Google Drive (solo lectura). Precios FOB USD por unidad tal como aparecen en PI/factura comercial/OC/costeo. No se promedió ni estimó nada.",
+  "Proveedores de IG1500, IG500P e IG35 = SNOOKER (Shanghai ChuangLi Refrigeration, lewis@snooker.tm), segun correccion del usuario. El maestro de importaciones a veces los atribuye a Hicon (facturas consolidadas); se registran como SNOOKER.",
+  "IGWD: la PI Hicon H26ECVITT002 lista el modelo HZBY-15A (ice maker with water cooler) a $116; el costeo IMPO 047 asigna ese renglon al codigo IGWD.",
+  "IGR500 de Chuangli (CL-MC20260525-02, $587.50) es un refrigerador comercial, no la maquina de hielo IG500P.",
+  "HRG4808ULP: 2026 solo aparece como HRG4808U ($1,520, HXM0353 y HXM0363); 2024 HXM0236 HRG4808ULP $1,570 (maestro). Pedidos_Ajustados H2-2026 lo marca discontinuado.",
+  "Pedidos_Ajustados_Thor_H2_2026_por_Pais.xlsx tiene columna 'FOB unit ($)' con valores muy superiores a las PIs (ej. TRF3601FD $2,900 vs $1,152; TIM1501 $700 vs $587) y el propio archivo los marca como estimados: NO se usaron.",
+  "MAESTRO_IMPORTACIONES_VICOMER.xlsx (generado 2026-07-01) consolida costeos con FOB unit por impo; se registraron sus filas de SKUs prioritarios como tipo 'costeo'. Excluidas: impo 007 (proveedor Auplex kamado, etiqueta IG-35 erronea) y 040 (traslado intercompany VINTRAL, no FOB proveedor). Filas Costa Rica HXM0325 sin FOB unitario.",
+  "HXM0390 (Panama/Costa Rica) es EXW, no FOB.",
+  "PO#HXM0397 commercial invoice (VINTRAL, oct-2026) trae precios menores que las PIs anteriores para TEW30ES/TMO30H/TRH3606: puede ser valor declarado de embarque; cruzar con PI.",
+  "No revisados por tiempo/formato: NEW ORDER IGLACE IMPO 046.xls (16 MB), xls INV&PL de HXM0333/0346/0350/0362/0381, COSTEO_IMPORTACIONES VICOMER 2024, CALCULO COSTO PROMEDIO VINTRAL 2026, ANALISIS DE PEDIDOS NUEVOS, REUNION IMPORTACIONES.",
+  "Excluidas del maestro: 007 iG-35"
+ ],
+ "por_sku": {
+  "BC46R|6613": {
+   "sku": "BC46R",
+   "partner_id": 6613,
+   "fob_usd": 56.0,
+   "fecha_doc": "2026-06-30",
+   "documento": "CI#H26ECVITT003.pdf",
+   "tipo": "factura comercial",
+   "sku_doc": "BC-46R",
+   "drive_id": "1jDmv6YJ0EvZM3S2vbXeUbFBNz1IScvfh"
+  },
+  "BC90R|6613": {
+   "sku": "BC90R",
+   "partner_id": 6613,
+   "fob_usd": 72.0,
+   "fecha_doc": "2026-06-30",
+   "documento": "CI#H26ECVITT003.pdf",
+   "tipo": "factura comercial",
+   "sku_doc": "BC-90R",
+   "drive_id": "1jDmv6YJ0EvZM3S2vbXeUbFBNz1IScvfh"
+  },
+  "CKARG36RSG|525": {
+   "sku": "CKARG36RSG",
+   "partner_id": 525,
+   "fob_usd": 109.0,
+   "fecha_doc": "2026-06-22",
+   "documento": "HXM0380 - Ecuador.pdf",
+   "tipo": "PI",
+   "sku_doc": "CKA-RG36-RSG",
+   "drive_id": "1K2Bo6Vpy9GrXNmzjoH-swNqmrgzyf5-p"
+  },
+  "H7|6695": {
+   "sku": "H7",
+   "partner_id": 6695,
+   "fob_usd": 175.0,
+   "fecha_doc": "2026-10-07",
+   "documento": "PI20261007 - EC.pdf",
+   "tipo": "PI",
+   "sku_doc": "H7",
+   "drive_id": "1tubnkKn4aAHfvI49h6PrMWsEb0SfqSCz"
+  },
+  "H9|6695": {
+   "sku": "H9",
+   "partner_id": 6695,
+   "fob_usd": 305.0,
+   "fecha_doc": "2026-05-20",
+   "documento": "PI20260520-EC HAWK.pdf",
+   "tipo": "PI",
+   "sku_doc": "M970",
+   "drive_id": "1_CAMLibnkG_8h_l32tsyX0kMNSv0TeC9"
+  },
+  "HDW2401SS|525": {
+   "sku": "HDW2401SS",
+   "partner_id": 525,
+   "fob_usd": 301.0,
+   "fecha_doc": "2026-04-14",
+   "documento": "HXM0362-1 - Ecuador.pdf",
+   "tipo": "PI",
+   "sku_doc": "HDW2401SS",
+   "drive_id": "1hYta4-CSZ8bHkhVmH-SpqYiTj9b_-1Pz"
+  },
+  "HGG3605FCT|525": {
+   "sku": "HGG3605FCT",
+   "partner_id": 525,
+   "fob_usd": 299.0,
+   "fecha_doc": "2026-06-22",
+   "documento": "HXM0380 - Ecuador.pdf",
+   "tipo": "PI",
+   "sku_doc": "HGG3605F-CT",
+   "drive_id": "1K2Bo6Vpy9GrXNmzjoH-swNqmrgzyf5-p"
+  },
+  "HGG3605FG|525": {
+   "sku": "HGG3605FG",
+   "partner_id": 525,
+   "fob_usd": 715.0,
+   "fecha_doc": "2026-10-29",
+   "documento": "HXM0381 - Colombia (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "HGG3605F-G",
+   "drive_id": "1NXWJr0knp7D8F8CHzrXZq3ilfS01xJhs"
+  },
+  "HGG3605G|525": {
+   "sku": "HGG3605G",
+   "partner_id": 525,
+   "fob_usd": 715.0,
+   "fecha_doc": "2026-03-16",
+   "documento": "HXM0366 - Colombia.pdf",
+   "tipo": "PI",
+   "sku_doc": "HGG3605-G",
+   "drive_id": "1F5nY5DCwi-HqWWncO0MdLcM5QLLzrRiS"
+  },
+  "HGG6006S1|525": {
+   "sku": "HGG6006S1",
+   "partner_id": 525,
+   "fob_usd": 535.0,
+   "fecha_doc": "2026-10-29",
+   "documento": "HXM0381 - Colombia (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "HGG6006S-1",
+   "drive_id": "1NXWJr0knp7D8F8CHzrXZq3ilfS01xJhs"
+  },
+  "HGG6006S|525": {
+   "sku": "HGG6006S",
+   "partner_id": 525,
+   "fob_usd": 742.0,
+   "fecha_doc": "2026-10-29",
+   "documento": "HXM0381 - Colombia (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "HGG6006S",
+   "drive_id": "1NXWJr0knp7D8F8CHzrXZq3ilfS01xJhs"
+  },
+  "HRG4808ULP|525": {
+   "sku": "HRG4808ULP",
+   "partner_id": 525,
+   "fob_usd": 1520.0,
+   "fecha_doc": "2026-02-05",
+   "documento": "HXM0363 - Colombia.pdf",
+   "tipo": "PI",
+   "sku_doc": "HRG4808U",
+   "drive_id": "1KyQDyYlnTrY3sKKDKaWkLKQwxmRLKWOZ"
+  },
+  "HRH3607|525": {
+   "sku": "HRH3607",
+   "partner_id": 525,
+   "fob_usd": 183.0,
+   "fecha_doc": "2026-04-14",
+   "documento": "HXM0362-1 - Ecuador.pdf",
+   "tipo": "PI",
+   "sku_doc": "HRH3607",
+   "drive_id": "1hYta4-CSZ8bHkhVmH-SpqYiTj9b_-1Pz"
+  },
+  "HRT3606UM1|525": {
+   "sku": "HRT3606UM1",
+   "partner_id": 525,
+   "fob_usd": 334.0,
+   "fecha_doc": "2026-02-05",
+   "documento": "HXM0363 - Colombia.pdf",
+   "tipo": "PI",
+   "sku_doc": "HRT3606U-M1",
+   "drive_id": "1KyQDyYlnTrY3sKKDKaWkLKQwxmRLKWOZ"
+  },
+  "HRT3618UM1|525": {
+   "sku": "HRT3618UM1",
+   "partner_id": 525,
+   "fob_usd": 358.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "HRT3606U-LP",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "HRT4806UM1|525": {
+   "sku": "HRT4806UM1",
+   "partner_id": 525,
+   "fob_usd": 617.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "HRT4806U-LP",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "HZB15DN|6613": {
+   "sku": "HZB15DN",
+   "partner_id": 6613,
+   "fob_usd": 105.0,
+   "fecha_doc": "2026-03-28",
+   "documento": "CI#H26ECVITT002_1.pdf",
+   "tipo": "PI",
+   "sku_doc": "HZB-15DN",
+   "drive_id": "1KeY5qd0Qzt6MTIPrOe7e1_OCVmRIe1Hb"
+  },
+  "IG1000|6694": {
+   "sku": "IG1000",
+   "partner_id": 6694,
+   "fob_usd": 1660.0,
+   "fecha_doc": "2025-03-21",
+   "documento": "ORDEN DE COMPRA IMP 031 SNOOKER.xlsx",
+   "tipo": "OC",
+   "sku_doc": "iG-1000",
+   "drive_id": "1aeOsLCFNN_L558aXmHiIIBAfe9TB-3AF"
+  },
+  "IG10|6613": {
+   "sku": "IG10",
+   "partner_id": 6613,
+   "fob_usd": 31.0,
+   "fecha_doc": "2026-02-28",
+   "documento": "CI#H26ECVITT001.pdf",
+   "tipo": "factura comercial",
+   "sku_doc": "IG10",
+   "drive_id": "1PC7bLAXj9erhJIs67bkta81RqcSNA2Jw"
+  },
+  "IG1500|6694": {
+   "sku": "IG1500",
+   "partner_id": 6694,
+   "fob_usd": 2413.0,
+   "fecha_doc": "2026-01-21",
+   "documento": "27 Units-The Proforma Invoice from Snooker-2025.11.21.pdf",
+   "tipo": "PI",
+   "sku_doc": "iG-1500",
+   "drive_id": "1ipRNyBCtxbZnn_mPFsW-0dks1fs-oigo"
+  },
+  "IG18|6613": {
+   "sku": "IG18",
+   "partner_id": 6613,
+   "fob_usd": 105.0,
+   "fecha_doc": "2026-05-05",
+   "documento": "COSTEO IMPO 047.xlsx · costeo, confirmar con PI",
+   "tipo": "costeo",
+   "sku_doc": "IG18",
+   "drive_id": "1S7lBKeOOEDioHNEzTt9PBtkMA8wXy2g8"
+  },
+  "IG20|6613": {
+   "sku": "IG20",
+   "partner_id": 6613,
+   "fob_usd": 82.0,
+   "fecha_doc": "2026-03-28",
+   "documento": "CI#H26ECVITT002_1.pdf",
+   "tipo": "PI",
+   "sku_doc": "IG20",
+   "drive_id": "1KeY5qd0Qzt6MTIPrOe7e1_OCVmRIe1Hb"
+  },
+  "IG258|6694": {
+   "sku": "IG258",
+   "partner_id": 6694,
+   "fob_usd": 2077.0,
+   "fecha_doc": "2025-03-21",
+   "documento": "ORDEN DE COMPRA IMP 031 SNOOKER.xlsx",
+   "tipo": "OC",
+   "sku_doc": "IG258",
+   "drive_id": "1aeOsLCFNN_L558aXmHiIIBAfe9TB-3AF"
+  },
+  "IG35|6694": {
+   "sku": "IG35",
+   "partner_id": 6694,
+   "fob_usd": 380.0,
+   "fecha_doc": "2025-03-21",
+   "documento": "ORDEN DE COMPRA IMP 031 SNOOKER.xlsx",
+   "tipo": "OC",
+   "sku_doc": "iG-35",
+   "drive_id": "1aeOsLCFNN_L558aXmHiIIBAfe9TB-3AF"
+  },
+  "IG36|6613": {
+   "sku": "IG36",
+   "partner_id": 6613,
+   "fob_usd": 340.0,
+   "fecha_doc": "2025-03-17",
+   "documento": "FINAL INVOICE_HICON.pdf",
+   "tipo": "factura comercial",
+   "sku_doc": "iG-36",
+   "drive_id": "15uz6s6Sr9TrGCP81P_BpaecxBzQsEYVr"
+  },
+  "IG500P|6694": {
+   "sku": "IG500P",
+   "partner_id": 6694,
+   "fob_usd": 1207.0,
+   "fecha_doc": "2026-01-21",
+   "documento": "27 Units-The Proforma Invoice from Snooker-2025.11.21.pdf",
+   "tipo": "PI",
+   "sku_doc": "iG-500",
+   "drive_id": "1ipRNyBCtxbZnn_mPFsW-0dks1fs-oigo"
+  },
+  "IG55|6694": {
+   "sku": "IG55",
+   "partner_id": 6694,
+   "fob_usd": 447.0,
+   "fecha_doc": "2026-01-21",
+   "documento": "27 Units-The Proforma Invoice from Snooker-2025.11.21.pdf",
+   "tipo": "PI",
+   "sku_doc": "iG-55",
+   "drive_id": "1ipRNyBCtxbZnn_mPFsW-0dks1fs-oigo"
+  },
+  "IG75|6694": {
+   "sku": "IG75",
+   "partner_id": 6694,
+   "fob_usd": 836.0,
+   "fecha_doc": "2025-03-21",
+   "documento": "ORDEN DE COMPRA IMP 031 SNOOKER.xlsx",
+   "tipo": "OC",
+   "sku_doc": "iG-75",
+   "drive_id": "1aeOsLCFNN_L558aXmHiIIBAfe9TB-3AF"
+  },
+  "IGBEER|6613": {
+   "sku": "IGBEER",
+   "partner_id": 6613,
+   "fob_usd": 52.0,
+   "fecha_doc": "2026-02-28",
+   "documento": "CI#H26ECVITT001.pdf",
+   "tipo": "factura comercial",
+   "sku_doc": "IGBEER",
+   "drive_id": "1PC7bLAXj9erhJIs67bkta81RqcSNA2Jw"
+  },
+  "IGBWR15|6613": {
+   "sku": "IGBWR15",
+   "partner_id": 6613,
+   "fob_usd": 56.0,
+   "fecha_doc": "2026-05-05",
+   "documento": "COSTEO IMPO 047.xlsx · costeo, confirmar con PI",
+   "tipo": "costeo",
+   "sku_doc": "IGBWR15",
+   "drive_id": "1S7lBKeOOEDioHNEzTt9PBtkMA8wXy2g8"
+  },
+  "IGBWR90|6613": {
+   "sku": "IGBWR90",
+   "partner_id": 6613,
+   "fob_usd": 72.0,
+   "fecha_doc": "2026-05-05",
+   "documento": "COSTEO IMPO 047.xlsx · costeo, confirmar con PI",
+   "tipo": "costeo",
+   "sku_doc": "IGBWR90",
+   "drive_id": "1S7lBKeOOEDioHNEzTt9PBtkMA8wXy2g8"
+  },
+  "IGBW|6613": {
+   "sku": "IGBW",
+   "partner_id": 6613,
+   "fob_usd": 120.0,
+   "fecha_doc": "2026-03-28",
+   "documento": "CI#H26ECVITT002_1.pdf",
+   "tipo": "PI",
+   "sku_doc": "IGBW",
+   "drive_id": "1KeY5qd0Qzt6MTIPrOe7e1_OCVmRIe1Hb"
+  },
+  "IGDO|6613": {
+   "sku": "IGDO",
+   "partner_id": 6613,
+   "fob_usd": 260.0,
+   "fecha_doc": "2026-03-28",
+   "documento": "CI#H26ECVITT002_1.pdf",
+   "tipo": "PI",
+   "sku_doc": "IGDO",
+   "drive_id": "1KeY5qd0Qzt6MTIPrOe7e1_OCVmRIe1Hb"
+  },
+  "IGF1200|6694": {
+   "sku": "IGF1200",
+   "partner_id": 6694,
+   "fob_usd": 788.0,
+   "fecha_doc": "2025-03-21",
+   "documento": "ORDEN DE COMPRA IMP 031 SNOOKER.xlsx",
+   "tipo": "OC",
+   "sku_doc": "IGF1200",
+   "drive_id": "1aeOsLCFNN_L558aXmHiIIBAfe9TB-3AF"
+  },
+  "IGF500|6694": {
+   "sku": "IGF500",
+   "partner_id": 6694,
+   "fob_usd": 564.0,
+   "fecha_doc": "2025-03-21",
+   "documento": "ORDEN DE COMPRA IMP 031 SNOOKER.xlsx",
+   "tipo": "OC",
+   "sku_doc": "IGF500",
+   "drive_id": "1aeOsLCFNN_L558aXmHiIIBAfe9TB-3AF"
+  },
+  "IGMAX|6613": {
+   "sku": "IGMAX",
+   "partner_id": 6613,
+   "fob_usd": 263.0,
+   "fecha_doc": "2026-03-28",
+   "documento": "CI#H26ECVITT002_1.pdf",
+   "tipo": "PI",
+   "sku_doc": "IGMAX",
+   "drive_id": "1KeY5qd0Qzt6MTIPrOe7e1_OCVmRIe1Hb"
+  },
+  "IGMAX|6695": {
+   "sku": "IGMAX",
+   "partner_id": 6695,
+   "fob_usd": 263.0,
+   "fecha_doc": "2025-10-22",
+   "documento": "MAESTRO_IMPORTACIONES_VICOMER.xlsx · costeo, confirmar con PI",
+   "tipo": "costeo",
+   "sku_doc": "IGMAX",
+   "drive_id": "1emwmTlpTl0gOllN3W1Czphy-ClnkpmiE"
+  },
+  "IGMINI|6613": {
+   "sku": "IGMINI",
+   "partner_id": 6613,
+   "fob_usd": 62.5,
+   "fecha_doc": "2024-07-29",
+   "documento": "MAESTRO_IMPORTACIONES_VICOMER.xlsx · costeo, confirmar con PI",
+   "tipo": "costeo",
+   "sku_doc": "IG-MINIBW",
+   "drive_id": "1emwmTlpTl0gOllN3W1Czphy-ClnkpmiE"
+  },
+  "IGMINI|6695": {
+   "sku": "IGMINI",
+   "partner_id": 6695,
+   "fob_usd": 62.5,
+   "fecha_doc": "2025-10-22",
+   "documento": "MAESTRO_IMPORTACIONES_VICOMER.xlsx · costeo, confirmar con PI",
+   "tipo": "costeo",
+   "sku_doc": "IGMINI",
+   "drive_id": "1emwmTlpTl0gOllN3W1Czphy-ClnkpmiE"
+  },
+  "IGR100|6613": {
+   "sku": "IGR100",
+   "partner_id": 6613,
+   "fob_usd": 128.0,
+   "fecha_doc": "2026-03-28",
+   "documento": "CI#H26ECVITT002_1.pdf",
+   "tipo": "PI",
+   "sku_doc": "IGR100",
+   "drive_id": "1KeY5qd0Qzt6MTIPrOe7e1_OCVmRIe1Hb"
+  },
+  "IGR1200|6694": {
+   "sku": "IGR1200",
+   "partner_id": 6694,
+   "fob_usd": 698.0,
+   "fecha_doc": "2025-03-21",
+   "documento": "ORDEN DE COMPRA IMP 031 SNOOKER.xlsx",
+   "tipo": "OC",
+   "sku_doc": "IGR1200",
+   "drive_id": "1aeOsLCFNN_L558aXmHiIIBAfe9TB-3AF"
+  },
+  "IGR200|6613": {
+   "sku": "IGR200",
+   "partner_id": 6613,
+   "fob_usd": 230.0,
+   "fecha_doc": "2026-03-28",
+   "documento": "CI#H26ECVITT002_1.pdf",
+   "tipo": "PI",
+   "sku_doc": "IGR200",
+   "drive_id": "1KeY5qd0Qzt6MTIPrOe7e1_OCVmRIe1Hb"
+  },
+  "IGR500|6694": {
+   "sku": "IGR500",
+   "partner_id": 6694,
+   "fob_usd": 485.0,
+   "fecha_doc": "2025-03-21",
+   "documento": "ORDEN DE COMPRA IMP 031 SNOOKER.xlsx",
+   "tipo": "OC",
+   "sku_doc": "IGR500",
+   "drive_id": "1aeOsLCFNN_L558aXmHiIIBAfe9TB-3AF"
+  },
+  "IGSLD3|6694": {
+   "sku": "IGSLD3",
+   "partner_id": 6694,
+   "fob_usd": 714.0,
+   "fecha_doc": "2025-03-21",
+   "documento": "ORDEN DE COMPRA IMP 031 SNOOKER.xlsx",
+   "tipo": "OC",
+   "sku_doc": "IG-SLD3",
+   "drive_id": "1aeOsLCFNN_L558aXmHiIIBAfe9TB-3AF"
+  },
+  "IGW15|6613": {
+   "sku": "IGW15",
+   "partner_id": 6613,
+   "fob_usd": 225.0,
+   "fecha_doc": "2026-02-28",
+   "documento": "CI#H26ECVITT001.pdf",
+   "tipo": "factura comercial",
+   "sku_doc": "IGW15",
+   "drive_id": "1PC7bLAXj9erhJIs67bkta81RqcSNA2Jw"
+  },
+  "IGWATERICE|6613": {
+   "sku": "IGWATERICE",
+   "partner_id": 6613,
+   "fob_usd": 118.0,
+   "fecha_doc": "2025-03-17",
+   "documento": "FINAL INVOICE_HICON.pdf",
+   "tipo": "factura comercial",
+   "sku_doc": "IG-WATERICE",
+   "drive_id": "15uz6s6Sr9TrGCP81P_BpaecxBzQsEYVr"
+  },
+  "IGWD|6613": {
+   "sku": "IGWD",
+   "partner_id": 6613,
+   "fob_usd": 116.0,
+   "fecha_doc": "2026-03-28",
+   "documento": "CI#H26ECVITT002_1.pdf",
+   "tipo": "PI",
+   "sku_doc": "HZBY-15A",
+   "drive_id": "1KeY5qd0Qzt6MTIPrOe7e1_OCVmRIe1Hb"
+  },
+  "IGWI|6613": {
+   "sku": "IGWI",
+   "partner_id": 6613,
+   "fob_usd": 118.0,
+   "fecha_doc": "2026-03-28",
+   "documento": "CI#H26ECVITT002_1.pdf",
+   "tipo": "PI",
+   "sku_doc": "IGWI",
+   "drive_id": "1KeY5qd0Qzt6MTIPrOe7e1_OCVmRIe1Hb"
+  },
+  "IJBG3626|525": {
+   "sku": "IJBG3626",
+   "partner_id": 525,
+   "fob_usd": 77.0,
+   "fecha_doc": "2026-03-16",
+   "documento": "HXM0366 - Colombia.pdf",
+   "tipo": "PI",
+   "sku_doc": "IJBG3626",
+   "drive_id": "1F5nY5DCwi-HqWWncO0MdLcM5QLLzrRiS"
+  },
+  "M7Z|6695": {
+   "sku": "M7Z",
+   "partner_id": 6695,
+   "fob_usd": 175.0,
+   "fecha_doc": "2026-03-30",
+   "documento": "PI20260330updated_xls__[Modo_de_compatibilidad]_signed.pdf",
+   "tipo": "PI",
+   "sku_doc": "M7Z",
+   "drive_id": "1Zz3mvitTbzArU9w8i3GK60kC1lsWbnji"
+  },
+  "MK01SS304|525": {
+   "sku": "MK01SS304",
+   "partner_id": 525,
+   "fob_usd": 239.0,
+   "fecha_doc": "2026-10-29",
+   "documento": "HXM0381 - Colombia (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "MK01SS304",
+   "drive_id": "1NXWJr0knp7D8F8CHzrXZq3ilfS01xJhs"
+  },
+  "MK03SS304|525": {
+   "sku": "MK03SS304",
+   "partner_id": 525,
+   "fob_usd": 250.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "MK03SS304",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "MK04SS304|525": {
+   "sku": "MK04SS304",
+   "partner_id": 525,
+   "fob_usd": 416.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "MK04SS304",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "MK07SS304|525": {
+   "sku": "MK07SS304",
+   "partner_id": 525,
+   "fob_usd": 409.0,
+   "fecha_doc": "2026-10-29",
+   "documento": "HXM0381 - Colombia (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "MK07SS304",
+   "drive_id": "1NXWJr0knp7D8F8CHzrXZq3ilfS01xJhs"
+  },
+  "PIH30|525": {
+   "sku": "PIH30",
+   "partner_id": 525,
+   "fob_usd": 169.0,
+   "fecha_doc": "2026-04-14",
+   "documento": "HXM0360 - Ecuador.pdf",
+   "tipo": "PI",
+   "sku_doc": "PIH30",
+   "drive_id": "1oANZfpkf7CUu-yRu9o7eHDJsNNulnW9Y"
+  },
+  "PIH36|525": {
+   "sku": "PIH36",
+   "partner_id": 525,
+   "fob_usd": 201.0,
+   "fecha_doc": "2026-04-14",
+   "documento": "HXM0362-1 - Ecuador.pdf",
+   "tipo": "PI",
+   "sku_doc": "PIH36",
+   "drive_id": "1hYta4-CSZ8bHkhVmH-SpqYiTj9b_-1Pz"
+  },
+  "RSG36BLP|525": {
+   "sku": "RSG36BLP",
+   "partner_id": 525,
+   "fob_usd": 1277.0,
+   "fecha_doc": "2026-06-22",
+   "documento": "HXM0380 - Ecuador.pdf",
+   "tipo": "PI",
+   "sku_doc": "RSG36BLP",
+   "drive_id": "1K2Bo6Vpy9GrXNmzjoH-swNqmrgzyf5-p"
+  },
+  "SK1000P|6694": {
+   "sku": "SK1000P",
+   "partner_id": 6694,
+   "fob_usd": 1577.0,
+   "fecha_doc": "2024-11-07",
+   "documento": "INVOICE_SNOOKER.pdf",
+   "tipo": "PI",
+   "sku_doc": "SK-1000P",
+   "drive_id": "1UKx9PX-J1F6oWziNyoYAeZWwp2OOxG7T"
+  },
+  "SK120PT|6694": {
+   "sku": "SK120PT",
+   "partner_id": 6694,
+   "fob_usd": 482.0,
+   "fecha_doc": "2024-11-07",
+   "documento": "INVOICE_SNOOKER.pdf",
+   "tipo": "PI",
+   "sku_doc": "SK-120PT",
+   "drive_id": "1UKx9PX-J1F6oWziNyoYAeZWwp2OOxG7T"
+  },
+  "SK280P|6694": {
+   "sku": "SK280P",
+   "partner_id": 6694,
+   "fob_usd": 836.0,
+   "fecha_doc": "2024-11-07",
+   "documento": "INVOICE_SNOOKER.pdf",
+   "tipo": "PI",
+   "sku_doc": "SK-280P",
+   "drive_id": "1UKx9PX-J1F6oWziNyoYAeZWwp2OOxG7T"
+  },
+  "SRG3601|525": {
+   "sku": "SRG3601",
+   "partner_id": 525,
+   "fob_usd": 589.0,
+   "fecha_doc": "2026-08-18",
+   "documento": "HXM0390 - Panama (PI).pdf",
+   "tipo": "PI",
+   "sku_doc": "SRG3601",
+   "drive_id": "1wUGxSI13DitBeYHepqKNESo9warP3cpR"
+  },
+  "TBC2401DI|525": {
+   "sku": "TBC2401DI",
+   "partner_id": 525,
+   "fob_usd": 442.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "TBC2401DI",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "TDV4C8V1|525": {
+   "sku": "TDV4C8V1",
+   "partner_id": 525,
+   "fob_usd": 1259.0,
+   "fecha_doc": "2025-11-17",
+   "documento": "HXM0340 - Ecuador (1).pdf",
+   "tipo": "PI",
+   "sku_doc": "TDV4C8V1",
+   "drive_id": "1xWPUiiIeluSYdDBMN3TqBlCT5VcjCdlF"
+  },
+  "TDV4C8V2|525": {
+   "sku": "TDV4C8V2",
+   "partner_id": 525,
+   "fob_usd": 1259.0,
+   "fecha_doc": "2026-01-12",
+   "documento": "HXM0353 - Ecuador (1).pdf",
+   "tipo": "PI",
+   "sku_doc": "TDV4C8V2",
+   "drive_id": "14hXFLSWhV7rx5WWyaEY1_GZGTqAq40zo"
+  },
+  "TEC30|525": {
+   "sku": "TEC30",
+   "partner_id": 525,
+   "fob_usd": 177.0,
+   "fecha_doc": "2026-06-22",
+   "documento": "HXM0380 - Ecuador.pdf",
+   "tipo": "PI",
+   "sku_doc": "TEC30",
+   "drive_id": "1K2Bo6Vpy9GrXNmzjoH-swNqmrgzyf5-p"
+  },
+  "TEC36|525": {
+   "sku": "TEC36",
+   "partner_id": 525,
+   "fob_usd": 185.0,
+   "fecha_doc": "2026-06-22",
+   "documento": "HXM0380 - Ecuador.pdf",
+   "tipo": "PI",
+   "sku_doc": "TEC36",
+   "drive_id": "1K2Bo6Vpy9GrXNmzjoH-swNqmrgzyf5-p"
+  },
+  "TEW30ES|525": {
+   "sku": "TEW30ES",
+   "partner_id": 525,
+   "fob_usd": 490.0,
+   "fecha_doc": "2026-10-10",
+   "documento": "PO#HXM0397 INV&PL.xls",
+   "tipo": "factura comercial",
+   "sku_doc": "TEW30ES",
+   "drive_id": "16hdUSTwuYWaIMkPC6XlsN3JMG9JDsDMu"
+  },
+  "TGC3001|525": {
+   "sku": "TGC3001",
+   "partner_id": 525,
+   "fob_usd": 189.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "TGC3001",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "TGC3601|525": {
+   "sku": "TGC3601",
+   "partner_id": 525,
+   "fob_usd": 217.0,
+   "fecha_doc": "2026-01-12",
+   "documento": "HXM0353 - Ecuador (1).pdf",
+   "tipo": "PI",
+   "sku_doc": "TGC3601",
+   "drive_id": "14hXFLSWhV7rx5WWyaEY1_GZGTqAq40zo"
+  },
+  "TIM1501|525": {
+   "sku": "TIM1501",
+   "partner_id": 525,
+   "fob_usd": 587.0,
+   "fecha_doc": "2025-10-09",
+   "documento": "HXM0331 - Colombia (1).pdf",
+   "tipo": "PI",
+   "sku_doc": "TIM1501",
+   "drive_id": "1-S7aCKy4WU5g32Cu00uC6lbVuhckS8Wd"
+  },
+  "TIM1502|525": {
+   "sku": "TIM1502",
+   "partner_id": 525,
+   "fob_usd": 823.0,
+   "fecha_doc": "2026-01-12",
+   "documento": "HXM0353 - Ecuador (1).pdf",
+   "tipo": "PI",
+   "sku_doc": "TIM1502",
+   "drive_id": "14hXFLSWhV7rx5WWyaEY1_GZGTqAq40zo"
+  },
+  "TKS667B|525": {
+   "sku": "TKS667B",
+   "partner_id": 525,
+   "fob_usd": 110.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "TKS667B",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "TMO24H|525": {
+   "sku": "TMO24H",
+   "partner_id": 525,
+   "fob_usd": 347.0,
+   "fecha_doc": "2026-10-29",
+   "documento": "HXM0381 - Colombia (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "TMO24H",
+   "drive_id": "1NXWJr0knp7D8F8CHzrXZq3ilfS01xJhs"
+  },
+  "TMO30H|525": {
+   "sku": "TMO30H",
+   "partner_id": 525,
+   "fob_usd": 391.0,
+   "fecha_doc": "2026-10-10",
+   "documento": "PO#HXM0397 INV&PL.xls",
+   "tipo": "factura comercial",
+   "sku_doc": "TMO30H",
+   "drive_id": "16hdUSTwuYWaIMkPC6XlsN3JMG9JDsDMu"
+  },
+  "TMW30ED|525": {
+   "sku": "TMW30ED",
+   "partner_id": 525,
+   "fob_usd": 863.0,
+   "fecha_doc": "2026-10-10",
+   "documento": "PO#HXM0397 INV&PL.xls",
+   "tipo": "factura comercial",
+   "sku_doc": "TMW30ED",
+   "drive_id": "16hdUSTwuYWaIMkPC6XlsN3JMG9JDsDMu"
+  },
+  "TRE3601|525": {
+   "sku": "TRE3601",
+   "partner_id": 525,
+   "fob_usd": 957.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "TRE3601",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "TRF3601FD|525": {
+   "sku": "TRF3601FD",
+   "partner_id": 525,
+   "fob_usd": 1152.0,
+   "fecha_doc": "2026-01-12",
+   "documento": "HXM0353 - Ecuador (1).pdf",
+   "tipo": "PI",
+   "sku_doc": "TRF3601FD",
+   "drive_id": "14hXFLSWhV7rx5WWyaEY1_GZGTqAq40zo"
+  },
+  "TRG3601TM|525": {
+   "sku": "TRG3601TM",
+   "partner_id": 525,
+   "fob_usd": 887.0,
+   "fecha_doc": "2025-10-09",
+   "documento": "HXM0331 - Colombia (1).pdf",
+   "tipo": "PI",
+   "sku_doc": "TRG3601-TM",
+   "drive_id": "1-S7aCKy4WU5g32Cu00uC6lbVuhckS8Wd"
+  },
+  "TRG3601|525": {
+   "sku": "TRG3601",
+   "partner_id": 525,
+   "fob_usd": 957.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "TRG3601LP-TM",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "TRH3606|525": {
+   "sku": "TRH3606",
+   "partner_id": 525,
+   "fob_usd": 257.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "TRH3606",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "TRH4806|525": {
+   "sku": "TRH4806",
+   "partner_id": 525,
+   "fob_usd": 279.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "TRH4806",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "TWC24UL|525": {
+   "sku": "TWC24UL",
+   "partner_id": 525,
+   "fob_usd": 641.0,
+   "fecha_doc": "2026-02-05",
+   "documento": "HXM0363 - Colombia.pdf",
+   "tipo": "PI",
+   "sku_doc": "TWC24UL",
+   "drive_id": "1KyQDyYlnTrY3sKKDKaWkLKQwxmRLKWOZ"
+  },
+  "XRD48E|525": {
+   "sku": "XRD48E",
+   "partner_id": 525,
+   "fob_usd": 2439.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "XRD48E",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  },
+  "XRF24CFZ|525": {
+   "sku": "XRF24CFZ",
+   "partner_id": 525,
+   "fob_usd": 1253.0,
+   "fecha_doc": "2026-10-10",
+   "documento": "PO#HXM0397 INV&PL.xls",
+   "tipo": "factura comercial",
+   "sku_doc": "XRF24CFZ",
+   "drive_id": "16hdUSTwuYWaIMkPC6XlsN3JMG9JDsDMu"
+  },
+  "XRF24CRF|525": {
+   "sku": "XRF24CRF",
+   "partner_id": 525,
+   "fob_usd": 1253.0,
+   "fecha_doc": "2026-10-10",
+   "documento": "PO#HXM0397 INV&PL.xls",
+   "tipo": "factura comercial",
+   "sku_doc": "XRF24CRF",
+   "drive_id": "16hdUSTwuYWaIMkPC6XlsN3JMG9JDsDMu"
+  },
+  "XRF3016BBP|525": {
+   "sku": "XRF3016BBP",
+   "partner_id": 525,
+   "fob_usd": 1690.0,
+   "fecha_doc": "2026-11-13",
+   "documento": "HXM0505 - Ecuador (PI final).pdf",
+   "tipo": "PI",
+   "sku_doc": "XRF3016BBP",
+   "drive_id": "16vHFzVkQIpcl2ae9fK_CYss3vdYjT8Iv"
+  }
+ }
+}

@@ -19,6 +19,7 @@ CIA = {"EC": 2, "CO": 1, "CR": 3}
 # Familia del asistente → res.partner de Odoo (ids leídos de las OC existentes el 2026-12-01)
 DEFAULT_PARTNER = {"THOR Kitchen (Hyxion)": 525, "iGlace (Hicon / Candor)": 6613,
                    "Cafeteras (Ningbo Hawk / Vibrossi)": 6695, "Hornos pizza (Vooma)": 6711}
+norm_c = lambda s: re.sub(r"[\s\-_\.]", "", (s or "").upper())
 INTERCO = re.compile(r"VINTRAL|VICOMER|3-102-940094", re.I)   # traslados entre compañías: van por Rebalanceo
 CAMPOS = ["currency_id", "picking_type_id", "user_id", "fiscal_position_id", "incoterm_id", "payment_term_id"]
 URG_OK = ("atrasada", "esta quincena", "próxima quincena")
@@ -173,6 +174,18 @@ def catalogo(O, cias=(1, 2)):
         cur = precios[pid].get(part[0])
         cand = (round(l["price_unit"], 2), viva, o["date_order"], o["name"])
         if not cur or (viva, o["date_order"]) > (cur[1], cur[2]): precios[pid][part[0]] = cand
+    _init_fact(O)
+    # Completa con factura de proveedor y Drive donde no hay OC viva de ese proveedor (misma cadena que precio_fob)
+    for (pid, part), f in _FACT.items():
+        cur = precios[pid].get(part)
+        if not cur or not cur[1]: precios[pid][part] = (round(f["precio"], 2), True, f["fecha"] or "", "Factura " + f["doc"])
+    codpid = {norm_c(p.get("default_code")): p["id"] for p in O["productos"] if p.get("default_code")}
+    for key, v in (FOB_DRIVE.get("por_sku") or {}).items():
+        pid = codpid.get(v["sku"]); part = int(v["partner_id"])
+        if not pid: continue
+        cur = precios[pid].get(part)
+        if not cur or (not cur[1] and not str(cur[3]).startswith("Factura")):
+            precios[pid][part] = (round(v["fob_usd"], 2), True, v.get("fecha_doc") or "", "Drive: " + v["documento"])
     out = []
     for p in O["productos"]:
         cod = p.get("default_code") or ""

@@ -64,6 +64,10 @@ y `files={"plan.json": "data/dp/plan.json"}`. No pasar `capabilities` (se conser
   próxima. Proveedor = el de la última OC no intercompañía de ese producto; precio = última PI (OC en
   borrador/enviada) en USD, o la última confirmada marcada "verificar". Sin precio: la página exige
   escribirlo o quitar la línea. No se estima FOB con un factor único.
+- Precio FOB (dp_propuestas.precio_fob), siempre del mismo proveedor: OC viva (borrador/enviada) > factura de
+  proveedor USD en Odoo > Drive (`parametros/fob_referencia.json`, generado con `dp_fob_drive.py` desde la lectura
+  de PI/facturas/OC; costeo solo como respaldo y marcado) > OC confirmada marcada "verificar".
+- Proveedor por SKU confirmado por el GG: `parametros/proveedor_sku.json` (manda sobre el historial de OC).
 - Plantilla de cabecera copiada campo a campo de las OC de ese proveedor en esa compañía (recepción,
   comprador, moneda, incoterm, condiciones en notas); régimen fiscal = el de las importaciones de la
   compañía (Foreign regime en VICOMER), con aviso si el proveedor tenía otro.
