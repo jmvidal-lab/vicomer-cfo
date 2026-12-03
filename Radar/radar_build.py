@@ -26,6 +26,22 @@ def norm(s):
     return re.sub(r"\s+", " ", str(s or "").upper().replace(".", " ").replace(",", " ")).strip()
 
 
+def marca_canonica(s):
+    """Unifica variantes de escritura: 'WHIRLPOOL ) ( PCE)' -> WHIRLPOOL, 'THOR KITCHEN' -> THOR."""
+    m = re.sub(r"[^A-Z0-9 ]", " ", norm(s))
+    m = re.sub(r"\b(PCE|PCS|UND|UNIDADES|SIN MARCA|S M|N A)\b", " ", m)
+    m = re.sub(r"\s+", " ", m).strip()
+    if not m:
+        return "SIN MARCA"
+    for k, v in REGLAS["competidores_foco"].items():
+        if not k.startswith("_") and any(re.search(r"\b" + re.escape(norm(a)) + r"\b", m) for a in v["alias"]):
+            return k
+    for p in REGLAS["marcas_propias"]:
+        if re.search(r"\b" + p + r"\b", m):
+            return p
+    return m
+
+
 def cargar(carpeta):
     qs = {}
     for f in sorted(carpeta.glob("q*.json")):
@@ -101,7 +117,7 @@ def build(fecha):
             if UND[pais]:
                 base["unidades"] = num(d.get(UND[pais]))
             if eje == "marca":
-                m = norm(d.get("label")) or "SIN MARCA"
+                m = marca_canonica(d.get("label"))
                 base["marca"] = m
                 base["tipo"] = ("Marca propia" if m in propias else
                                 "Competidor foco" if any(norm(a) == m or norm(a) in m
@@ -152,7 +168,7 @@ def build(fecha):
             continue
         pais, cli, per = p[0], p[2], p[4]
         for d in filas(q):
-            m = norm(d.get("label")) or "SIN MARCA"
+            m = marca_canonica(d.get("label"))
             row = {"pais": pais, "cliente": cli, "periodo": per, "marca": m, "fob_usd": num(d.get(FOB[pais])),
                    "registros": int(d.get("count") or 0)}
             if UND[pais]:
@@ -203,6 +219,8 @@ def build(fecha):
         t1, t0 = tot.get((pais, cat, "Y1")), tot.get((pais, cat, "Y0"))
         if not y1 or not t1 or not t0 or (pais, cat) not in tiene_y0 or y1["tipo"] == "Grupo VICOMER":
             continue
+        if any(x in norm(y1["importador"]) for x in A.get("excluir_importadores", {}).get("patrones", [])):
+            continue
         s1 = y1["fob_usd"] / t1 * 100
         s0 = (y0["fob_usd"] / t0 * 100) if y0 else 0.0
         if not y0 and s1 >= part_min:
@@ -230,6 +248,8 @@ def build(fecha):
     # 4d) Proveedores propios vendiendo a competidores
     for prov in REGLAS["anillos"]["3_proveedores"]["lista"]:
         for r in foco_prov:
+            if r["marca"] in propias:  # nuestra propia compra (p. ej. Hyxion -> THOR via VINTRAL)
+                continue
             if norm(prov) in norm(r["proveedor"]):
                 alerta("Crítica", "Proveedor propio vende a competidor", r["pais"], r["proveedor"],
                        f"Embarca {r['marca']} por USD {r['fob_usd']:,.0f} FOB (12m).", r["fob_usd"])

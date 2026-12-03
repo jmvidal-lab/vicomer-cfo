@@ -210,7 +210,7 @@
           "COMBI S.A.S": "0195128774001"
         },
         "Costa Rica": {
-          "CEMACO INTERNACIONAL SOCIEDAD ANONIMA": "3101070993"
+          "CEMACO INTERNACIONAL SOCIEDAD ANONIMA": "310107099323"
         }
       },
       "_nota_cr": "Panafoto es de Panama: fuera del alcance de Cobus CR."
@@ -258,6 +258,33 @@
     },
     "cambio_origen": {
       "severidad": "media"
+    },
+    "excluir_importadores": {
+      "_uso": "Palabras en la razon social de importadores ajenos a linea blanca (frio industrial de agroexportadoras, logistica). No entran a alertas de participacion ni nuevo entrante; siguen visibles en las tablas.",
+      "patrones": [
+        "PESQUERA",
+        "MARISCO",
+        "OCEAN",
+        "CAMARON",
+        "ACUICOL",
+        "ACUACULT",
+        "LACTEA",
+        "LACTEOS",
+        "EXPORTADORA",
+        "EXPORTGA",
+        "REALVEG",
+        "COFIMAR",
+        "PROMARISCO",
+        "FRUTA",
+        "AGRICOLA",
+        "FLORES",
+        "CARGO",
+        "LOGISTIC",
+        "FARMA",
+        "PHARMA",
+        "HOSPITAL",
+        "LABORATORIO"
+      ]
     }
   },
   "grupo_propio_ids": {
