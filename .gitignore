@@ -52,3 +52,6 @@ _backup*/
 _export_nube.tgz
 _prueba_escritura.txt
 .DS_Store
+
+# ── Radar de importaciones (datos Cobus) ──
+Radar/data/

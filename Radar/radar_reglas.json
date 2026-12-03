@@ -1,0 +1,301 @@
+{
+  "version": 1,
+  "_nota": "Reglas del Radar de Importaciones de la Competencia. Editar aqui NO exige tocar el codigo. Fuente de datos: Cobus (InfoAduana 4.0) via ia40.cobusecuador.ec.",
+  "cobus": {
+    "portal": "https://ia40.cobusecuador.ec/",
+    "api": "https://api.cobusgroup.com/api/v1/f/",
+    "pausa_segundos": 20,
+    "_nota": "Pausa minima entre llamadas, por instruccion del Gerente General: evitar el bloqueo antiscraping (Cobus tiene codigos SECURITY_BLOCK_*). Una sola sesion: el login puede cerrar la sesion abierta en el navegador.",
+    "bases": {
+      "Colombia": {
+        "codi": "COLDETIMP",
+        "campos_clave": [
+          "importador_nit",
+          "importador_nombre",
+          "proveedor_nombre",
+          "proveedor_pais",
+          "marcas",
+          "modelos",
+          "referencias",
+          "posicion_arancelaria",
+          "descripcion",
+          "cantidad",
+          "fob_dolars",
+          "cif_dolars",
+          "kgs_neto",
+          "valor_preuni"
+        ],
+        "_nota": "Trae marca, modelo y referencia: permite market share por referencia"
+      },
+      "Ecuador": {
+        "codi": "ECUDETIMP",
+        "campos_clave": [
+          "importador_ruc",
+          "importador_nombre",
+          "embarcador",
+          "marca",
+          "modelo",
+          "posicion_arancelaria",
+          "valor_fob",
+          "unidades",
+          "precio_unitario",
+          "pais_origen",
+          "fecha_llegada"
+        ]
+      },
+      "Costa Rica": {
+        "codi": "COSDETIMP",
+        "campos_clave": [
+          "importador_ruc",
+          "importador_nombre",
+          "proveedor",
+          "marca",
+          "modelo",
+          "posicion_arancelaria",
+          "valor_fob",
+          "cantidad_unidad_comercial",
+          "precio_unitario"
+        ]
+      }
+    }
+  },
+  "paises": {
+    "Colombia": {
+      "prioridad": 1,
+      "_nota": "Foco: market share de HIHEAT vs Midea/Teka y KitchenAid"
+    },
+    "Ecuador": {
+      "prioridad": 2
+    },
+    "Costa Rica": {
+      "prioridad": 3,
+      "_nota": "Vigilancia ligera; Cemaco/Panafoto son los clientes"
+    }
+  },
+  "marcas_propias": [
+    "THOR",
+    "IGLACE",
+    "HIHEAT"
+  ],
+  "competidores_foco": {
+    "_uso": "Marcas que se buscan por descripcion comercial y por importador. Definidas por el Gerente General (03-dic-2026).",
+    "MIDEA": {
+      "vs": "HIHEAT",
+      "alias": [
+        "MIDEA"
+      ],
+      "nota": "Midea controla Teka (grupo): se reportan juntas como grupo y por separado por marca"
+    },
+    "TEKA": {
+      "vs": "HIHEAT",
+      "alias": [
+        "TEKA",
+        "KUPPERSBUSCH"
+      ]
+    },
+    "KITCHENAID": {
+      "vs": "THOR",
+      "alias": [
+        "KITCHENAID",
+        "KITCHEN AID"
+      ],
+      "nota": "En aduana suele importar Whirlpool; filtrar por descripcion"
+    },
+    "WHIRLPOOL": {
+      "vs": "THOR",
+      "alias": [
+        "WHIRLPOOL"
+      ],
+      "nota": "Importador habitual de KitchenAid"
+    }
+  },
+  "partidas_hs": {
+    "_uso": "Grupos de categoria. 4 digitos ('8418') o 6 con punto ('8516.60'): Cobus filtra por prefijo con ese formato en COL/ECU/CRI. Validado 03-dic-2026.",
+    "REFRIGERACION": {
+      "codigos": [
+        "8418"
+      ],
+      "desc": "Refrigeradores, congeladores, vinotecas, beer coolers, frigobares"
+    },
+    "COCCION_ELECTRICA": {
+      "codigos": [
+        "8516.60"
+      ],
+      "desc": "Hornos, cocinas y encimeras electricas/induccion"
+    },
+    "COCCION_GAS_PARRILLAS": {
+      "codigos": [
+        "7321"
+      ],
+      "desc": "Cocinas/encimeras a gas, asadores y parrillas"
+    },
+    "CAMPANAS": {
+      "codigos": [
+        "8414.60"
+      ],
+      "desc": "Campanas extractoras"
+    },
+    "LAVAVAJILLAS": {
+      "codigos": [
+        "8422.11"
+      ],
+      "desc": "Lavavajillas domesticos"
+    },
+    "PEQUENOS": {
+      "codigos": [
+        "8509.40",
+        "8516.71"
+      ],
+      "desc": "Batidoras (KitchenAid) y cafeteras"
+    }
+  },
+  "palabras_clave": [
+    "COCINA",
+    "HORNO",
+    "ENCIMERA",
+    "INDUCCION",
+    "CAMPANA",
+    "REFRIGERADOR",
+    "VINOTECA",
+    "BEER",
+    "COOLER",
+    "LAVAVAJILLA",
+    "BATIDORA",
+    "PARRILLA",
+    "KAMADO"
+  ],
+  "anillos": {
+    "1_competidores": {
+      "_uso": "Top importadores por partida+palabra clave. Se descubren en la fase 1 y se validan a mano.",
+      "lista": []
+    },
+    "2_clientes": {
+      "_fuente": "Odoo (ago-nov 2026) + Perseo (dic-2025 a jul-2026), facturas de venta s/IVA. Ecuador 12m: Comohogar ~66%.",
+      "Ecuador": [
+        "COMOHOGAR S.A",
+        "PROJECTS & DESIGNS C.A. PRODESIGNS",
+        "COLINEAL CORP. CIA. LTDA.",
+        "AGROINDUSTRIAS SAN ESTEBAN C.A. AGRIESTEBAN",
+        "NEO DESING CIA LTDA",
+        "CORPORACION FAVORITA C.A.",
+        "ECMERCARD S.A.S.",
+        "COMBI S.A.S"
+      ],
+      "Colombia": [
+        "CASAMAGNA S.A.S",
+        "USA ELECTRODOMESTICOS SAS",
+        "INVERDESCUENTOS SAS",
+        "CANAL EMPRESARIAL S A S",
+        "IMPORTADORA Y COMERCIALIZADORA RT S A S"
+      ],
+      "Costa Rica": [
+        "CEMACO INTERNACIONAL SOCIEDAD ANONIMA"
+      ],
+      "ids": {
+        "Colombia": {
+          "CASAMAGNA S.A.S": "811031313",
+          "USA ELECTRODOMESTICOS SAS": "900171570",
+          "INVERDESCUENTOS SAS": "900374842",
+          "CANAL EMPRESARIAL S A S": "900483714",
+          "IMPORTADORA Y COMERCIALIZADORA RT S A S": "901830320"
+        },
+        "Ecuador": {
+          "COMOHOGAR S.A": "1790746119001",
+          "PROJECTS & DESIGNS C.A. PRODESIGNS": "0992427507001",
+          "COLINEAL CORP. CIA. LTDA.": "0190110001001",
+          "AGROINDUSTRIAS SAN ESTEBAN C.A. AGRIESTEBAN": "1791271866001",
+          "NEO DESING CIA LTDA": "0993388926001",
+          "CORPORACION FAVORITA C.A.": "1790016919001",
+          "ECMERCARD S.A.S.": "0195120706001",
+          "COMBI S.A.S": "0195128774001"
+        },
+        "Costa Rica": {
+          "CEMACO INTERNACIONAL SOCIEDAD ANONIMA": "310107099323"
+        }
+      },
+      "_nota_cr": "Panafoto es de Panama: fuera del alcance de Cobus CR."
+    },
+    "3_proveedores": {
+      "_uso": "Fabricas de origen propias. Completar desde los embarcadores de los DAI.",
+      "lista": [
+        "HYXION"
+      ]
+    },
+    "4_nuevos_entrantes": {
+      "umbral_fob_usd_90d": 20000
+    }
+  },
+  "alertas": {
+    "cliente_importa_directo": {
+      "severidad": "critica"
+    },
+    "proveedor_vende_a_competidor": {
+      "severidad": "critica"
+    },
+    "nuevo_entrante": {
+      "severidad": "alta",
+      "fob_usd_90d": 20000,
+      "participacion_min_pct": 0.5
+    },
+    "aceleracion": {
+      "severidad": "alta",
+      "crecimiento_trimestre_yoy": 0.5,
+      "ganancia_participacion_pp": 1.0,
+      "_nota": "Gana participacion: +50% interanual Y +1 punto de participacion en la categoria (el mercado entero puede crecer)."
+    },
+    "precio_agresivo": {
+      "severidad": "alta",
+      "fob_unit_bajo_el_nuestro": 0.2,
+      "_nota": "FOB declarado = piso, no precio real"
+    },
+    "stock_pre_temporada": {
+      "severidad": "media",
+      "multiplo_promedio": 2.0,
+      "ventana_dias": [
+        60,
+        90
+      ]
+    },
+    "cambio_origen": {
+      "severidad": "media"
+    },
+    "excluir_importadores": {
+      "_uso": "Palabras en la razon social de importadores ajenos a linea blanca (frio industrial de agroexportadoras, logistica). No entran a alertas de participacion ni nuevo entrante; siguen visibles en las tablas.",
+      "patrones": [
+        "PESQUERA",
+        "MARISCO",
+        "OCEAN",
+        "CAMARON",
+        "ACUICOL",
+        "ACUACULT",
+        "LACTEA",
+        "LACTEOS",
+        "EXPORTADORA",
+        "EXPORTGA",
+        "REALVEG",
+        "COFIMAR",
+        "PROMARISCO",
+        "FRUTA",
+        "AGRICOLA",
+        "FLORES",
+        "CARGO",
+        "LOGISTIC",
+        "FARMA",
+        "PHARMA",
+        "HOSPITAL",
+        "LABORATORIO"
+      ]
+    }
+  },
+  "grupo_propio_ids": {
+    "Colombia": {
+      "VINTRAL S.A.S.": "901918160"
+    },
+    "Ecuador": {
+      "VICOMER S.A.S.": "0190499332001"
+    },
+    "Costa Rica": {
+      "3-102-940094 SRL": "3102940094"
+    }
+  }
+}

@@ -50,6 +50,15 @@ def perseo():
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             print(f"✔ Perseo: HTTP {r.status} (API histórica accesible)")
+    except urllib.error.HTTPError as e:
+        # Desde la migración (ago-2026) Perseo no recibe facturas nuevas: la consulta del
+        # último día responde 404 "no retornó datos". Eso prueba red + clave válidas
+        # (una clave inválida responde 500 "Error leyendo parámetros empresa").
+        cuerpo = e.read().decode("utf-8", "replace")
+        if e.code == 404 and "no retorno datos" in cuerpo.lower().replace("ó", "o"):
+            print("✔ Perseo: CONEXION OK (API histórica; sin facturas recientes, esperado post-migración)")
+        else:
+            print(f"✘ Perseo: HTTP {e.code}: {cuerpo[:160]}"); ok = False
     except Exception as e:
         print(f"✘ Perseo: {type(e).__name__}: {str(e)[:160]}"); ok = False
 
