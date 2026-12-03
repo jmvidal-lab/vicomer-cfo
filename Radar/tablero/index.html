@@ -1,0 +1,599 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .rd { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .rd-head { display: grid; gap: var(--cds-gap-sm); }
+  .rd-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .rd-lede { margin: 0; max-width: 72ch; line-height: 1.55; color: var(--color-fg); }
+  .rd-meta { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .rd-bar { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); align-items: end; }
+  .rd-bar label { display: grid; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .rd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+  .rd-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); min-width: 0; }
+  .rd-k-lab { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .rd-k-val { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .rd-k-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .rd-up { color: var(--color-bad); } .rd-down { color: var(--color-ok); } .rd-flat { color: var(--color-fg-muted); }
+  .rd-sec { display: grid; gap: var(--cds-gap-md); min-width: 0; }
+  .rd-sec h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .rd-note { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 80ch; line-height: 1.5; }
+  .rd-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-lg); }
+  .rd-two > * { min-width: 0; }
+  .rd-chart { position: relative; min-height: 260px; width: 100%; }
+  .rd-chart svg { display: block; width: 100%; }
+  .rd-chart text { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+  .rd-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; font-variant-numeric: tabular-nums; z-index: 2; }
+  .rd-tablewrap { overflow-x: auto; max-height: 460px; overflow-y: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .rd-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .rd-table th { position: sticky; top: 0; background: var(--color-panel); text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .rd-table td { padding: 7px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .rd-table td.n, .rd-table th.n { text-align: right; white-space: nowrap; }
+  .rd-table td.wrap { min-width: 220px; max-width: 520px; }
+  .rd-chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; border: 1px solid var(--color-border-line); white-space: nowrap; }
+  .rd-chip[data-k="Crítica"], .rd-chip[data-k="Cliente"] { color: var(--color-bad); border-color: var(--color-bad); }
+  .rd-chip[data-k="Alta"], .rd-chip[data-k="Competidor foco"] { color: var(--color-warn); border-color: var(--color-warn); }
+  .rd-chip[data-k="Grupo VICOMER"], .rd-chip[data-k="Marca propia"] { color: var(--color-ok); border-color: var(--color-ok); }
+  .rd-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .rd-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .rd-empty { padding: var(--cds-pad-lg); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  details.rd-foot summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  details.rd-foot ul { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; max-width: 80ch; }
+</style>
+
+<div class="rd">
+  <header class="rd-head" id="cabecera">
+    <h1 class="rd-title">Radar de Importaciones</h1>
+    <p class="rd-lede" data-read lang="es" data-draw="lede">—</p>
+    <p class="rd-meta" data-draw="meta">—</p>
+  </header>
+
+  <div class="rd-bar" id="filtros">
+    <label for="f-pais">País
+      <select id="f-pais" class="dash-select" aria-label="País">
+        <option value="Colombia">Colombia</option>
+        <option value="Ecuador">Ecuador</option>
+        <option value="Costa Rica">Costa Rica</option>
+      </select>
+    </label>
+  </div>
+
+  <section class="rd-kpis" id="kpis">
+    <div class="rd-card" id="k-mercado">
+      <span class="rd-k-lab">Mercado, 6 categorías · 12 meses</span>
+      <span class="rd-k-val dash-skeleton" data-draw="k_mercado"></span>
+      <span class="rd-k-sub" data-draw="k_mercado_sub">—</span>
+    </div>
+    <div class="rd-card" id="k-midea">
+      <span class="rd-k-lab">Grupo Midea + Teka · 12 meses</span>
+      <span class="rd-k-val dash-skeleton" data-draw="k_midea"></span>
+      <span class="rd-k-sub" data-draw="k_midea_sub">—</span>
+    </div>
+    <div class="rd-card" id="k-kitchenaid">
+      <span class="rd-k-lab">KitchenAid + Whirlpool · 12 meses</span>
+      <span class="rd-k-val dash-skeleton" data-draw="k_kaid"></span>
+      <span class="rd-k-sub" data-draw="k_kaid_sub">—</span>
+    </div>
+    <div class="rd-card" id="k-propias">
+      <span class="rd-k-lab">Marcas propias (THOR, IGLACE, HIHEAT)</span>
+      <span class="rd-k-val dash-skeleton" data-draw="k_propias"></span>
+      <span class="rd-k-sub" data-draw="k_propias_sub">—</span>
+    </div>
+    <div class="rd-card" id="k-alertas">
+      <span class="rd-k-lab">Alertas activas</span>
+      <span class="rd-k-val dash-skeleton" data-draw="k_alertas"></span>
+      <span class="rd-k-sub" data-draw="k_alertas_sub">—</span>
+    </div>
+  </section>
+
+  <section class="rd-sec" id="alertas">
+    <h2>Alertas</h2>
+    <p class="rd-note">Críticas: un cliente clave importa directo en nuestras categorías, o un proveedor nuestro embarca a un competidor. Altas: un importador gana 1 punto o más de participación creciendo 50% o más, o entra con 0,5% o más del mercado. Medias: picos de importación de marcas foco en los últimos 3 meses.</p>
+    <div class="rd-tablewrap">
+      <table class="rd-table" data-source="alertas" data-row-key="clave">
+        <thead><tr><th data-field="severidad">Severidad</th><th data-field="tipo">Tipo</th><th data-field="sujeto">Quién</th><th data-field="detalle">Detalle</th><th class="n" data-field="valor_usd">FOB USD</th></tr></thead>
+        <tbody data-draw="t_alertas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rd-sec" id="cuota">
+    <h2>Participación de mercado por marca</h2>
+    <div class="rd-bar">
+      <label for="f-cat">Categoría
+        <select id="f-cat" class="dash-select" aria-label="Categoría">
+          <option value="REFRIGERACION">Refrigeración (8418)</option>
+          <option value="COCCION_ELECTRICA">Cocción eléctrica (8516.60)</option>
+          <option value="COCCION_GAS_PARRILLAS">Cocción a gas y parrillas (7321)</option>
+          <option value="CAMPANAS">Campanas (8414.60)</option>
+          <option value="LAVAVAJILLAS">Lavavajillas (8422.11)</option>
+          <option value="PEQUENOS">Batidoras y cafeteras (8509.40, 8516.71)</option>
+        </select>
+      </label>
+    </div>
+    <div class="rd-legend">
+      <span><i style="background: var(--cds-chart-status-critical)"></i>Competidor foco</span>
+      <span><i style="background: var(--color-ok)"></i>Marca propia</span>
+      <span><i style="background: var(--cds-chart-muted)"></i>Otras marcas</span>
+      <span><i style="background: transparent; border: 1px solid var(--cds-chart-axis)"></i>Participación año previo</span>
+    </div>
+    <div class="rd-chart" id="g-cuota" data-source="cuota" data-draw="g_cuota" role="img" aria-label="Top 15 marcas por participación del FOB importado en la categoría, últimos 12 meses frente al año previo"></div>
+    <p class="rd-note" data-draw="cuota_nota">—</p>
+  </section>
+
+  <section class="rd-sec" id="importadores">
+    <h2>Quién importa en la categoría</h2>
+    <div class="rd-tablewrap">
+      <table class="rd-table" data-source="imp_cuota" data-row-key="clave">
+        <thead><tr><th data-field="importador">Importador</th><th data-field="tipo">Tipo</th><th class="n" data-field="fob_y1">FOB 12m</th><th class="n" data-field="cuota_y1">Part. 12m</th><th class="n" data-field="cuota_y0">Part. año previo</th><th class="n" data-field="delta_pp">Cambio (pp)</th></tr></thead>
+        <tbody data-draw="t_importadores"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rd-sec" id="foco">
+    <h2>Marcas foco, mes a mes</h2>
+    <div class="rd-bar">
+      <label for="f-marca">Marca
+        <select id="f-marca" class="dash-select" aria-label="Marca">
+          <option value="MIDEA">Midea</option>
+          <option value="TEKA">Teka</option>
+          <option value="KITCHENAID">KitchenAid</option>
+          <option value="WHIRLPOOL">Whirlpool</option>
+          <option value="HIHEAT">HIHEAT (propia)</option>
+          <option value="THOR">THOR (propia)</option>
+          <option value="IGLACE">IGLACE (propia)</option>
+        </select>
+      </label>
+    </div>
+    <div class="rd-legend">
+      <span><i data-k="y1" style="background: var(--cds-chart-status-critical)"></i>Últimos 12 meses</span>
+      <span><i style="background: var(--cds-chart-muted)"></i>Mismo mes, año previo</span>
+    </div>
+    <div class="rd-chart" id="g-mes" data-source="foco_mes" data-draw="g_mes" role="img" aria-label="FOB importado por mes de la marca seleccionada, últimos 12 meses frente al año previo"></div>
+    <div class="rd-two">
+      <div class="rd-sec" id="modelos">
+        <h2>Referencias más importadas</h2>
+        <p class="rd-note">Solo Colombia trae modelo por línea. El FOB por unidad es un piso: el valor declarado suele quedar por debajo del precio real.</p>
+        <div class="rd-tablewrap">
+          <table class="rd-table" data-source="foco_modelos" data-row-key="clave">
+            <thead><tr><th data-field="modelo">Modelo</th><th class="n" data-field="unidades">Unidades</th><th class="n" data-field="fob_usd">FOB USD</th><th class="n" data-field="fob_unitario">FOB/ud</th></tr></thead>
+            <tbody data-draw="t_modelos"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="rd-sec" id="canales">
+        <h2>Quién la importa y desde qué fábrica</h2>
+        <div class="rd-tablewrap">
+          <table class="rd-table" data-source="foco_imp" data-row-key="clave">
+            <thead><tr><th data-field="importador">Importador</th><th data-field="tipo_importador">Tipo</th><th class="n" data-field="fob_usd">FOB 12m</th></tr></thead>
+            <tbody data-draw="t_foco_imp"></tbody>
+          </table>
+        </div>
+        <div class="rd-tablewrap">
+          <table class="rd-table" data-source="foco_prov" data-row-key="clave">
+            <thead><tr><th data-field="proveedor">Proveedor (embarcador)</th><th class="n" data-field="fob_usd">FOB 12m</th></tr></thead>
+            <tbody data-draw="t_foco_prov"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rd-sec" id="clientes">
+    <h2>Clientes clave: ¿importan directo?</h2>
+    <p class="rd-note">Importaciones propias de cada cliente en nuestras 6 categorías. Cada dólar aquí es mercadería que el cliente no nos compró.</p>
+    <div class="rd-tablewrap">
+      <table class="rd-table" data-source="cli_res" data-row-key="clave">
+        <thead><tr><th data-field="cliente">Cliente</th><th class="n" data-field="fob_y1">FOB 12m</th><th class="n" data-field="fob_y0">FOB año previo</th><th class="n" data-field="foco_y1">En marcas foco</th><th data-field="top_marcas">Marcas principales</th></tr></thead>
+        <tbody data-draw="t_clientes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="rd-foot" id="notas">
+    <summary>Cómo leer este radar y de dónde salen las cifras</summary>
+    <ul>
+      <li>Fuente: Cobus InfoAduana 4.0, base detallada de importaciones de cada país. Cifras en USD FOB declarado en aduana.</li>
+      <li>El FOB declarado es un piso del precio real: la subvaloración es común, así que úsalo para tendencias y participaciones, no como precio de compra.</li>
+      <li>"12 meses" y "año previo" son ventanas móviles que terminan en el último mes completo disponible en Cobus.</li>
+      <li>Las categorías se definen por partida arancelaria. La 8418 incluye refrigeración industrial, por eso aparecen marcas como Thermo King.</li>
+      <li>La participación se calcula sobre el total de la categoría; el ranking muestra hasta 100 marcas o importadores por consulta.</li>
+      <li>Las marcas se leen como las declara el importador. "MIDEA" agrupa sus variantes de escritura y Teka se cuenta aparte dentro del grupo Midea.</li>
+      <li>Clientes clave: los de mayor venta en Odoo y Perseo de los últimos 12 meses. Se actualiza en las reglas del radar.</li>
+    </ul>
+    <div class="rd-tablewrap">
+      <table class="rd-table" data-source="calidad" data-row-key="clave">
+        <thead><tr><th data-field="consulta">Consulta con problema</th><th data-field="estado">Estado</th><th data-field="detalle">Detalle</th></tr></thead>
+        <tbody data-draw="t_calidad"></tbody>
+      </table>
+    </div>
+  </details>
+</div>
+
+<script>
+  // ---------- Carga: un solo archivo, cada dataset toma su parte ----------
+  [['totales', 'mercado_totales'], ['marcas', 'mercado_marcas'], ['importadores', 'mercado_importadores'],
+   ['foco_mes', 'foco_mensual'], ['foco_modelos', 'foco_modelos'], ['foco_imp', 'foco_importadores'],
+   ['foco_prov', 'foco_proveedores'], ['clientes', 'clientes_importan'], ['alertas', 'alertas'],
+   ['periodos', 'periodos'], ['calidad', 'calidad']].forEach(([id, key]) => {
+    dash.loader(id, {
+      description: 'Toma la parte "' + key + '" del paquete del radar.',
+      fn: new Function('ctx', 'const a = ctx.answer; if (!a || !Array.isArray(a["' + key + '"])) throw new Error("El paquete no trae ' + key + '"); return a["' + key + '"];')
+    });
+  });
+
+  // ---------- Cálculos (visibles en Fuentes) ----------
+  dash.calc('cuota', {
+    title: 'Participación por marca',
+    description: 'FOB de cada marca sobre el FOB total de su categoría, 12 meses y año previo.',
+    inputs: ['marcas', 'totales'],
+    fn: (marcas, totales) => {
+      const tot = {};
+      totales.forEach((t) => { tot[t.pais + '|' + t.categoria + '|' + t.periodo] = +t.fob_usd; });
+      const m = {};
+      marcas.forEach((r) => {
+        const k = r.pais + '|' + r.categoria + '|' + r.marca;
+        m[k] = m[k] || {clave: k, pais: r.pais, categoria: r.categoria, marca: r.marca, tipo: r.tipo, fob_y1: 0, fob_y0: 0};
+        m[k][r.periodo === 'Y1' ? 'fob_y1' : 'fob_y0'] += +r.fob_usd;
+      });
+      return Object.values(m).map((r) => {
+        const t1 = tot[r.pais + '|' + r.categoria + '|Y1'], t0 = tot[r.pais + '|' + r.categoria + '|Y0'];
+        const c1 = t1 ? r.fob_y1 / t1 * 100 : null, c0 = t0 ? r.fob_y0 / t0 * 100 : null;
+        return Object.assign(r, {cuota_y1: c1 == null ? null : +c1.toFixed(2), cuota_y0: c0 == null ? null : +c0.toFixed(2),
+          delta_pp: c1 != null && c0 != null ? +(c1 - c0).toFixed(2) : null});
+      });
+    }
+  });
+
+  dash.calc('imp_cuota', {
+    title: 'Participación por importador',
+    description: 'FOB de cada importador sobre el FOB total de su categoría, 12 meses y año previo.',
+    inputs: ['importadores', 'totales'],
+    fn: (importadores, totales) => {
+      const tot = {};
+      totales.forEach((t) => { tot[t.pais + '|' + t.categoria + '|' + t.periodo] = +t.fob_usd; });
+      const m = {};
+      importadores.forEach((r) => {
+        const k = r.pais + '|' + r.categoria + '|' + (r.id_fiscal || r.importador);
+        m[k] = m[k] || {clave: k, pais: r.pais, categoria: r.categoria, importador: r.importador, tipo: r.tipo, fob_y1: 0, fob_y0: 0};
+        m[k][r.periodo === 'Y1' ? 'fob_y1' : 'fob_y0'] += +r.fob_usd;
+      });
+      return Object.values(m).map((r) => {
+        const t1 = tot[r.pais + '|' + r.categoria + '|Y1'], t0 = tot[r.pais + '|' + r.categoria + '|Y0'];
+        const c1 = t1 ? r.fob_y1 / t1 * 100 : null, c0 = t0 ? r.fob_y0 / t0 * 100 : null;
+        return Object.assign(r, {cuota_y1: c1 == null ? null : +c1.toFixed(2), cuota_y0: c0 == null ? null : +c0.toFixed(2),
+          delta_pp: c1 != null && c0 != null ? +(c1 - c0).toFixed(2) : null});
+      });
+    }
+  });
+
+  dash.calc('kpi', {
+    title: 'Indicadores por país',
+    description: 'Mercado total de las 6 categorías y FOB de las marcas foco y propias, 12 meses y año previo.',
+    inputs: ['totales', 'foco_mes', 'alertas'],
+    fn: (totales, foco_mes, alertas) => {
+      const out = {};
+      const row = (p) => (out[p] = out[p] || {pais: p, mercado_y1: 0, mercado_y0: 0, midea_y1: 0, midea_y0: 0,
+        kaid_y1: 0, kaid_y0: 0, propias_y1: 0, propias_y0: 0, alertas_criticas: 0, alertas_altas: 0, alertas_total: 0});
+      totales.forEach((t) => { row(t.pais)[t.periodo === 'Y1' ? 'mercado_y1' : 'mercado_y0'] += +t.fob_usd; });
+      const grupo = {MIDEA: 'midea', TEKA: 'midea', KITCHENAID: 'kaid', WHIRLPOOL: 'kaid', HIHEAT: 'propias', THOR: 'propias', IGLACE: 'propias'};
+      foco_mes.forEach((r) => { const g = grupo[r.marca]; if (g) row(r.pais)[g + (r.periodo === 'Y1' ? '_y1' : '_y0')] += +r.fob_usd; });
+      alertas.forEach((a) => { const o = row(a.pais); o.alertas_total++; if (a.severidad === 'Crítica') o.alertas_criticas++; if (a.severidad === 'Alta') o.alertas_altas++; });
+      return Object.values(out).map((o) => {
+        const pct = (a, b) => (b ? +((a / b - 1) * 100).toFixed(1) : null);
+        const sh = (a, b) => (b ? +(a / b * 100).toFixed(2) : null);
+        return Object.assign(o, {var_mercado: pct(o.mercado_y1, o.mercado_y0), var_midea: pct(o.midea_y1, o.midea_y0),
+          var_kaid: pct(o.kaid_y1, o.kaid_y0), var_propias: pct(o.propias_y1, o.propias_y0),
+          cuota_midea: sh(o.midea_y1, o.mercado_y1), cuota_kaid: sh(o.kaid_y1, o.mercado_y1), cuota_propias: sh(o.propias_y1, o.mercado_y1)});
+      });
+    }
+  });
+
+  dash.calc('cli_res', {
+    title: 'Importación directa de clientes clave',
+    description: 'FOB importado por cada cliente clave en las 6 categorías, total y en marcas foco.',
+    inputs: ['clientes'],
+    fn: (clientes) => {
+      const m = {};
+      clientes.forEach((r) => {
+        const k = r.pais + '|' + r.cliente;
+        m[k] = m[k] || {clave: k, pais: r.pais, cliente: r.cliente, fob_y1: 0, fob_y0: 0, foco_y1: 0, _mk: {}};
+        if (r.periodo === 'Y1') {
+          m[k].fob_y1 += +r.fob_usd;
+          m[k]._mk[r.marca] = (m[k]._mk[r.marca] || 0) + +r.fob_usd;
+          if (r.marca_tipo === 'Competidor foco') m[k].foco_y1 += +r.fob_usd;
+        } else m[k].fob_y0 += +r.fob_usd;
+      });
+      return Object.values(m).map((o) => {
+        const top = Object.entries(o._mk).sort((a, b) => b[1] - a[1]).slice(0, 4).map((e) => e[0]).join(', ');
+        delete o._mk;
+        return Object.assign(o, {fob_y1: +o.fob_y1.toFixed(0), fob_y0: +o.fob_y0.toFixed(0), foco_y1: +o.foco_y1.toFixed(0), top_marcas: top});
+      }).sort((a, b) => b.fob_y1 - a.fob_y1);
+    }
+  });
+</script>
+
+<script>
+  // ---------- Estado de la página y formato ----------
+  window.RD = window.RD || {pais: 'Colombia', cat: 'REFRIGERACION', marca: 'MIDEA'};
+  window.RDF = {
+    usd: (v) => {
+      if (v == null || isNaN(v)) return '—';
+      const a = Math.abs(v);
+      if (a >= 1e9) return 'USD ' + (v / 1e9).toFixed(2).replace('.', ',') + ' mil M';
+      if (a >= 1e6) return 'USD ' + (v / 1e6).toFixed(1).replace('.', ',') + 'M';
+      if (a >= 1e3) return 'USD ' + Math.round(v / 1e3) + 'K';
+      return 'USD ' + Math.round(v);
+    },
+    n: (v) => (v == null || isNaN(v) ? '—' : Math.round(v).toLocaleString('es')),
+    pct: (v) => (v == null || isNaN(v) ? '—' : v.toFixed(1).replace('.', ',') + '%'),
+    signed: (v, suf) => (v == null || isNaN(v) ? '—' : (v > 0 ? '+' : '') + v.toFixed(1).replace('.', ',') + (suf || '%')),
+    mark: (tag, src, field, where, text, cls) => {
+      const e = document.createElement(tag);
+      e.setAttribute('data-source', src); e.setAttribute('data-field', field);
+      if (where) e.setAttribute('data-where', where);
+      e.textContent = text; if (cls) e.className = cls;
+      return e;
+    },
+    w: (obj) => Object.entries(obj).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&'),
+    catName: {REFRIGERACION: 'refrigeración', COCCION_ELECTRICA: 'cocción eléctrica', COCCION_GAS_PARRILLAS: 'cocción a gas y parrillas', CAMPANAS: 'campanas', LAVAVAJILLAS: 'lavavajillas', PEQUENOS: 'batidoras y cafeteras'},
+    clear: (el) => { el.replaceChildren(); el.classList.remove('dash-skeleton'); }
+  };
+
+  // Controles: solo escuchan y redibujan.
+  const redibujar = () => ['lede', 'meta', 'k_mercado', 'k_mercado_sub', 'k_midea', 'k_midea_sub', 'k_kaid', 'k_kaid_sub',
+    'k_propias', 'k_propias_sub', 'k_alertas', 'k_alertas_sub', 't_alertas', 'g_cuota', 'cuota_nota', 't_importadores',
+    'g_mes', 't_modelos', 't_foco_imp', 't_foco_prov', 't_clientes'].forEach((n) => dash.draw(n));
+  document.querySelectorAll('#f-pais').forEach((s) => { s.value = RD.pais; s.addEventListener('change', () => { RD.pais = s.value; redibujar(); }); });
+  document.querySelectorAll('#f-cat').forEach((s) => { s.value = RD.cat; s.addEventListener('change', () => { RD.cat = s.value; ['g_cuota', 'cuota_nota', 't_importadores'].forEach((n) => dash.draw(n)); }); });
+  document.querySelectorAll('#f-marca').forEach((s) => { s.value = RD.marca; s.addEventListener('change', () => { RD.marca = s.value; ['g_mes', 't_modelos', 't_foco_imp', 't_foco_prov'].forEach((n) => dash.draw(n)); }); });
+</script>
+
+<script>
+  // ---------- Cabecera y tarjetas ----------
+  const F = window.RDF;
+  const kpiRow = () => {
+    const k = dash.data('kpi');
+    if (k.status !== 'ok' || !Array.isArray(k.data)) return {st: k.status};
+    return {st: 'ok', r: k.data.find((x) => x.pais === RD.pais)};
+  };
+
+  dash.draw('lede', (el) => {
+    const {st, r} = kpiRow();
+    if (st !== 'ok' || !r) { el.textContent = st === 'ok' ? 'Sin datos para este país.' : '—'; return; }
+    const w = F.w({pais: RD.pais});
+    el.replaceChildren(
+      'En ' + RD.pais + ', las 6 categorías que vigilamos importaron ',
+      F.mark('b', 'kpi', 'mercado_y1', w, F.usd(r.mercado_y1)), ' FOB en 12 meses',
+      r.var_mercado != null ? ' (' : '', r.var_mercado != null ? F.mark('span', 'kpi', 'var_mercado', w, F.signed(r.var_mercado)) : '',
+      r.var_mercado != null ? ' frente al año previo)' : '', '. El grupo Midea + Teka trae ',
+      F.mark('b', 'kpi', 'midea_y1', w, F.usd(r.midea_y1)), ' (', F.mark('span', 'kpi', 'cuota_midea', w, F.pct(r.cuota_midea)),
+      ' del mercado) y nuestras marcas propias ', F.mark('b', 'kpi', 'cuota_propias', w, F.pct(r.cuota_propias)), '.');
+  });
+
+  dash.draw('meta', (el) => {
+    const p = dash.data('periodos');
+    if (p.status !== 'ok') { el.textContent = '—'; return; }
+    const y1 = p.data.find((x) => x.pais === RD.pais && x.periodo === 'Y1');
+    const y0 = p.data.find((x) => x.pais === RD.pais && x.periodo === 'Y0');
+    el.replaceChildren('Fuente: Cobus, FOB declarado (USD). 12 meses: ',
+      y1 ? F.mark('span', 'periodos', 'rango', F.w({pais: RD.pais, periodo: 'Y1'}), y1.rango) : '—',
+      y0 ? ' · año previo: ' : '', y0 ? F.mark('span', 'periodos', 'rango', F.w({pais: RD.pais, periodo: 'Y0'}), y0.rango) : '');
+  });
+
+  const card = (valName, subName, field, varField, shareField, invertColors) => {
+    dash.draw(valName, (el) => {
+      const {st, r} = kpiRow();
+      if (st === 'loading') return;
+      F.clear(el);
+      if (st !== 'ok' || !r) { el.textContent = st === 'error' ? 'No cargó' : '—'; return; }
+      el.append(F.mark('span', 'kpi', field, F.w({pais: RD.pais}), F.usd(r[field])));
+    });
+    dash.draw(subName, (el) => {
+      const {st, r} = kpiRow();
+      if (st !== 'ok' || !r) { el.textContent = '—'; return; }
+      const w = F.w({pais: RD.pais});
+      const parts = [];
+      if (varField && r[varField] != null) {
+        const v = r[varField];
+        const cls = Math.abs(v) < 1 ? 'rd-flat' : (invertColors ? (v > 0 ? 'rd-down' : 'rd-up') : (v > 0 ? 'rd-up' : 'rd-down'));
+        parts.push(F.mark('span', 'kpi', varField, w, F.signed(v), cls), ' vs año previo');
+      } else if (varField) parts.push('sin año previo');
+      if (shareField) parts.push(parts.length ? ' · ' : '', F.mark('span', 'kpi', shareField, w, F.pct(r[shareField])), ' del mercado');
+      el.replaceChildren(...parts);
+    });
+  };
+  // Color: crecer es bueno para el mercado y para nuestras marcas; malo cuando crece un competidor.
+  card('k_mercado', 'k_mercado_sub', 'mercado_y1', 'var_mercado', null, true);
+  card('k_midea', 'k_midea_sub', 'midea_y1', 'var_midea', 'cuota_midea', false);
+  card('k_kaid', 'k_kaid_sub', 'kaid_y1', 'var_kaid', 'cuota_kaid', false);
+  card('k_propias', 'k_propias_sub', 'propias_y1', 'var_propias', 'cuota_propias', true);
+
+  dash.draw('k_alertas', (el) => {
+    const {st, r} = kpiRow();
+    if (st === 'loading') return;
+    F.clear(el);
+    if (st !== 'ok') { el.textContent = '—'; return; }
+    el.append(F.mark('span', 'kpi', 'alertas_total', F.w({pais: RD.pais}), r ? String(r.alertas_total) : '0'));
+  });
+  dash.draw('k_alertas_sub', (el) => {
+    const {st, r} = kpiRow();
+    if (st !== 'ok' || !r) { el.textContent = st === 'ok' ? 'sin alertas' : '—'; return; }
+    const w = F.w({pais: RD.pais});
+    el.replaceChildren(F.mark('span', 'kpi', 'alertas_criticas', w, String(r.alertas_criticas), r.alertas_criticas ? 'rd-up' : 'rd-flat'),
+      ' críticas · ', F.mark('span', 'kpi', 'alertas_altas', w, String(r.alertas_altas)), ' altas');
+  });
+</script>
+
+<script>
+  // ---------- Tablas ----------
+  const T = window.RDF;
+  const filas = (tbody, rows, cols, emptyMsg, status) => {
+    tbody.replaceChildren();
+    if (status && status !== 'ok') {
+      const tr = document.createElement('tr'); const td = document.createElement('td');
+      td.colSpan = cols.length; td.className = 'rd-empty';
+      td.textContent = status === 'error' ? 'Esta tabla no cargó.' : (status === 'loading' ? 'Cargando…' : '—');
+      tr.append(td); tbody.append(tr); return;
+    }
+    if (!rows.length) {
+      const tr = document.createElement('tr'); const td = document.createElement('td');
+      td.colSpan = cols.length; td.className = 'rd-empty'; td.textContent = emptyMsg;
+      tr.append(td); tbody.append(tr); return;
+    }
+    rows.forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.setAttribute('data-key', encodeURIComponent(r.clave));
+      cols.forEach((c) => {
+        const td = document.createElement('td');
+        if (c.cls) td.className = c.cls;
+        if (c.chip) { const s = document.createElement('span'); s.className = 'rd-chip'; s.setAttribute('data-k', r[c.k] || ''); s.textContent = r[c.k] || '—'; td.append(s); }
+        else td.textContent = c.f ? c.f(r[c.k], r) : (r[c.k] == null ? '—' : String(r[c.k]));
+        tr.append(td);
+      });
+      tbody.append(tr);
+    });
+  };
+  const usdFull = (v) => (v == null ? '—' : Math.round(v).toLocaleString('es'));
+  const pp = (v) => (v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2).replace('.', ','));
+  const pc = (v) => (v == null ? '—' : v.toFixed(2).replace('.', ',') + '%');
+
+  dash.draw('t_alertas', (tb) => {
+    const d = dash.data('alertas');
+    filas(tb, d.status === 'ok' ? d.data.filter((a) => a.pais === RD.pais) : [],
+      [{k: 'severidad', chip: true}, {k: 'tipo'}, {k: 'sujeto'}, {k: 'detalle', cls: 'wrap'}, {k: 'valor_usd', cls: 'n', f: usdFull}],
+      'Sin alertas para ' + RD.pais + ' en esta corrida.', d.status);
+  });
+
+  dash.draw('t_importadores', (tb) => {
+    const d = dash.data('imp_cuota');
+    const rows = d.status === 'ok' ? d.data.filter((r) => r.pais === RD.pais && r.categoria === RD.cat && r.fob_y1 > 0).sort((a, b) => b.fob_y1 - a.fob_y1).slice(0, 40) : [];
+    filas(tb, rows, [{k: 'importador'}, {k: 'tipo', chip: true}, {k: 'fob_y1', cls: 'n', f: usdFull}, {k: 'cuota_y1', cls: 'n', f: pc}, {k: 'cuota_y0', cls: 'n', f: pc}, {k: 'delta_pp', cls: 'n', f: pp}],
+      'Sin importadores registrados en esta categoría.', d.status);
+  });
+
+  dash.draw('t_modelos', (tb) => {
+    const d = dash.data('foco_modelos');
+    const rows = d.status === 'ok' ? d.data.filter((r) => r.pais === RD.pais && r.marca === RD.marca).sort((a, b) => b.fob_usd - a.fob_usd).slice(0, 30) : [];
+    filas(tb, rows, [{k: 'modelo'}, {k: 'unidades', cls: 'n', f: (v) => T.n(v)}, {k: 'fob_usd', cls: 'n', f: usdFull}, {k: 'fob_unitario', cls: 'n', f: (v) => (v == null ? '—' : v.toLocaleString('es', {maximumFractionDigits: 0}))}],
+      RD.pais === 'Colombia' ? 'Sin referencias declaradas para esta marca.' : 'El detalle por referencia solo está disponible para Colombia.', d.status);
+  });
+
+  dash.draw('t_foco_imp', (tb) => {
+    const d = dash.data('foco_imp');
+    const rows = d.status === 'ok' ? d.data.filter((r) => r.pais === RD.pais && r.marca === RD.marca).sort((a, b) => b.fob_usd - a.fob_usd).slice(0, 20) : [];
+    filas(tb, rows, [{k: 'importador'}, {k: 'tipo_importador', chip: true}, {k: 'fob_usd', cls: 'n', f: usdFull}], 'Sin importaciones de esta marca en ' + RD.pais + '.', d.status);
+  });
+
+  dash.draw('t_foco_prov', (tb) => {
+    const d = dash.data('foco_prov');
+    const rows = d.status === 'ok' ? d.data.filter((r) => r.pais === RD.pais && r.marca === RD.marca).sort((a, b) => b.fob_usd - a.fob_usd).slice(0, 15) : [];
+    filas(tb, rows, [{k: 'proveedor'}, {k: 'fob_usd', cls: 'n', f: usdFull}], RD.pais === 'Colombia' ? 'Sin proveedores declarados.' : 'El proveedor por marca se consulta solo para Colombia.', d.status);
+  });
+
+  dash.draw('t_clientes', (tb) => {
+    const d = dash.data('cli_res');
+    const rows = d.status === 'ok' ? d.data.filter((r) => r.pais === RD.pais) : [];
+    filas(tb, rows, [{k: 'cliente'}, {k: 'fob_y1', cls: 'n', f: usdFull}, {k: 'fob_y0', cls: 'n', f: usdFull}, {k: 'foco_y1', cls: 'n', f: usdFull}, {k: 'top_marcas', cls: 'wrap'}],
+      'Ningún cliente clave de ' + RD.pais + ' registró importaciones propias en estas categorías.', d.status);
+  });
+
+  dash.draw('t_calidad', (tb) => {
+    const d = dash.data('calidad');
+    filas(tb, d.status === 'ok' ? d.data : [], [{k: 'consulta'}, {k: 'estado'}, {k: 'detalle', cls: 'wrap'}], 'Todas las consultas de esta corrida respondieron bien.', d.status);
+  });
+</script>
+
+<script>
+  // ---------- Gráficos ----------
+  const G = window.RDF;
+  const tipColor = (t) => (t === 'Competidor foco' ? 'var(--cds-chart-status-critical)' : t === 'Marca propia' ? 'var(--color-ok)' : 'var(--cds-chart-muted)');
+
+  dash.draw('g_cuota', (el) => {
+    const d = dash.data('cuota');
+    el.replaceChildren();
+    if (d.status !== 'ok') { const p = document.createElement('div'); p.className = 'rd-empty'; p.textContent = d.status === 'error' ? 'Este gráfico no cargó.' : 'Cargando…'; el.append(p); return; }
+    const all = d.data.filter((r) => r.pais === RD.pais && r.categoria === RD.cat && r.cuota_y1 != null);
+    const top = all.sort((a, b) => b.cuota_y1 - a.cuota_y1).slice(0, 15);
+    // Las marcas foco y propias siempre se muestran, aunque no estén en el top 15.
+    all.filter((r) => r.tipo !== 'Otra' && !top.includes(r)).forEach((r) => top.push(r));
+    if (!top.length) { const p = document.createElement('div'); p.className = 'rd-empty'; p.textContent = 'Sin marcas declaradas en esta categoría para ' + RD.pais + '.'; el.append(p); return; }
+    const W = el.clientWidth || 600, row = 22, mt = 8, mb = 24;
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Participación por marca');
+    const tmp = svg.append('g');
+    const labW = d3.max(top, (r) => { const t = tmp.append('text').text(r.marca); const w = t.node().getComputedTextLength(); t.remove(); return w; }) || 80;
+    tmp.remove();
+    const ml = Math.min(labW + 10, W * 0.4), mr = 52;
+    const H = mt + mb + top.length * row;
+    svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const xmax = d3.max(top, (r) => Math.max(r.cuota_y1, r.cuota_y0 || 0)) || 1;
+    const x = d3.scaleLinear().domain([0, xmax]).nice().range([ml, W - mr]);
+    const y = d3.scaleBand().domain(top.map((r) => r.marca)).range([mt, H - mb]).padding(0.25);
+    svg.append('g').selectAll('line').data(x.ticks(5)).join('line').attr('x1', x).attr('x2', x).attr('y1', mt).attr('y2', H - mb).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - ml - mr) / 80))).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-axis)'));
+    const tip = d3.select(el).append('div').attr('class', 'rd-tip').style('display', 'none');
+    const g = svg.append('g').selectAll('g').data(top).join('g');
+    g.append('text').attr('x', ml - 6).attr('y', (r) => y(r.marca) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.marca);
+    g.append('rect').attr('x', ml).attr('y', (r) => y(r.marca)).attr('height', y.bandwidth()).attr('width', (r) => Math.max(1, x(r.cuota_y1) - ml)).style('fill', (r) => tipColor(r.tipo));
+    g.filter((r) => r.cuota_y0 != null).append('rect').attr('x', ml).attr('y', (r) => y(r.marca) + 1).attr('height', y.bandwidth() - 2).attr('width', (r) => Math.max(0, x(r.cuota_y0) - ml)).style('fill', 'none').style('stroke', 'var(--cds-chart-axis)').style('stroke-dasharray', '3 2');
+    g.append('text').attr('x', (r) => x(r.cuota_y1) + 4).attr('y', (r) => y(r.marca) + y.bandwidth() / 2).attr('dy', '0.35em').text((r) => r.cuota_y1.toFixed(1).replace('.', ',') + '%');
+    g.append('rect').attr('x', 0).attr('width', W).attr('y', (r) => y(r.marca) - 2).attr('height', y.bandwidth() + 4).style('fill', 'transparent')
+      .on('pointermove', (ev, r) => {
+        const [mx, my] = d3.pointer(ev, el);
+        tip.style('display', null).text(`${r.marca}: ${r.cuota_y1.toFixed(2)}% (${G.usd(r.fob_y1)})` + (r.cuota_y0 != null ? ` · año previo ${r.cuota_y0.toFixed(2)}%` : ''));
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(mx + 12, W - tw - 4) + 'px').style('top', (my + 12) + 'px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+
+  dash.draw('cuota_nota', (el) => {
+    const t = dash.data('totales');
+    if (t.status !== 'ok') { el.textContent = '—'; return; }
+    const r1 = t.data.find((r) => r.pais === RD.pais && r.categoria === RD.cat && r.periodo === 'Y1');
+    const r0 = t.data.find((r) => r.pais === RD.pais && r.categoria === RD.cat && r.periodo === 'Y0');
+    if (!r1) { el.textContent = 'Sin datos de esta categoría para ' + RD.pais + '.'; return; }
+    const w1 = G.w({pais: RD.pais, periodo: 'Y1', categoria: RD.cat});
+    el.replaceChildren('Total de ', G.catName[RD.cat], ' en ', RD.pais, ': ', G.mark('b', 'totales', 'fob_usd', w1, G.usd(r1.fob_usd)),
+      ' FOB en 12 meses, ', G.mark('span', 'totales', 'importadores', w1, G.n(r1.importadores)), ' importadores',
+      r0 ? '; año previo ' : '.', r0 ? G.mark('span', 'totales', 'fob_usd', G.w({pais: RD.pais, periodo: 'Y0', categoria: RD.cat}), G.usd(r0.fob_usd)) : '', r0 ? '.' : '');
+  });
+
+  dash.draw('g_mes', (el) => {
+    const d = dash.data('foco_mes');
+    el.replaceChildren();
+    if (d.status !== 'ok') { const p = document.createElement('div'); p.className = 'rd-empty'; p.textContent = d.status === 'error' ? 'Este gráfico no cargó.' : 'Cargando…'; el.append(p); return; }
+    const rows = d.data.filter((r) => r.pais === RD.pais && r.marca === RD.marca);
+    const y1 = rows.filter((r) => r.periodo === 'Y1');
+    if (!y1.length) { const p = document.createElement('div'); p.className = 'rd-empty'; p.textContent = 'Sin importaciones de ' + RD.marca + ' en ' + RD.pais + ' en los últimos 12 meses.'; el.append(p); return; }
+    const per = (dash.data('periodos').data || []).find((x) => x.pais === RD.pais && x.periodo === 'Y1');
+    const start = per ? per.rango.slice(0, 7) : d3.min(y1, (r) => r.mes);
+    const meses = d3.range(12).map((i) => { const [yy, mm] = start.split('-').map(Number); const dt = new Date(Date.UTC(yy, mm - 1 + i, 1)); return dt.toISOString().slice(0, 7); });
+    const prev = (m) => (Number(m.slice(0, 4)) - 1) + m.slice(4);
+    const val = (p, m) => { const r = rows.find((x) => x.periodo === p && x.mes === m); return r ? r.fob_usd : 0; };
+    const data = meses.map((m) => ({mes: m, y1: val('Y1', m), y0: val('Y0', prev(m))}));
+    const W = el.clientWidth || 600, H = 260, mt = 12, mb = 26;
+    const ymax = d3.max(data, (r) => Math.max(r.y1, r.y0)) || 1;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'FOB mensual de ' + RD.marca);
+    const yy = d3.scaleLinear().domain([0, ymax]).nice().range([H - mb, mt]);
+    const probe = svg.append('text').text(G.usd(yy.domain()[1])); const ml = probe.node().getComputedTextLength() + 10; probe.remove();
+    const x = d3.scaleBand().domain(meses).range([ml, W - 8]).padding(0.2);
+    svg.append('g').selectAll('line').data(yy.ticks(4)).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', yy).attr('y2', yy).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').attr('transform', `translate(${ml - 4},0)`).call(d3.axisLeft(yy).ticks(4).tickFormat((v) => G.usd(v).replace('USD ', ''))).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').remove());
+    const mlab = (m) => ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][+m.slice(5) - 1] + (m.slice(5) === '01' ? " '" + m.slice(2, 4) : '');
+    const every = W < 480 ? 2 : 1;
+    svg.append('g').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).tickValues(meses.filter((_, i) => i % every === 0)).tickFormat(mlab)).call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)')).call((g) => g.selectAll('line').remove());
+    const bw = x.bandwidth() / 2;
+    svg.append('g').selectAll('rect').data(data).join('rect').attr('x', (r) => x(r.mes)).attr('width', bw).attr('y', (r) => yy(r.y0)).attr('height', (r) => yy(0) - yy(r.y0)).style('fill', 'var(--cds-chart-muted)');
+    svg.append('g').selectAll('rect').data(data).join('rect').attr('x', (r) => x(r.mes) + bw).attr('width', bw).attr('y', (r) => yy(r.y1)).attr('height', (r) => yy(0) - yy(r.y1)).style('fill', 'var(--cds-chart-status-critical)');
+    const tip = d3.select(el).append('div').attr('class', 'rd-tip').style('display', 'none');
+    svg.append('g').selectAll('rect').data(data).join('rect').attr('x', (r) => x(r.mes)).attr('width', x.bandwidth()).attr('y', mt).attr('height', H - mt - mb).style('fill', 'transparent')
+      .on('pointermove', (ev, r) => {
+        const [mx, my] = d3.pointer(ev, el);
+        tip.style('display', null).text(`${r.mes}: ${G.usd(r.y1)} · año previo ${G.usd(r.y0)}`);
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(mx + 12, W - tw - 4) + 'px').style('top', Math.max(0, my - 30) + 'px');
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+</script>

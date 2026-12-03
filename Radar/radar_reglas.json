@@ -97,22 +97,57 @@
       "vs": "THOR",
       "alias": [
         "KITCHENAID",
-        "KITCHEN AID",
-        "WHIRLPOOL"
+        "KITCHEN AID"
       ],
       "nota": "En aduana suele importar Whirlpool; filtrar por descripcion"
+    },
+    "WHIRLPOOL": {
+      "vs": "THOR",
+      "alias": [
+        "WHIRLPOOL"
+      ],
+      "nota": "Importador habitual de KitchenAid"
     }
   },
   "partidas_hs": {
-    "_uso": "Lista inicial a validar en la fase 0 contra los DAI propios. Se filtra ademas por palabra clave para quitar ruido industrial.",
-    "8418": "Refrigeradores, congeladores, vinotecas, beer coolers, frigobares",
-    "8516.60": "Cocinas, hornos, encimeras de induccion/electricas",
-    "7321.11": "Cocinas y encimeras a gas (domesticas)",
-    "8414.60": "Campanas extractoras",
-    "8422.11": "Lavavajillas domesticos",
-    "8509.40": "Batidoras/procesadores (KitchenAid stand mixer)",
-    "8516.71": "Cafeteras",
-    "7321.12": "Asadores/parrillas a carbon y otros combustibles"
+    "_uso": "Grupos de categoria. 4 digitos ('8418') o 6 con punto ('8516.60'): Cobus filtra por prefijo con ese formato en COL/ECU/CRI. Validado 03-dic-2026.",
+    "REFRIGERACION": {
+      "codigos": [
+        "8418"
+      ],
+      "desc": "Refrigeradores, congeladores, vinotecas, beer coolers, frigobares"
+    },
+    "COCCION_ELECTRICA": {
+      "codigos": [
+        "8516.60"
+      ],
+      "desc": "Hornos, cocinas y encimeras electricas/induccion"
+    },
+    "COCCION_GAS_PARRILLAS": {
+      "codigos": [
+        "7321"
+      ],
+      "desc": "Cocinas/encimeras a gas, asadores y parrillas"
+    },
+    "CAMPANAS": {
+      "codigos": [
+        "8414.60"
+      ],
+      "desc": "Campanas extractoras"
+    },
+    "LAVAVAJILLAS": {
+      "codigos": [
+        "8422.11"
+      ],
+      "desc": "Lavavajillas domesticos"
+    },
+    "PEQUENOS": {
+      "codigos": [
+        "8509.40",
+        "8516.71"
+      ],
+      "desc": "Batidoras (KitchenAid) y cafeteras"
+    }
   },
   "palabras_clave": [
     "COCINA",
@@ -154,9 +189,31 @@
         "IMPORTADORA Y COMERCIALIZADORA RT S A S"
       ],
       "Costa Rica": [
-        "CEMACO INTERNACIONAL SOCIEDAD ANONIMA",
-        "PANAFOTO, S.A."
-      ]
+        "CEMACO INTERNACIONAL SOCIEDAD ANONIMA"
+      ],
+      "ids": {
+        "Colombia": {
+          "CASAMAGNA S.A.S": "811031313",
+          "USA ELECTRODOMESTICOS SAS": "900171570",
+          "INVERDESCUENTOS SAS": "900374842",
+          "CANAL EMPRESARIAL S A S": "900483714",
+          "IMPORTADORA Y COMERCIALIZADORA RT S A S": "901830320"
+        },
+        "Ecuador": {
+          "COMOHOGAR S.A": "1790746119001",
+          "PROJECTS & DESIGNS C.A. PRODESIGNS": "0992427507001",
+          "COLINEAL CORP. CIA. LTDA.": "0190110001001",
+          "AGROINDUSTRIAS SAN ESTEBAN C.A. AGRIESTEBAN": "1791271866001",
+          "NEO DESING CIA LTDA": "0993388926001",
+          "CORPORACION FAVORITA C.A.": "1790016919001",
+          "ECMERCARD S.A.S.": "0195120706001",
+          "COMBI S.A.S": "0195128774001"
+        },
+        "Costa Rica": {
+          "CEMACO INTERNACIONAL SOCIEDAD ANONIMA": "3101070993"
+        }
+      },
+      "_nota_cr": "Panafoto es de Panama: fuera del alcance de Cobus CR."
     },
     "3_proveedores": {
       "_uso": "Fabricas de origen propias. Completar desde los embarcadores de los DAI.",
@@ -177,11 +234,14 @@
     },
     "nuevo_entrante": {
       "severidad": "alta",
-      "fob_usd_90d": 20000
+      "fob_usd_90d": 20000,
+      "participacion_min_pct": 0.5
     },
     "aceleracion": {
       "severidad": "alta",
-      "crecimiento_trimestre_yoy": 0.5
+      "crecimiento_trimestre_yoy": 0.5,
+      "ganancia_participacion_pp": 1.0,
+      "_nota": "Gana participacion: +50% interanual Y +1 punto de participacion en la categoria (el mercado entero puede crecer)."
     },
     "precio_agresivo": {
       "severidad": "alta",
@@ -198,6 +258,17 @@
     },
     "cambio_origen": {
       "severidad": "media"
+    }
+  },
+  "grupo_propio_ids": {
+    "Colombia": {
+      "VINTRAL S.A.S.": "901918160"
+    },
+    "Ecuador": {
+      "VICOMER S.A.S.": "0190499332001"
+    },
+    "Costa Rica": {
+      "3-102-940094 SRL": "3102940094"
     }
   }
 }

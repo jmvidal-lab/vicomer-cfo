@@ -53,6 +53,10 @@ desde el entorno, así que **ningún script necesita cambios para correr en la n
 - Landed cost: factor **por categoría** (arancel por partida + flete por volumen; `CBM_POR_MODELO`), nunca un factor único.
 - Una cifra sin fuente verificable no entra. Los descuadres se muestran, no se corrigen.
 - `odoo_proxy.py`: impórtalo antes de crear `ServerProxy`; enruta XML-RPC por el proxy de la nube.
+- **Cobus** (`ia40.cobusecuador.ec`, API `api.cobusgroup.com`): cuenta COBUS PLUS de **Flexipac** (uso acordado por el GG).
+  Mínimo **20 s entre llamadas** (antiscraping); el login cierra la sesión del navegador. Filtro primario obligatorio
+  (partida, importador, proveedor o palabra clave) y **máximo 1 año por consulta**. Partidas a 6 dígitos con punto: `8516.60`.
+- **Perseo**: un 404 "Consulta no retornó datos" con `dias` corto es normal post-migración (no hay facturas nuevas).
 
 ## 4. Pipelines
 
@@ -74,6 +78,7 @@ desde el entorno, así que **ningún script necesita cambios para correr en la n
 | Stock / ABC-XYZ | Odoo → `stock_odoo_<fecha>.json` | `odoo_stock.py` | manual | ⏳ Migrable |
 | Perseo histórico | API Perseo → JSON crudo | `perseo_historico.py`, `perseo_estados_financieros.py`, `perseo_ventas.py`, `perseo_presupuesto.py` | (legado) | ✅ Solo consultas históricas (pre-ago-2026) |
 | Nave E02 (Tarqui) | planos / RFQ racks | `Nave E02/gen_*.py` | manual | ✅ Corre en cualquier lado |
+| **Radar de importaciones** | Cobus (API JSON) → artefacto "Radar de Importaciones" | `Radar/cobus_radar.py extraer` → `Radar/radar_build.py` (lee `Radar/README.md`) | — | ✅ **Nace en la nube**: tarea mensual día 10 |
 
 Los `.plist` de `automatizacion/` documentan los horarios del Mac. Mientras una pipeline no esté
 validada en la nube, **la del Mac sigue siendo la oficial**.
