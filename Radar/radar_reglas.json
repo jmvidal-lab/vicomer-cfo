@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_nota": "Reglas del Radar de Importaciones de la Competencia. Editar aqui NO exige tocar el codigo. Fuente de datos: Cobus (InfoAduana 4.0) via ia40.cobusecuador.ec.",
+
+  "cobus": {
+    "portal": "https://ia40.cobusecuador.ec/",
+    "api": "https://api.cobusgroup.com/api/v1/f/",
+    "pausa_segundos": 20,
+    "_nota": "Pausa minima entre llamadas, por instruccion del Gerente General: evitar el bloqueo antiscraping (Cobus tiene codigos SECURITY_BLOCK_*). Una sola sesion: el login puede cerrar la sesion abierta en el navegador."
+  },
+
+  "paises": {
+    "Colombia": {"prioridad": 1, "_nota": "Foco: market share de HIHEAT vs Midea/Teka y KitchenAid"},
+    "Ecuador": {"prioridad": 2},
+    "Costa Rica": {"prioridad": 3, "_nota": "Vigilancia ligera; Cemaco/Panafoto son los clientes"}
+  },
+
+  "marcas_propias": ["THOR", "IGLACE", "HIHEAT"],
+
+  "competidores_foco": {
+    "_uso": "Marcas que se buscan por descripcion comercial y por importador. Definidas por el Gerente General (03-dic-2026).",
+    "MIDEA": {"vs": "HIHEAT", "alias": ["MIDEA"], "nota": "Midea controla Teka (grupo): se reportan juntas como grupo y por separado por marca"},
+    "TEKA": {"vs": "HIHEAT", "alias": ["TEKA", "KUPPERSBUSCH"]},
+    "KITCHENAID": {"vs": "THOR", "alias": ["KITCHENAID", "KITCHEN AID", "WHIRLPOOL"], "nota": "En aduana suele importar Whirlpool; filtrar por descripcion"}
+  },
+
+  "partidas_hs": {
+    "_uso": "Lista inicial a validar en la fase 0 contra los DAI propios. Se filtra ademas por palabra clave para quitar ruido industrial.",
+    "8418": "Refrigeradores, congeladores, vinotecas, beer coolers, frigobares",
+    "8516.60": "Cocinas, hornos, encimeras de induccion/electricas",
+    "7321.11": "Cocinas y encimeras a gas (domesticas)",
+    "8414.60": "Campanas extractoras",
+    "8422.11": "Lavavajillas domesticos",
+    "8509.40": "Batidoras/procesadores (KitchenAid stand mixer)",
+    "8516.71": "Cafeteras",
+    "7321.12": "Asadores/parrillas a carbon y otros combustibles"
+  },
+
+  "palabras_clave": ["COCINA", "HORNO", "ENCIMERA", "INDUCCION", "CAMPANA", "REFRIGERADOR", "VINOTECA", "BEER", "COOLER", "LAVAVAJILLA", "BATIDORA", "PARRILLA", "KAMADO"],
+
+  "anillos": {
+    "1_competidores": {"_uso": "Top importadores por partida+palabra clave. Se descubren en la fase 1 y se validan a mano.", "lista": []},
+    "2_clientes": {
+      "_fuente": "Odoo, facturas de venta s/IVA dic-2025 a nov-2026 (Ecuador solo desde ago-2026: antes estaba en Perseo).",
+      "Ecuador": ["COMOHOGAR S.A", "COLINEAL CORP. CIA. LTDA.", "PROJECTS & DESIGNS C.A. PRODESIGNS", "ECMERCARD S.A.S.", "COMBI S.A.S"],
+      "Colombia": ["CASAMAGNA S.A.S", "USA ELECTRODOMESTICOS SAS", "INVERDESCUENTOS SAS", "CANAL EMPRESARIAL S A S", "IMPORTADORA Y COMERCIALIZADORA RT S A S"],
+      "Costa Rica": ["CEMACO INTERNACIONAL SOCIEDAD ANONIMA", "PANAFOTO, S.A."]
+    },
+    "3_proveedores": {"_uso": "Fabricas de origen propias. Completar desde los embarcadores de los DAI.", "lista": ["HYXION"]},
+    "4_nuevos_entrantes": {"umbral_fob_usd_90d": 20000}
+  },
+
+  "alertas": {
+    "cliente_importa_directo": {"severidad": "critica"},
+    "proveedor_vende_a_competidor": {"severidad": "critica"},
+    "nuevo_entrante": {"severidad": "alta", "fob_usd_90d": 20000},
+    "aceleracion": {"severidad": "alta", "crecimiento_trimestre_yoy": 0.5},
+    "precio_agresivo": {"severidad": "alta", "fob_unit_bajo_el_nuestro": 0.2, "_nota": "FOB declarado = piso, no precio real"},
+    "stock_pre_temporada": {"severidad": "media", "multiplo_promedio": 2.0, "ventana_dias": [60, 90]},
+    "cambio_origen": {"severidad": "media"}
+  }
+}
